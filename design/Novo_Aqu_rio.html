@@ -1,0 +1,512 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Novo Aquário — AquaLog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4c1f9d52ed30cb3b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#005A71',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0E7490',
+        'light-on-primary-container': '#D3F1FF',
+        'light-secondary': '#46626E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C9E7F5',
+        'light-on-secondary-container': '#17343F',
+        'light-tertiary': '#A8002F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D40C40',
+        'light-on-tertiary-container': '#FFE7E7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAFC',
+        'light-on-background': '#181C1E',
+        'light-surface': '#F7FAFC',
+        'light-surface-dim': '#D7DADC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F6',
+        'light-surface-container': '#EBEEF0',
+        'light-surface-container-high': '#E5E9EB',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#181C1E',
+        'light-surface-variant': '#DAE4E9',
+        'light-on-surface-variant': '#3F484C',
+        'light-outline': '#6F787D',
+        'light-outline-variant': '#BEC8CD',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EEF1F3',
+        'light-inverse-primary': '#81D1F0',
+        'dark-primary': '#81D1F0',
+        'dark-on-primary': '#003544',
+        'dark-primary-container': '#0E7490',
+        'dark-on-primary-container': '#D3F1FF',
+        'dark-secondary': '#AECBD9',
+        'dark-on-secondary': '#17343F',
+        'dark-secondary-container': '#314D58',
+        'dark-on-secondary-container': '#C9E7F5',
+        'dark-tertiary': '#FFB3B6',
+        'dark-on-tertiary': '#68001A',
+        'dark-tertiary-container': '#D40C40',
+        'dark-on-tertiary-container': '#FFE7E7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101416',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101416',
+        'dark-surface-dim': '#101416',
+        'dark-surface-bright': '#363A3C',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#181C1E',
+        'dark-surface-container': '#1C2022',
+        'dark-surface-container-high': '#262B2C',
+        'dark-surface-container-highest': '#313537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#3F484C',
+        'dark-on-surface-variant': '#BEC8CD',
+        'dark-outline': '#899297',
+        'dark-outline-variant': '#3F484C',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#006781',
+      },
+      borderRadius: {
+        'xs': '8px',
+        'sm': '12px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Rubik"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-light-surface flex flex-col relative">
+
+    <!-- Contextual Task Flow Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-surface-container-high px-page-margin py-gutter-md flex items-center gap-gutter-md">
+      <!-- COMPONENT: button-icon -->
+      <a href="../aquarium-gallery/GaleriaDeAquarios.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Voltar para galeria" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-95">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <div>
+        <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Novo aquário</h1>
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Cadastre os dados e metas iniciais</p>
+      </div>
+    </header>
+
+    <!-- Main Form -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-28">
+      <form id="new-aquarium-form" class="flex flex-col gap-section" novalidate>
+
+        <!-- Photo Picker -->
+        <section aria-labelledby="label-photo" class="flex flex-col gap-gutter-sm">
+          <span id="label-photo" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Foto de capa</span>
+          <label for="tank-photo-input" class="w-full aspect-video rounded-lg border border-dashed border-light-outline-variant bg-light-surface-container-lowest flex flex-col items-center justify-center gap-gutter-sm cursor-pointer transition-colors duration-state-change ease-state-change hover:border-light-primary hover:bg-light-surface-container-low overflow-hidden relative">
+            <img id="photo-preview" src alt="Prévia da foto do aquário" hidden class="w-full h-full object-cover">
+            <div id="photo-placeholder" class="flex flex-col items-center justify-center gap-gutter-xs px-gutter-lg text-center">
+              <div class="w-11 h-11 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_a_photo</span>
+              </div>
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Adicionar foto do aquário</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Opcional • Você pode alterar depois</span>
+            </div>
+            <input id="tank-photo-input" type="file" accept="image/*" class="sr-only">
+          </label>
+        </section>
+
+        <!-- Basic Identity -->
+        <section aria-labelledby="heading-identity" class="flex flex-col gap-gutter-lg">
+          <h2 id="heading-identity" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Identificação</h2>
+
+          <!-- Nome -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="tank-name" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Nome do aquário</label>
+            <input id="tank-name" name="tankName" type="text" required placeholder="Ex: Plantado Sala 120L" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+
+          <!-- Tipo de água -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Tipo de água</span>
+            <div class="grid grid-cols-2 gap-gutter-sm" role="radiogroup" aria-label="Tipo de água">
+              <!-- COMPONENT: chip-filter-selected -->
+              <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" type="button" role="radio" aria-checked="true" data-water-type="freshwater" class="water-type-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">eco</span>
+                <span data-design-text-token="label-lg">Água doce</span>
+              </button>
+
+              <!-- COMPONENT: chip-action -->
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" type="button" role="radio" aria-checked="false" data-water-type="saltwater" class="water-type-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">water</span>
+                <span data-design-text-token="label-lg">Água salgada</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Estilo / Biótopo -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="tank-subtype" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Estilo do aquário</label>
+            <select id="tank-subtype" name="tankSubtype" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="plantado">Plantado (High/Low Tech)</option>
+              <option value="comunitario">Comunitário</option>
+              <option value="blackwater">Biótopo / Blackwater</option>
+              <option value="ciclideos">Ciclídeos</option>
+            </select>
+          </div>
+
+          <!-- Volume e Data -->
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="tank-volume" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Volume (L)</label>
+              <input id="tank-volume" name="tankVolume" type="number" min="1" value="120" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-lg py-gutter-md font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="tank-date" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Montagem</label>
+              <input id="tank-date" name="tankDate" type="date" value="2026-12-22" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-md font-body text-body-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </div>
+        </section>
+
+        <!-- Target Parameters Section -->
+        <section aria-labelledby="heading-targets" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 id="heading-targets" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Parâmetros-alvo</h2>
+              <p id="targets-subtitle" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Sugestão para água doce plantada</p>
+            </div>
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" id="btn-toggle-advanced-params" aria-expanded="true" aria-controls="advanced-params-panel" class="shrink-0 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">tune</span>
+              <span id="btn-toggle-params-label" data-design-text-token="label-sm">Ocultar</span>
+            </button>
+          </div>
+
+          <!-- Freshwater Targets -->
+          <div id="targets-freshwater" class="grid grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs rounded-sm bg-light-surface-container-low p-gutter-sm">
+              <label for="fw-ph" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">pH (faixa)</label>
+              <input id="fw-ph" type="text" value="6,6 – 7,0" class="w-full rounded-xs bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+            <div class="flex flex-col gap-gutter-xs rounded-sm bg-light-surface-container-low p-gutter-sm">
+              <label for="fw-temp" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Temp. (°C)</label>
+              <input id="fw-temp" type="text" value="24,5 – 26,0" class="w-full rounded-xs bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+            <div class="flex flex-col gap-gutter-xs rounded-sm bg-light-surface-container-low p-gutter-sm">
+              <label for="fw-kh" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">KH (dKH)</label>
+              <input id="fw-kh" type="text" value="3,0 – 5,0" class="w-full rounded-xs bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+            <div class="flex flex-col gap-gutter-xs rounded-sm bg-light-surface-container-low p-gutter-sm">
+              <label for="fw-no3" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">NO3 máx (ppm)</label>
+              <input id="fw-no3" type="text" value="10 – 20" class="w-full rounded-xs bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </div>
+
+          <!-- Saltwater Targets -->
+          <div id="targets-saltwater" hidden class="grid grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs rounded-sm bg-light-surface-container-low p-gutter-sm">
+              <label for="sw-salinity" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Salinidade (sg)</label>
+              <input id="sw-salinity" type="text" value="1.024 – 1.026" class="w-full rounded-xs bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+            <div class="flex flex-col gap-gutter-xs rounded-sm bg-light-surface-container-low p-gutter-sm">
+              <label for="sw-kh" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">KH (dKH)</label>
+              <input id="sw-kh" type="text" value="7,8 – 8,5" class="w-full rounded-xs bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+            <div class="flex flex-col gap-gutter-xs rounded-sm bg-light-surface-container-low p-gutter-sm">
+              <label for="sw-ca" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Cálcio (ppm)</label>
+              <input id="sw-ca" type="text" value="410 – 440" class="w-full rounded-xs bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+            <div class="flex flex-col gap-gutter-xs rounded-sm bg-light-surface-container-low p-gutter-sm">
+              <label for="sw-mg" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Magnésio (ppm)</label>
+              <input id="sw-mg" type="text" value="1280 – 1350" class="w-full rounded-xs bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </div>
+
+          <!-- Detailed / Advanced Parameters Panel -->
+          <div id="advanced-params-panel" class="pt-gutter-md border-t border-light-surface-container flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Avançados e alertas</span>
+              <button type="button" id="btn-reset-params" class="shrink-0 font-label text-label-sm text-light-primary hover:underline">
+                <span data-design-text-token="label-sm">Restaurar</span>
+              </button>
+            </div>
+
+            <!-- Freshwater Advanced -->
+            <div id="advanced-freshwater" class="grid grid-cols-2 gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs rounded-sm bg-light-surface-container-low p-gutter-sm">
+                <label for="fw-gh" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">GH (dGH)</label>
+                <input id="fw-gh" type="text" value="4 – 6" class="w-full rounded-xs bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-gutter-xs rounded-sm bg-light-surface-container-low p-gutter-sm">
+                <label for="fw-po4" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">PO4 (ppm)</label>
+                <input id="fw-po4" type="text" value="0,5 – 1,5" class="w-full rounded-xs bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-gutter-xs rounded-sm bg-light-surface-container-low p-gutter-sm">
+                <label for="fw-co2" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">CO2 (ppm)</label>
+                <input id="fw-co2" type="text" value="20 – 30" class="w-full rounded-xs bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-gutter-xs rounded-sm bg-light-surface-container-low p-gutter-sm">
+                <label for="fw-fe" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Ferro / Fe (ppm)</label>
+                <input id="fw-fe" type="text" value="0,1 – 0,3" class="w-full rounded-xs bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+            </div>
+
+            <!-- Saltwater Advanced -->
+            <div id="advanced-saltwater" hidden class="grid grid-cols-2 gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs rounded-sm bg-light-surface-container-low p-gutter-sm">
+                <label for="sw-ph" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">pH (faixa)</label>
+                <input id="sw-ph" type="text" value="8,1 – 8,3" class="w-full rounded-xs bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-gutter-xs rounded-sm bg-light-surface-container-low p-gutter-sm">
+                <label for="sw-temp" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Temp. (°C)</label>
+                <input id="sw-temp" type="text" value="25,0 – 26,0" class="w-full rounded-xs bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-gutter-xs rounded-sm bg-light-surface-container-low p-gutter-sm">
+                <label for="sw-no3" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">NO3 (ppm)</label>
+                <input id="sw-no3" type="text" value="2 – 10" class="w-full rounded-xs bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-gutter-xs rounded-sm bg-light-surface-container-low p-gutter-sm">
+                <label for="sw-po4" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">PO4 (ppm)</label>
+                <input id="sw-po4" type="text" value="0,03 – 0,08" class="w-full rounded-xs bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+            </div>
+
+            <!-- Alert Toggle + Add Custom Parameter -->
+            <div class="flex items-center justify-between gap-gutter-md rounded-sm bg-light-surface-container-low px-gutter-md py-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">notifications_active</span>
+                <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Alertar fora da faixa ideal</span>
+              </div>
+              <input id="alert-out-of-range" type="checkbox" checked aria-label="Alertar fora da faixa ideal" class="w-4 h-4 rounded-xs text-light-primary border-light-outline-variant focus:ring-light-primary">
+            </div>
+          </div>
+        </section>
+
+      </form>
+    </main>
+
+    <!-- Fixed Bottom Submit Bar -->
+    <div class="fixed bottom-0 left-0 right-0 z-20 max-w-[390px] mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin py-gutter-md">
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" form="new-aquarium-form" id="btn-save-aquarium" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-[0.99]">
+        <span data-design-text-token="label-lg">Adicionar aquário</span>
+      </button>
+      <a href="../aquarium-gallery/GaleriaDeAquarios.html" id="btn-back-after-save" hidden class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-success text-on-success font-label text-label-lg transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="label-lg">Aquário adicionado — voltar à galeria</span>
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const subtypeOptions = {
+        freshwater: [
+          { value: 'plantado', label: 'Plantado (High/Low Tech)' },
+          { value: 'comunitario', label: 'Comunitário' },
+          { value: 'blackwater', label: 'Biótopo / Blackwater' },
+          { value: 'ciclideos', label: 'Ciclídeos' }
+        ],
+        saltwater: [
+          { value: 'nano-reef', label: 'Nano Reef (Corais mistos)' },
+          { value: 'sps', label: 'SPS Dominante' },
+          { value: 'fish-only', label: 'Fish Only' },
+          { value: 'soft', label: 'Corais Moles / LPS' }
+        ]
+      };
+
+      const waterBtns = document.querySelectorAll('.water-type-btn');
+      const subtypeSelect = document.getElementById('tank-subtype');
+      const fwTargets = document.getElementById('targets-freshwater');
+      const swTargets = document.getElementById('targets-saltwater');
+      const fwAdvanced = document.getElementById('advanced-freshwater');
+      const swAdvanced = document.getElementById('advanced-saltwater');
+      const targetsSubtitle = document.getElementById('targets-subtitle');
+      const toggleParamsBtn = document.getElementById('btn-toggle-advanced-params');
+      const toggleParamsLabel = document.getElementById('btn-toggle-params-label');
+      const advancedPanel = document.getElementById('advanced-params-panel');
+      const resetParamsBtn = document.getElementById('btn-reset-params');
+
+      if (toggleParamsBtn && advancedPanel && toggleParamsLabel) {
+        toggleParamsBtn.addEventListener('click', function () {
+          const isExpanded = toggleParamsBtn.getAttribute('aria-expanded') === 'true';
+          if (isExpanded) {
+            advancedPanel.setAttribute('hidden', '');
+            toggleParamsBtn.setAttribute('aria-expanded', 'false');
+            toggleParamsLabel.textContent = 'Personalizar';
+          } else {
+            advancedPanel.removeAttribute('hidden');
+            toggleParamsBtn.setAttribute('aria-expanded', 'true');
+            toggleParamsLabel.textContent = 'Ocultar';
+          }
+        });
+      }
+
+      if (resetParamsBtn) {
+        resetParamsBtn.addEventListener('click', function () {
+          const defaults = {
+            'fw-ph': '6,6 – 7,0', 'fw-temp': '24,5 – 26,0', 'fw-kh': '3,0 – 5,0', 'fw-no3': '10 – 20',
+            'fw-gh': '4 – 6', 'fw-po4': '0,5 – 1,5', 'fw-co2': '20 – 30', 'fw-fe': '0,1 – 0,3',
+            'sw-salinity': '1.024 – 1.026', 'sw-kh': '7,8 – 8,5', 'sw-ca': '410 – 440', 'sw-mg': '1280 – 1350',
+            'sw-ph': '8,1 – 8,3', 'sw-temp': '25,0 – 26,0', 'sw-no3': '2 – 10', 'sw-po4': '0,03 – 0,08'
+          };
+          Object.keys(defaults).forEach(function (id) {
+            const input = document.getElementById(id);
+            if (input) input.value = defaults[id];
+          });
+        });
+      }
+
+      waterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const type = btn.getAttribute('data-water-type');
+          waterBtns.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-checked', active ? 'true' : 'false');
+            if (active) {
+              b.className = 'water-type-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change';
+            } else {
+              b.className = 'water-type-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low';
+            }
+          });
+
+          if (subtypeSelect && subtypeOptions[type]) {
+            subtypeSelect.innerHTML = subtypeOptions[type].map(function (opt) {
+              return '<option value="' + opt.value + '">' + opt.label + '</option>';
+            }).join('');
+          }
+
+          if (type === 'freshwater') {
+            fwTargets.removeAttribute('hidden');
+            swTargets.setAttribute('hidden', '');
+            if (fwAdvanced) fwAdvanced.removeAttribute('hidden');
+            if (swAdvanced) swAdvanced.setAttribute('hidden', '');
+            targetsSubtitle.textContent = 'Sugestão para água doce plantada';
+          } else {
+            swTargets.removeAttribute('hidden');
+            fwTargets.setAttribute('hidden', '');
+            if (swAdvanced) swAdvanced.removeAttribute('hidden');
+            if (fwAdvanced) fwAdvanced.setAttribute('hidden', '');
+            targetsSubtitle.textContent = 'Sugestão para aquário marinho / reef';
+          }
+        });
+      });
+
+      const photoInput = document.getElementById('tank-photo-input');
+      const photoPreview = document.getElementById('photo-preview');
+      const photoPlaceholder = document.getElementById('photo-placeholder');
+
+      if (photoInput) {
+        photoInput.addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            photoPreview.src = ev.target.result;
+            photoPreview.removeAttribute('hidden');
+            photoPlaceholder.setAttribute('hidden', '');
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      const form = document.getElementById('new-aquarium-form');
+      const saveBtn = document.getElementById('btn-save-aquarium');
+      const backAfterSave = document.getElementById('btn-back-after-save');
+      if (form && saveBtn && backAfterSave) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          saveBtn.setAttribute('hidden', '');
+          backAfterSave.removeAttribute('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

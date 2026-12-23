@@ -1,0 +1,2234 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhes do Aquário — AquaLog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4c1f9d52ed30cb3b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#005A71',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0E7490',
+        'light-on-primary-container': '#D3F1FF',
+        'light-secondary': '#46626E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C9E7F5',
+        'light-on-secondary-container': '#17343F',
+        'light-tertiary': '#A8002F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D40C40',
+        'light-on-tertiary-container': '#FFE7E7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAFC',
+        'light-on-background': '#181C1E',
+        'light-surface': '#F7FAFC',
+        'light-surface-dim': '#D7DADC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F6',
+        'light-surface-container': '#EBEEF0',
+        'light-surface-container-high': '#E5E9EB',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#181C1E',
+        'light-surface-variant': '#DAE4E9',
+        'light-on-surface-variant': '#3F484C',
+        'light-outline': '#6F787D',
+        'light-outline-variant': '#BEC8CD',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EEF1F3',
+        'light-inverse-primary': '#81D1F0',
+        'dark-primary': '#81D1F0',
+        'dark-on-primary': '#003544',
+        'dark-primary-container': '#0E7490',
+        'dark-on-primary-container': '#D3F1FF',
+        'dark-secondary': '#AECBD9',
+        'dark-on-secondary': '#17343F',
+        'dark-secondary-container': '#314D58',
+        'dark-on-secondary-container': '#C9E7F5',
+        'dark-tertiary': '#FFB3B6',
+        'dark-on-tertiary': '#68001A',
+        'dark-tertiary-container': '#D40C40',
+        'dark-on-tertiary-container': '#FFE7E7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101416',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101416',
+        'dark-surface-dim': '#101416',
+        'dark-surface-bright': '#363A3C',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#181C1E',
+        'dark-surface-container': '#1C2022',
+        'dark-surface-container-high': '#262B2C',
+        'dark-surface-container-highest': '#313537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#3F484C',
+        'dark-on-surface-variant': '#BEC8CD',
+        'dark-outline': '#899297',
+        'dark-outline-variant': '#3F484C',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#006781',
+      },
+      borderRadius: {
+        'xs': '8px',
+        'sm': '12px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Rubik"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="h-screen min-h-screen max-w-[390px] mx-auto bg-light-surface flex flex-col relative overflow-hidden">
+
+    <!-- Contextual Detail Header -->
+    <header class="shrink-0 z-20 bg-light-surface border-b border-light-surface-container-high px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <!-- COMPONENT: button-icon -->
+        <a href="../aquarium-gallery/GaleriaDeAquarios.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Voltar para galeria" class="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Plantado Amazônico</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Água doce • 180 L</p>
+        </div>
+      </div>
+
+      <!-- COMPONENT: button-icon -->
+      <button type="button" id="btn-open-measurement-modal" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Registrar medição" class="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-95">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_chart</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-h-0 px-page-margin pt-gutter-md pb-20 flex flex-col gap-gutter-md overflow-hidden">
+
+      <!-- Hero Photo + Key Specs Card -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="shrink-0 w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden shadow-sm flex flex-col">
+        <div class="relative aspect-video w-full bg-light-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHSUkX7GoLHF0c5eb6qi9iMhK7aR6MwzBKnhScqx37I98TQa-Q1mna4ggzoSpgLRYuuIwuCKNy2vA1XkorZdFAoZkmbmk268JBkA0dvBJmWnFDo7K8-8xCFzieNyGBGj37sLFPNr7uCfIdINQbx5kIRcm3LEfhBPsBfMMlYvzHtJkmaDZnmKFNqP5vZM3XClx7s2Et6olUk7vEJ69XDRyIOKwoqEtPjKl-yU_FfMrcDuWW6PQiyzHk7Q" alt="Aquário Plantado Amazônico de 180 litros com tronco natural e plantas aquáticas" class="w-full h-full object-cover" data-stitch-original-src="6371bf1217501169===../../images/tank_planted_180.jpg">
+          <span class="absolute top-gutter-md right-gutter-md px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shadow-sm" data-design-text-token="label-sm">
+            Estável
+          </span>
+        </div>
+
+        <div class="p-gutter-md grid grid-cols-3 gap-gutter-sm">
+          <div class="rounded-sm bg-light-surface-container-low p-gutter-sm">
+            <span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Montagem</span>
+            <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">14 Mar 26</span>
+          </div>
+          <div class="rounded-sm bg-light-surface-container-low p-gutter-sm">
+            <span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Fotoperíodo</span>
+            <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">8h / dia</span>
+          </div>
+          <div class="rounded-sm bg-light-surface-container-low p-gutter-sm">
+            <span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">CO2</span>
+            <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">25 ppm</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Segmented Tabs (Rotinas / Parâmetros / Fauna) -->
+      <!-- COMPONENT: tabs-horizontal -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex-1 min-h-0 w-full flex flex-col gap-gutter-md overflow-hidden">
+        <div role="tablist" aria-label="Detalhes do aquário" class="shrink-0 grid grid-cols-3 p-gutter-xs rounded-md bg-light-surface-container">
+          <button role="tab" id="detail-tab-routines" aria-selected="true" aria-controls="detail-panel-routines" tabindex="0" class="detail-tab py-gutter-sm px-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm shadow-sm">
+            <span data-design-text-token="label-sm">Rotinas (3)</span>
+          </button>
+          <button role="tab" id="detail-tab-params" aria-selected="false" aria-controls="detail-panel-params" tabindex="-1" class="detail-tab py-gutter-sm px-gutter-sm rounded-sm text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface">
+            <span data-design-text-token="label-sm">Parâmetros</span>
+          </button>
+          <button role="tab" id="detail-tab-fauna" aria-selected="false" aria-controls="detail-panel-fauna" tabindex="-1" class="detail-tab py-gutter-sm px-gutter-sm rounded-sm text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface">
+            <span data-design-text-token="label-sm">Fauna &amp; Flora</span>
+          </button>
+        </div>
+
+        <!-- Panel 1: Routines -->
+        <div role="tabpanel" id="detail-panel-routines" aria-labelledby="detail-tab-routines" tabindex="0" class="flex-1 min-h-0 flex flex-col gap-gutter-sm overflow-hidden">
+          <div class="shrink-0 bg-light-surface py-gutter-xs border-b border-light-surface-container-high flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Rotinas do aquário</h2>
+            <button type="button" id="btn-open-routine-modal" class="font-label text-label-sm text-light-primary hover:underline">
+              <span data-design-text-token="label-sm">+ Nova rotina</span>
+            </button>
+          </div>
+
+          <div id="routines-list" class="flex-1 min-h-0 overflow-y-auto flex flex-col gap-gutter-sm pb-gutter-md">
+            <article data-routine-card data-routine-cat="fertilizacao" data-routine-freq="Diária" data-routine-detail="5 ml • Seg, Qua, Sex" data-routine-status="due" data-routine-badge="Concluir" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex items-center justify-between gap-gutter-md cursor-pointer hover:border-light-primary transition-colors">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <div class="w-9 h-9 rounded-sm bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">science</span>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Fertilização NPK + Ferro</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">5 ml • Seg, Qua, Sex</p>
+                </div>
+              </div>
+              <button type="button" class="quick-done-btn shrink-0 px-gutter-md py-gutter-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-sm">
+                <span data-design-text-token="label-sm">Concluir</span>
+              </button>
+            </article>
+
+            <article data-routine-card data-routine-cat="manutencao" data-routine-freq="Semanal" data-routine-detail="Domingos" data-routine-status="scheduled" data-routine-badge="Em 5d" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex items-center justify-between gap-gutter-md cursor-pointer hover:border-light-primary transition-colors">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <div class="w-9 h-9 rounded-sm bg-light-surface-container-low text-light-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cleaning_services</span>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">TPA 30% + Sifonagem</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Semanal • Domingos</p>
+                </div>
+              </div>
+              <span class="routine-badge shrink-0 font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Em 5d</span>
+            </article>
+
+            <article data-routine-card data-routine-cat="manutencao" data-routine-freq="Mensal" data-routine-detail="Troca de perlon" data-routine-status="scheduled" data-routine-badge="Em 12d" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex items-center justify-between gap-gutter-md cursor-pointer hover:border-light-primary transition-colors">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <div class="w-9 h-9 rounded-sm bg-light-surface-container-low text-light-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">filter_alt</span>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Limpeza do canister</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Mensal • Troca de perlon</p>
+                </div>
+              </div>
+              <span class="routine-badge shrink-0 font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Em 12d</span>
+            </article>
+          </div>
+        </div>
+
+        <!-- Panel 2: Parameters Evolution & History -->
+        <div role="tabpanel" id="detail-panel-params" aria-labelledby="detail-tab-params" tabindex="0" hidden class="flex-1 min-h-0 flex flex-col gap-gutter-sm overflow-hidden">
+          <div class="shrink-0 bg-light-surface py-gutter-xs border-b border-light-surface-container-high flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Evolução dos parâmetros</h2>
+          </div>
+
+          <div class="flex-1 min-h-0 overflow-y-auto flex flex-col gap-gutter-md pb-gutter-md">
+
+          <!-- Evolution Chart Card -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 id="chart-param-title" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Evolução de pH</h3>
+                <p id="chart-param-target" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Faixa ideal: 6,6 – 7,0</p>
+              </div>
+              <span id="chart-status-badge" class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Na faixa</span>
+            </header>
+
+            <!-- Parameter Switcher Pills -->
+            <div id="param-pills-row" class="flex items-center gap-gutter-xs overflow-x-auto" role="group" aria-label="Selecionar parâmetro para gráfico">
+              <button type="button" data-param-key="0" aria-pressed="true" class="param-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+                <span data-design-text-token="label-sm">pH</span>
+              </button>
+              <button type="button" data-param-key="1" aria-pressed="false" class="param-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">
+                <span data-design-text-token="label-sm">NO3</span>
+              </button>
+              <button type="button" data-param-key="2" aria-pressed="false" class="param-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">
+                <span data-design-text-token="label-sm">KH</span>
+              </button>
+              <button type="button" data-param-key="3" aria-pressed="false" class="param-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">
+                <span data-design-text-token="label-sm">Temp.</span>
+              </button>
+            </div>
+
+            <!-- Inline SVG Trend Chart -->
+            <div class="w-full rounded-sm bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+              <svg id="evolution-svg" viewBox="0 0 300 110" class="w-full h-28 overflow-visible" role="img" aria-label="Gráfico de evolução do parâmetro">
+                <rect x="0" y="25" width="300" height="45" rx="4" fill="#DCFCE7" opacity="0.65"></rect>
+                <line x1="0" y1="25" x2="300" y2="25" stroke="#BEC8CD" stroke-dasharray="3 3" stroke-width="1"></line>
+                <line x1="0" y1="70" x2="300" y2="70" stroke="#BEC8CD" stroke-dasharray="3 3" stroke-width="1"></line>
+                <polyline id="chart-polyline" fill="none" stroke="#005A71" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="10,48 66,46 122,50 178,48 234,47 290,48"></polyline>
+                <g id="chart-points">
+                  <circle cx="10" cy="48" r="4" fill="#FFFFFF" stroke="#005A71" stroke-width="2"></circle>
+                  <circle cx="66" cy="46" r="4" fill="#FFFFFF" stroke="#005A71" stroke-width="2"></circle>
+                  <circle cx="122" cy="50" r="4" fill="#FFFFFF" stroke="#005A71" stroke-width="2"></circle>
+                  <circle cx="178" cy="48" r="4" fill="#FFFFFF" stroke="#005A71" stroke-width="2"></circle>
+                  <circle cx="234" cy="47" r="4" fill="#FFFFFF" stroke="#005A71" stroke-width="2"></circle>
+                  <circle cx="290" cy="48" r="5" fill="#005A71" stroke="#FFFFFF" stroke-width="2"></circle>
+                </g>
+              </svg>
+              <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                <span data-design-text-token="mono-sm">22 Nov</span>
+                <span data-design-text-token="mono-sm">06 Dez</span>
+                <span data-design-text-token="mono-sm">22 Dez</span>
+              </div>
+            </div>
+
+            <!-- Summary Stats Row -->
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <div class="rounded-sm bg-light-surface-container-low p-gutter-sm">
+                <span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Atual</span>
+                <span id="stat-current" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">6,8</span>
+              </div>
+              <div class="rounded-sm bg-light-surface-container-low p-gutter-sm">
+                <span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Média 30d</span>
+                <span id="stat-avg" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">6,8</span>
+              </div>
+              <div class="rounded-sm bg-light-surface-container-low p-gutter-sm">
+                <span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Variação</span>
+                <span id="stat-delta" class="font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md">0,0</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Measurement History List (Date, Time, Edit action + Pagination) -->
+          <section aria-labelledby="heading-history" class="flex flex-col gap-gutter-md pt-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h3 id="heading-history" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Histórico de medições</h3>
+              <span id="history-count" class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">8 medições</span>
+            </div>
+
+            <div class="w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden">
+              <table id="history-table" class="w-full border-collapse text-left">
+                <thead>
+                  <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Data</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Hora</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-right font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Ação</th>
+                  </tr>
+                </thead>
+                <tbody id="history-tbody" class="divide-y divide-light-surface-container">
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">22/12/2026</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">15:20</td>
+                    <td class="px-gutter-md py-gutter-sm text-right">
+                      <button type="button" data-measure-id="m-1" class="edit-measure-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-primary font-label text-label-sm hover:bg-light-secondary-container transition-colors">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                        <span data-design-text-token="label-sm">Editar</span>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">16/12/2026</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">19:05</td>
+                    <td class="px-gutter-md py-gutter-sm text-right">
+                      <button type="button" data-measure-id="m-2" class="edit-measure-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-primary font-label text-label-sm hover:bg-light-secondary-container transition-colors">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                        <span data-design-text-token="label-sm">Editar</span>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">09/12/2026</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">18:40</td>
+                    <td class="px-gutter-md py-gutter-sm text-right">
+                      <button type="button" data-measure-id="m-3" class="edit-measure-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-primary font-label text-label-sm hover:bg-light-secondary-container transition-colors">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                        <span data-design-text-token="label-sm">Editar</span>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">02/12/2026</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10:15</td>
+                    <td class="px-gutter-md py-gutter-sm text-right">
+                      <button type="button" data-measure-id="m-4" class="edit-measure-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-primary font-label text-label-sm hover:bg-light-secondary-container transition-colors">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                        <span data-design-text-token="label-sm">Editar</span>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">25/11/2026</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">14:50</td>
+                    <td class="px-gutter-md py-gutter-sm text-right">
+                      <button type="button" data-measure-id="m-5" class="edit-measure-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-primary font-label text-label-sm hover:bg-light-secondary-container transition-colors">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                        <span data-design-text-token="label-sm">Editar</span>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div id="history-pagination" class="flex items-center justify-between gap-gutter-sm border-t border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm">
+                <span id="history-page-info" class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Página 1 de 2</span>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" id="btn-history-prev" disabled aria-label="Página anterior" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface disabled:opacity-40 hover:bg-light-surface-container transition-colors">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
+                    <span data-design-text-token="label-sm">Anterior</span>
+                  </button>
+                  <button type="button" id="btn-history-next" aria-label="Próxima página" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface disabled:opacity-40 hover:bg-light-surface-container transition-colors">
+                    <span data-design-text-token="label-sm">Próxima</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+          </div>
+        </div>
+
+        <!-- Panel 3: Fauna & Flora -->
+        <div role="tabpanel" id="detail-panel-fauna" aria-labelledby="detail-tab-fauna" tabindex="0" hidden class="flex-1 min-h-0 flex flex-col gap-gutter-sm overflow-hidden">
+          <div class="shrink-0 bg-light-surface py-gutter-xs border-b border-light-surface-container-high flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Habitantes e plantas</h2>
+            <button type="button" id="btn-open-inhabitant-modal" class="font-label text-label-sm text-light-primary hover:underline">
+              <span data-design-text-token="label-sm">+ Novo habitante</span>
+            </button>
+          </div>
+
+          <div class="flex-1 min-h-0 overflow-y-auto flex flex-col gap-gutter-md pb-gutter-md">
+
+          <!-- Biological Summary KPIs -->
+          <div aria-label="Resumo biológico" class="grid grid-cols-3 gap-gutter-sm">
+            <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col items-center text-center gap-gutter-xs shadow-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Fauna</span>
+              <span id="fauna-kpi-total" class="font-mono text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">35</span>
+              <span id="fauna-kpi-species" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">4 espécies</span>
+            </div>
+            <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col items-center text-center gap-gutter-xs shadow-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Plantas</span>
+              <span id="flora-kpi-total" class="font-mono text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">5</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">3 zonas</span>
+            </div>
+            <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col items-center text-center gap-gutter-xs shadow-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Biocarga</span>
+              <span class="font-mono text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">68%</span>
+              <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">Equilibrada</span>
+            </div>
+          </div>
+
+          <!-- Category Filter Chips -->
+          <div id="inhabitant-filter-row" class="flex flex-wrap gap-gutter-sm" role="group" aria-label="Filtrar por categoria">
+            <button type="button" data-bio-filter="all" aria-pressed="true" class="bio-filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm border border-transparent">
+              <span data-design-text-token="label-sm">Todos (9)</span>
+            </button>
+            <button type="button" data-bio-filter="fish" aria-pressed="false" class="bio-filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm border border-light-outline-variant">
+              <span data-design-text-token="label-sm">Peixes (3)</span>
+            </button>
+            <button type="button" data-bio-filter="inverts" aria-pressed="false" class="bio-filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm border border-light-outline-variant">
+              <span data-design-text-token="label-sm">Invertebrados (1)</span>
+            </button>
+            <button type="button" data-bio-filter="flora" aria-pressed="false" class="bio-filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm border border-light-outline-variant">
+              <span data-design-text-token="label-sm">Plantas (5)</span>
+            </button>
+          </div>
+
+          <!-- Section: Fauna -->
+          <section id="bio-section-fauna" aria-label="Fauna" class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Fauna (peixes e invertebrados)</h3>
+              <span id="bio-fauna-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">35 ind.</span>
+            </div>
+            <div id="bio-list-fauna" class="flex flex-col gap-gutter-sm">
+              <article data-bio-kind="fish" class="bio-card cursor-pointer transition-colors hover:border-light-primary rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-sm" tabindex="0">
+                <div class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-md min-w-0">
+                    <div class="w-10 h-10 rounded-sm bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                      <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">15x</span>
+                    </div>
+                    <div class="min-w-0">
+                      <h4 class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Neon Cardinal</h4>
+                      <p class="font-body text-body-sm text-light-on-surface-variant italic" data-design-text-token="body-sm">Paracheirodon axelrodi</p>
+                    </div>
+                  </div>
+                  <span class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Meio • Cardume</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-surface-container font-body text-body-sm text-light-on-surface-variant">
+                  <span data-design-text-token="body-sm">pH 6,0–7,0 • 24–27°C</span>
+                  <span class="font-label text-label-sm text-success tabular-nums" data-design-text-token="label-sm">Desde 28 Mar</span>
+                </div>
+              </article>
+
+              <article data-bio-kind="fish" class="bio-card cursor-pointer transition-colors hover:border-light-primary rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-sm" tabindex="0">
+                <div class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-md min-w-0">
+                    <div class="w-10 h-10 rounded-sm bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                      <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">6x</span>
+                    </div>
+                    <div class="min-w-0">
+                      <h4 class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Corydora Sterbai</h4>
+                      <p class="font-body text-body-sm text-light-on-surface-variant italic" data-design-text-token="body-sm">Corydoras sterbai</p>
+                    </div>
+                  </div>
+                  <span class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Fundo • Pacífico</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-surface-container font-body text-body-sm text-light-on-surface-variant">
+                  <span data-design-text-token="body-sm">Substrato fino • 24–28°C</span>
+                  <span class="font-label text-label-sm text-success tabular-nums" data-design-text-token="label-sm">Desde 02 Abr</span>
+                </div>
+              </article>
+
+              <article data-bio-kind="fish" class="bio-card cursor-pointer transition-colors hover:border-light-primary rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-sm" tabindex="0">
+                <div class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-md min-w-0">
+                    <div class="w-10 h-10 rounded-sm bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                      <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">4x</span>
+                    </div>
+                    <div class="min-w-0">
+                      <h4 class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Otocinclus</h4>
+                      <p class="font-body text-body-sm text-light-on-surface-variant italic" data-design-text-token="body-sm">Otocinclus vittatus</p>
+                    </div>
+                  </div>
+                  <span class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Algas • Folhas</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-surface-container font-body text-body-sm text-light-on-surface-variant">
+                  <span data-design-text-token="body-sm">Herbívoro • pH 6,5–7,2</span>
+                  <span class="font-label text-label-sm text-success tabular-nums" data-design-text-token="label-sm">Desde 05 Abr</span>
+                </div>
+              </article>
+
+              <article data-bio-kind="inverts" class="bio-card cursor-pointer transition-colors hover:border-light-primary rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-sm" tabindex="0">
+                <div class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-md min-w-0">
+                    <div class="w-10 h-10 rounded-sm bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center shrink-0">
+                      <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">10x</span>
+                    </div>
+                    <div class="min-w-0">
+                      <h4 class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Neocaridina Red</h4>
+                      <p class="font-body text-body-sm text-light-on-surface-variant italic" data-design-text-token="body-sm">Neocaridina davidi</p>
+                    </div>
+                  </div>
+                  <span class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Invertebrado</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-surface-container font-body text-body-sm text-light-on-surface-variant">
+                  <span data-design-text-token="body-sm">Zero cobre • KH 3–6</span>
+                  <span class="font-label text-label-sm text-success tabular-nums" data-design-text-token="label-sm">Desde 12 Abr</span>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Section: Flora -->
+          <section id="bio-section-flora" aria-label="Flora" class="flex flex-col gap-gutter-sm pt-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Flora (plantas aquáticas)</h3>
+              <span id="bio-flora-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">5 espécies</span>
+            </div>
+            <div id="bio-list-flora" class="flex flex-col gap-gutter-sm">
+              <article data-bio-kind="flora" class="bio-card cursor-pointer transition-colors hover:border-light-primary rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-sm" tabindex="0">
+                <div class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-md min-w-0">
+                    <div class="w-10 h-10 rounded-sm bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span>
+                    </div>
+                    <div class="min-w-0">
+                      <h4 class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Rotala H&#39;ra</h4>
+                      <p class="font-body text-body-sm text-light-on-surface-variant italic" data-design-text-token="body-sm">Rotala rotundifolia &#39;H&#39;ra&#39;</p>
+                    </div>
+                  </div>
+                  <span class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Alta demanda</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-surface-container font-body text-body-sm text-light-on-surface-variant">
+                  <span data-design-text-token="body-sm">Fundo • Luz alta + CO2 25 ppm</span>
+                  <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">Poda semanal</span>
+                </div>
+              </article>
+
+              <article data-bio-kind="flora" class="bio-card cursor-pointer transition-colors hover:border-light-primary rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-sm" tabindex="0">
+                <div class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-md min-w-0">
+                    <div class="w-10 h-10 rounded-sm bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span>
+                    </div>
+                    <div class="min-w-0">
+                      <h4 class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Ludwigia Super Red</h4>
+                      <p class="font-body text-body-sm text-light-on-surface-variant italic" data-design-text-token="body-sm">Ludwigia palustris</p>
+                    </div>
+                  </div>
+                  <span class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Média-alta</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-surface-container font-body text-body-sm text-light-on-surface-variant">
+                  <span data-design-text-token="body-sm">Plano médio • Ferro + CO2</span>
+                  <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">Poda 15d</span>
+                </div>
+              </article>
+
+              <article data-bio-kind="flora" class="bio-card cursor-pointer transition-colors hover:border-light-primary rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-sm" tabindex="0">
+                <div class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-md min-w-0">
+                    <div class="w-10 h-10 rounded-sm bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">grass</span>
+                    </div>
+                    <div class="min-w-0">
+                      <h4 class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Monte Carlo</h4>
+                      <p class="font-body text-body-sm text-light-on-surface-variant italic" data-design-text-token="body-sm">Micranthemum tweediei</p>
+                    </div>
+                  </div>
+                  <span class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Alta demanda</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-surface-container font-body text-body-sm text-light-on-surface-variant">
+                  <span data-design-text-token="body-sm">Carpete • Substrato fértil + CO2</span>
+                  <span class="font-label text-label-sm text-success tabular-nums" data-design-text-token="label-sm">Fechado</span>
+                </div>
+              </article>
+
+              <article data-bio-kind="flora" class="bio-card cursor-pointer transition-colors hover:border-light-primary rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-sm" tabindex="0">
+                <div class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-md min-w-0">
+                    <div class="w-10 h-10 rounded-sm bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">spa</span>
+                    </div>
+                    <div class="min-w-0">
+                      <h4 class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Anubia Nana</h4>
+                      <p class="font-body text-body-sm text-light-on-surface-variant italic" data-design-text-token="body-sm">Anubias barteri var. nana</p>
+                    </div>
+                  </div>
+                  <span class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Baixa demanda</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-surface-container font-body text-body-sm text-light-on-surface-variant">
+                  <span data-design-text-token="body-sm">Epífita no tronco • Sombra</span>
+                  <span class="font-label text-label-sm text-success tabular-nums" data-design-text-token="label-sm">Estável</span>
+                </div>
+              </article>
+
+              <article data-bio-kind="flora" class="bio-card cursor-pointer transition-colors hover:border-light-primary rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-sm" tabindex="0">
+                <div class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-md min-w-0">
+                    <div class="w-10 h-10 rounded-sm bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">spa</span>
+                    </div>
+                    <div class="min-w-0">
+                      <h4 class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Samambaia de Java</h4>
+                      <p class="font-body text-body-sm text-light-on-surface-variant italic" data-design-text-token="body-sm">Microsorum pteropus</p>
+                    </div>
+                  </div>
+                  <span class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Baixa demanda</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-surface-container font-body text-body-sm text-light-on-surface-variant">
+                  <span data-design-text-token="body-sm">Epífita na rocha • Rizoma exposto</span>
+                  <span class="font-label text-label-sm text-success tabular-nums" data-design-text-token="label-sm">Estável</span>
+                </div>
+              </article>
+            </div>
+          </section>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- Nova medição Modal -->
+    <div id="new-measurement-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-measurement-title" class="fixed inset-0 z-40 max-w-[390px] mx-auto bg-light-on-surface/40 flex items-end justify-center pt-gutter-xl">
+      <div class="w-full max-h-[88vh] rounded-t-xl bg-light-surface border-t border-light-outline-variant p-page-margin shadow-xl flex flex-col gap-gutter-md">
+        <div class="shrink-0 flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 id="modal-measurement-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Nova medição</h2>
+            <p id="modal-tank-type-desc" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Parâmetros de água doce plantado</p>
+          </div>
+          <button type="button" id="btn-close-modal" aria-label="Fechar modal" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form id="modal-param-form" class="flex flex-col gap-gutter-md flex-1 min-h-0">
+          <!-- Fixed Top Fields: Aquário (read-only), Data/Hora, Valores medidos header -->
+          <div class="shrink-0 flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Aquário</span>
+              <div class="flex items-center justify-between gap-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm text-light-on-surface" aria-label="Aquário selecionado: Plantado Amazônico, 180 litros (somente leitura)">
+                <div class="flex items-center gap-gutter-xs min-w-0">
+                  <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0" aria-hidden="true">water</span>
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Plantado Amazônico • 180 L</span>
+                </div>
+                <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant shrink-0" aria-hidden="true">lock</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="modal-param-date" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Data</label>
+                <input id="modal-param-date" type="date" value="2026-12-22" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="modal-param-time" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Hora</label>
+                <input id="modal-param-time" type="time" value="15:20" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Valores medidos</h3>
+              <button type="button" id="btn-modal-custom-param" aria-expanded="false" aria-controls="modal-custom-param-card" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-sm">Personalizar</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Scrollable Fields: Custom parameter card, measured values grid, notes -->
+          <div class="flex-1 min-h-0 overflow-y-auto flex flex-col gap-gutter-md pr-gutter-xs">
+            <div id="modal-custom-param-card" hidden class="rounded-lg bg-light-surface-container-lowest border border-light-primary p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Criar parâmetro personalizado</span>
+                <button type="button" id="btn-modal-close-custom" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">
+                  <span data-design-text-token="label-sm">Fechar</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-sm">
+                <div class="col-span-2 flex flex-col gap-gutter-xs">
+                  <label for="modal-custom-name" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Nome</label>
+                  <input id="modal-custom-name" type="text" placeholder="Ex: Ferro (Fe)" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="modal-custom-unit" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Unidade</label>
+                  <input id="modal-custom-unit" type="text" placeholder="ppm" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface">
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="modal-custom-target" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Faixa ideal</label>
+                  <input id="modal-custom-target" type="text" placeholder="0,1 – 0,3" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="modal-custom-val" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Valor atual</label>
+                  <input id="modal-custom-val" type="text" placeholder="0,2" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface">
+                </div>
+              </div>
+              <div class="flex justify-end pt-gutter-xs">
+                <button type="button" id="btn-modal-add-custom" class="px-gutter-md py-gutter-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Adicionar à lista</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="modal-params-grid" class="grid grid-cols-2 gap-gutter-sm"></div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="modal-param-notes" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Observações</label>
+              <textarea id="modal-param-notes" rows="2" placeholder="Ex: Medição feita antes da TPA semanal..." class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+            </div>
+          </div>
+
+          <div id="delete-measurement-confirm" hidden class="shrink-0 rounded-md bg-light-tertiary-container/15 border border-light-tertiary p-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-light-tertiary" data-design-text-token="body-sm">Excluir esta medição?</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" id="btn-cancel-delete-measurement" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container text-light-on-surface font-label text-label-sm">
+                <span data-design-text-token="label-sm">Não</span>
+              </button>
+              <button type="button" id="btn-confirm-delete-measurement" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-tertiary text-light-on-primary font-label text-label-sm">
+                <span data-design-text-token="label-sm">Excluir</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="shrink-0 flex items-center gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant/60">
+            <button type="button" id="btn-delete-measurement" hidden class="py-gutter-md px-gutter-md rounded-md border border-light-tertiary text-light-tertiary font-label text-label-sm hover:bg-light-tertiary-container/15 transition-colors">
+              <span data-design-text-token="label-sm">Excluir</span>
+            </button>
+            <button type="button" id="btn-cancel-modal" class="flex-1 py-gutter-md px-gutter-lg rounded-md bg-light-surface-container text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high transition-colors">
+              <span data-design-text-token="label-lg">Cancelar</span>
+            </button>
+            <button type="submit" id="btn-submit-measurement" class="flex-1 py-gutter-md px-gutter-lg rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
+              <span data-design-text-token="label-lg">Salvar medição</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Novo habitante Modal -->
+    <div id="new-inhabitant-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-inhabitant-title" class="fixed inset-0 z-40 max-w-[390px] mx-auto bg-light-on-surface/40 flex items-end justify-center pt-gutter-xl">
+      <div class="w-full rounded-t-xl bg-light-surface border-t border-light-outline-variant p-page-margin shadow-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 id="modal-inhabitant-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Novo habitante</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Plantado Amazônico • 180 L</p>
+          </div>
+          <button type="button" id="btn-close-inhabitant-modal" aria-label="Fechar modal" class="flex h-10 w-10 items-center justify-center rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form id="modal-inhabitant-form" class="flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-3 gap-gutter-xs" role="group" aria-label="Categoria do habitante">
+            <button type="button" data-inhabitant-cat="fish" aria-pressed="true" class="inhabitant-cat-btn py-gutter-sm px-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-sm">
+              <span data-design-text-token="label-sm">Peixe</span>
+            </button>
+            <button type="button" data-inhabitant-cat="inverts" aria-pressed="false" class="inhabitant-cat-btn py-gutter-sm px-gutter-sm rounded-md bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">
+              <span data-design-text-token="label-sm">Invertebrado</span>
+            </button>
+            <button type="button" data-inhabitant-cat="flora" aria-pressed="false" class="inhabitant-cat-btn py-gutter-sm px-gutter-sm rounded-md bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">
+              <span data-design-text-token="label-sm">Planta</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <div class="col-span-2 flex flex-col gap-gutter-xs">
+              <label for="input-inhabitant-name" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Nome popular</label>
+              <input id="input-inhabitant-name" type="text" placeholder="Ex: Rodóstomo" required class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="input-inhabitant-qty" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Qtd. / Demanda</label>
+              <input id="input-inhabitant-qty" type="text" value="6x" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="input-inhabitant-sci" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Nome científico</label>
+            <input id="input-inhabitant-sci" type="text" placeholder="Ex: Hemigrammus rhodostomus" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="input-inhabitant-zone" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Zona / Comportamento</label>
+              <input id="input-inhabitant-zone" type="text" placeholder="Ex: Meio • Cardume" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="input-inhabitant-notes" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Parâmetros / Luz</label>
+              <input id="input-inhabitant-notes" type="text" placeholder="Ex: pH 6,2–7,0 • 25°C" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+            <button type="button" id="btn-cancel-inhabitant-modal" class="flex-1 py-gutter-md px-gutter-lg rounded-md bg-light-surface-container text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high transition-colors">
+              <span data-design-text-token="label-lg">Cancelar</span>
+            </button>
+            <button type="submit" class="flex-1 py-gutter-md px-gutter-lg rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
+              <span data-design-text-token="label-lg">Adicionar</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Edit / Remove Inhabitant Modal -->
+    <div id="edit-species-modal" role="dialog" aria-modal="true" aria-labelledby="edit-species-title" hidden class="fixed inset-0 z-40 max-w-[390px] mx-auto bg-light-on-surface/40 flex items-end justify-center pt-gutter-xl">
+      <div class="w-full rounded-t-xl bg-light-surface border-t border-light-outline-variant p-page-margin shadow-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 id="edit-species-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Editar habitante</h2>
+            <p id="edit-species-subtitle" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Plantado Amazônico • 180 L</p>
+          </div>
+          <button type="button" id="btn-close-edit-modal" aria-label="Fechar modal" class="flex h-10 w-10 items-center justify-center rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form id="edit-species-form" class="flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-3 gap-gutter-xs" role="group" aria-label="Categoria do habitante">
+            <button type="button" data-edit-cat="fish" aria-pressed="true" class="edit-cat-btn py-gutter-sm px-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-sm">
+              <span data-design-text-token="label-sm">Peixe</span>
+            </button>
+            <button type="button" data-edit-cat="inverts" aria-pressed="false" class="edit-cat-btn py-gutter-sm px-gutter-sm rounded-md bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">
+              <span data-design-text-token="label-sm">Invertebrado</span>
+            </button>
+            <button type="button" data-edit-cat="flora" aria-pressed="false" class="edit-cat-btn py-gutter-sm px-gutter-sm rounded-md bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">
+              <span data-design-text-token="label-sm">Planta</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <div class="col-span-2 flex flex-col gap-gutter-xs">
+              <label for="edit-species-name" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Nome popular</label>
+              <input id="edit-species-name" type="text" required class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="edit-species-tag" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Qtd. / Demanda</label>
+              <input id="edit-species-tag" type="text" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="edit-species-sci" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Nome científico</label>
+            <input id="edit-species-sci" type="text" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="edit-species-zone" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Zona / Comportamento</label>
+              <input id="edit-species-zone" type="text" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="edit-species-notes" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Parâmetros / Luz</label>
+              <input id="edit-species-notes" type="text" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </div>
+
+          <!-- Inline Delete Confirmation -->
+          <div id="delete-species-confirm" hidden class="rounded-md bg-light-tertiary-container/20 border border-light-tertiary p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-tertiary" data-design-text-token="label-sm">Remover este item?</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" id="btn-cancel-delete-species" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">
+                <span data-design-text-token="label-sm">Não</span>
+              </button>
+              <button type="button" id="btn-confirm-delete-species" class="px-gutter-md py-gutter-xs rounded-sm bg-light-tertiary text-light-on-primary font-label text-label-sm">
+                <span data-design-text-token="label-sm">Excluir</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+            <button type="button" id="btn-trigger-delete-species" class="py-gutter-md px-gutter-md rounded-md border border-light-tertiary text-light-tertiary font-label text-label-sm hover:bg-light-tertiary-container/15">
+              <span data-design-text-token="label-sm">Remover</span>
+            </button>
+            <button type="button" id="btn-cancel-edit-modal" class="flex-1 py-gutter-md px-gutter-lg rounded-md bg-light-surface-container text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high transition-colors">
+              <span data-design-text-token="label-lg">Cancelar</span>
+            </button>
+            <button type="submit" class="flex-1 py-gutter-md px-gutter-lg rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
+              <span data-design-text-token="label-lg">Salvar</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Nova / Editar Rotina Modal -->
+    <div id="routine-modal" hidden role="dialog" aria-modal="true" aria-labelledby="routine-modal-title" class="fixed inset-0 z-40 max-w-[390px] mx-auto bg-light-on-surface/40 flex items-end justify-center pt-gutter-xl">
+      <div class="w-full max-h-[88vh] rounded-t-xl bg-light-surface border-t border-light-outline-variant p-page-margin shadow-xl flex flex-col gap-gutter-md">
+        <div class="shrink-0 flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 id="routine-modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Nova rotina</h2>
+            <p id="routine-modal-subtitle" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Agendar manutenção recorrente</p>
+          </div>
+          <button type="button" id="btn-close-routine-modal" aria-label="Fechar modal" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form id="routine-modal-form" class="flex flex-col gap-gutter-md flex-1 min-h-0">
+          <!-- Fixed Top: Read-only Aquarium -->
+          <div class="shrink-0 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Aquário</span>
+            <div class="flex items-center justify-between gap-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm text-light-on-surface" aria-label="Aquário selecionado: Plantado Amazônico, 180 litros (somente leitura)">
+              <div class="flex items-center gap-gutter-xs min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0" aria-hidden="true">water</span>
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Plantado Amazônico • 180 L</span>
+              </div>
+              <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant shrink-0" aria-hidden="true">lock</span>
+            </div>
+          </div>
+
+          <!-- Scrollable Middle Fields -->
+          <div class="flex-1 min-h-0 overflow-y-auto flex flex-col gap-gutter-md pr-gutter-xs">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="routine-input-name" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Nome da rotina</label>
+              <input id="routine-input-name" type="text" required placeholder="Ex: TPA 30% + Sifonagem" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Categoria</span>
+              <div class="grid grid-cols-3 gap-gutter-xs" role="group" aria-label="Categoria da rotina">
+                <button type="button" data-routine-cat-opt="manutencao" aria-pressed="true" class="routine-cat-btn py-gutter-sm px-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Manutenção</span>
+                </button>
+                <button type="button" data-routine-cat-opt="fertilizacao" aria-pressed="false" class="routine-cat-btn py-gutter-sm px-gutter-sm rounded-md bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Fertilização</span>
+                </button>
+                <button type="button" data-routine-cat-opt="medicao" aria-pressed="false" class="routine-cat-btn py-gutter-sm px-gutter-sm rounded-md bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Medição</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm items-end">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="routine-input-freq" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Frequência</label>
+                <select id="routine-input-freq" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-sm font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="Diária">Diária</option>
+                  <option value="A cada 3 dias">A cada 3 dias</option>
+                  <option value="Semanal" selected>Semanal</option>
+                  <option value="Quinzenal">Quinzenal</option>
+                  <option value="Mensal">Mensal</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Status</span>
+                <button type="button" id="routine-status-toggle" role="switch" aria-checked="false" class="w-full flex items-center justify-between gap-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-sm transition-colors">
+                  <span id="routine-status-label" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Pendente</span>
+                  <span id="routine-status-track" class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-light-outline-variant transition-colors">
+                    <span id="routine-status-thumb" class="inline-block h-4 w-4 translate-x-0.5 rounded-full bg-light-surface-container-lowest shadow-sm transition-transform"></span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div id="routine-weekdays-group" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Dia da semana</span>
+              <div class="grid grid-cols-7 gap-gutter-xs" role="group" aria-label="Selecionar dia da semana">
+                <button type="button" data-routine-weekday="Seg" aria-pressed="false" class="routine-weekday-btn py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm text-center">
+                  <span data-design-text-token="label-sm">Seg</span>
+                </button>
+                <button type="button" data-routine-weekday="Ter" aria-pressed="false" class="routine-weekday-btn py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm text-center">
+                  <span data-design-text-token="label-sm">Ter</span>
+                </button>
+                <button type="button" data-routine-weekday="Qua" aria-pressed="false" class="routine-weekday-btn py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm text-center">
+                  <span data-design-text-token="label-sm">Qua</span>
+                </button>
+                <button type="button" data-routine-weekday="Qui" aria-pressed="false" class="routine-weekday-btn py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm text-center">
+                  <span data-design-text-token="label-sm">Qui</span>
+                </button>
+                <button type="button" data-routine-weekday="Sex" aria-pressed="false" class="routine-weekday-btn py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm text-center">
+                  <span data-design-text-token="label-sm">Sex</span>
+                </button>
+                <button type="button" data-routine-weekday="Sáb" aria-pressed="false" class="routine-weekday-btn py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm text-center">
+                  <span data-design-text-token="label-sm">Sáb</span>
+                </button>
+                <button type="button" data-routine-weekday="Dom" aria-pressed="true" class="routine-weekday-btn py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm text-center">
+                  <span data-design-text-token="label-sm">Dom</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="routine-input-detail" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Detalhes / Dosagem / Dias</label>
+              <input id="routine-input-detail" type="text" placeholder="Ex: 5 ml • Seg, Qua, Sex" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="routine-input-notes" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Observações</label>
+              <textarea id="routine-input-notes" rows="2" placeholder="Ex: Desligar filtro antes de iniciar..." class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+            </div>
+          </div>
+
+          <div id="delete-routine-confirm" hidden class="shrink-0 rounded-md bg-light-tertiary-container/15 border border-light-tertiary p-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-light-tertiary" data-design-text-token="body-sm">Excluir esta rotina?</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" id="btn-cancel-delete-routine" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container text-light-on-surface font-label text-label-sm">
+                <span data-design-text-token="label-sm">Não</span>
+              </button>
+              <button type="button" id="btn-confirm-delete-routine" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-tertiary text-light-on-primary font-label text-label-sm">
+                <span data-design-text-token="label-sm">Excluir</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="shrink-0 flex items-center gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant/60">
+            <button type="button" id="btn-delete-routine" hidden class="py-gutter-md px-gutter-md rounded-md border border-light-tertiary text-light-tertiary font-label text-label-sm hover:bg-light-tertiary-container/15 transition-colors">
+              <span data-design-text-token="label-sm">Excluir</span>
+            </button>
+            <button type="button" id="btn-cancel-routine-modal" class="flex-1 py-gutter-md px-gutter-lg rounded-md bg-light-surface-container text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high transition-colors">
+              <span data-design-text-token="label-lg">Cancelar</span>
+            </button>
+            <button type="submit" id="btn-submit-routine" class="flex-1 py-gutter-md px-gutter-lg rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
+              <span data-design-text-token="label-lg">Salvar rotina</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation Bar (Shell Parity with GaleriaDeAquarios) -->
+    <nav class="fixed bottom-0 left-0 right-0 z-20 max-w-[390px] mx-auto" aria-label="Navegação principal">
+      <!-- COMPONENT: tabs-with-icon -->
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="w-full">
+        <div role="tablist" aria-label="Navegação principal" class="grid grid-cols-3 bg-light-surface-container-lowest border-t border-light-outline-variant py-gutter-sm px-gutter-md">
+          <a href="../aquarium-gallery/GaleriaDeAquarios.html" role="tab" id="tab-aquarios" aria-selected="true" tabindex="0" class="flex flex-col items-center justify-center gap-gutter-xs text-light-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">water</span>
+            <span data-design-text-token="label-sm">Aquários</span>
+          </a>
+          <a href="../maintenance-routines/RotinasDeManutencao.html" role="tab" id="tab-rotinas" aria-selected="false" tabindex="-1" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">event_repeat</span>
+            <span data-design-text-token="label-sm">Rotinas</span>
+          </a>
+          <a href="../water-parameters/ParametrosDaAgua.html" role="tab" id="tab-parametros" aria-selected="false" tabindex="-1" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="label-sm">Parâmetros</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.detail-tab');
+      const panels = [
+        document.getElementById('detail-panel-routines'),
+        document.getElementById('detail-panel-params'),
+        document.getElementById('detail-panel-fauna')
+      ];
+
+      tabs.forEach(function (tab, idx) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t, i) {
+            const active = i === idx;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.setAttribute('tabindex', active ? '0' : '-1');
+            t.className = active
+              ? 'detail-tab py-gutter-sm px-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm shadow-sm'
+              : 'detail-tab py-gutter-sm px-gutter-sm rounded-sm text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface';
+            if (panels[i]) {
+              if (active) panels[i].removeAttribute('hidden');
+              else panels[i].setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('.quick-done-btn').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (btn.disabled) return;
+          btn.disabled = true;
+          btn.innerHTML = '<span data-design-text-token="label-sm">Concluída</span>';
+          btn.className = 'quick-done-btn shrink-0 px-gutter-md py-gutter-xs rounded-md bg-success-container text-on-success-container font-label text-label-sm';
+        });
+      });
+
+      const modalTankData = {
+        'reef-90': {
+          desc: 'Parâmetros de água salgada',
+          items: [
+            { name: 'KH', unit: 'dKH', target: '7,8 – 8,5', val: '8,2', min: 7.8, max: 8.5 },
+            { name: 'Salinidade', unit: 'sg', target: '1.024 – 1.026', val: '1.025', min: 1.024, max: 1.026 },
+            { name: 'Cálcio', unit: 'ppm', target: '410 – 440', val: '420', min: 410, max: 440 },
+            { name: 'NO3', unit: 'ppm', target: '2 – 10', val: '5', min: 2, max: 10 },
+            { name: 'Magnésio', unit: 'ppm', target: '1280 – 1350', val: '1310', min: 1280, max: 1350 },
+            { name: 'PO4', unit: 'ppm', target: '0,02 – 0,06', val: '0,04', min: 0.02, max: 0.06 }
+          ]
+        },
+        'plantado-180': {
+          desc: 'Parâmetros de água doce plantado',
+          items: [
+            { name: 'pH', unit: '', target: '6,6 – 7,0', val: '6,8', min: 6.6, max: 7.0 },
+            { name: 'NO3', unit: 'ppm', target: '10 – 20', val: '12', min: 10, max: 20 },
+            { name: 'KH', unit: 'dKH', target: '3,0 – 5,0', val: '4,0', min: 3.0, max: 5.0 },
+            { name: 'Temp.', unit: '°C', target: '24,5 – 26,0', val: '25,0', min: 24.5, max: 26.0 },
+            { name: 'GH', unit: 'dGH', target: '4 – 8', val: '6', min: 4, max: 8 },
+            { name: 'PO4', unit: 'ppm', target: '0,5 – 1,5', val: '0,8', min: 0.5, max: 1.5 }
+          ]
+        },
+        'blackwater-40': {
+          desc: 'Parâmetros de água ácida / blackwater',
+          items: [
+            { name: 'pH', unit: '', target: '6,0 – 6,5', val: '6,2', min: 6.0, max: 6.5 },
+            { name: 'TDS', unit: 'ppm', target: '60 – 110', val: '85', min: 60, max: 110 },
+            { name: 'Temp.', unit: '°C', target: '26,0 – 27,5', val: '26,5', min: 26.0, max: 27.5 },
+            { name: 'Amônia', unit: 'ppm', target: '0,0', val: '0,0', min: 0.0, max: 0.02 }
+          ]
+        }
+      };
+
+      let modalTank = 'plantado-180';
+      let historyCount = 5;
+      const openModalBtn = document.getElementById('btn-open-measurement-modal');
+      const modalEl = document.getElementById('new-measurement-modal');
+      const closeModalBtn = document.getElementById('btn-close-modal');
+      const cancelModalBtn = document.getElementById('btn-cancel-modal');
+      const modalForm = document.getElementById('modal-param-form');
+      const modalParamsGrid = document.getElementById('modal-params-grid');
+      const modalTankDesc = document.getElementById('modal-tank-type-desc');
+      const customToggleBtn = document.getElementById('btn-modal-custom-param');
+      const customCloseBtn = document.getElementById('btn-modal-close-custom');
+      const customCard = document.getElementById('modal-custom-param-card');
+      const customAddBtn = document.getElementById('btn-modal-add-custom');
+      const historyTable = document.getElementById('history-table');
+      const historyCountEl = document.getElementById('history-count');
+
+      const evolutionParams = [
+        { label: 'pH', target: '6,6 – 7,0', current: '6,8', avg: '6,8', delta: '0,0', points: [48, 46, 50, 48, 47, 48] },
+        { label: 'NO3', target: '10 – 20 ppm', current: '12 ppm', avg: '14 ppm', delta: '-2 ppm', points: [34, 38, 42, 46, 48, 52] },
+        { label: 'KH', target: '3,0 – 5,0 dKH', current: '4,0 dKH', avg: '4,0 dKH', delta: '0,0', points: [46, 48, 46, 45, 46, 46] },
+        { label: 'Temp.', target: '24,5 – 26,0 °C', current: '25,0°C', avg: '25,1°C', delta: '-0,1°C', points: [44, 42, 45, 46, 44, 46] }
+      ];
+
+      function renderChart(idx) {
+        const param = evolutionParams[idx];
+        if (!param) return;
+        const titleEl = document.getElementById('chart-param-title');
+        const targetEl = document.getElementById('chart-param-target');
+        const currEl = document.getElementById('stat-current');
+        const avgEl = document.getElementById('stat-avg');
+        const deltaEl = document.getElementById('stat-delta');
+        const polyEl = document.getElementById('chart-polyline');
+        if (titleEl) titleEl.textContent = 'Evolução de ' + param.label;
+        if (targetEl) targetEl.textContent = 'Faixa ideal: ' + param.target;
+        if (currEl) currEl.textContent = param.current;
+        if (avgEl) avgEl.textContent = param.avg;
+        if (deltaEl) deltaEl.textContent = param.delta;
+        const xs = [10, 66, 122, 178, 234, 290];
+        if (polyEl) {
+          polyEl.setAttribute('points', param.points.map(function (y, i) { return xs[i] + ',' + y; }).join(' '));
+        }
+        document.querySelectorAll('#chart-points circle').forEach(function (c, i) {
+          c.setAttribute('cy', param.points[i]);
+        });
+      }
+
+      document.querySelectorAll('.param-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          const idx = parseInt(pill.getAttribute('data-param-key'), 10) || 0;
+          document.querySelectorAll('.param-pill').forEach(function (p, i) {
+            const active = i === idx;
+            p.setAttribute('aria-pressed', active ? 'true' : 'false');
+            p.className = active
+              ? 'param-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm'
+              : 'param-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container';
+          });
+          renderChart(idx);
+        });
+      });
+
+      function parseNum(str) {
+        if (!str) return NaN;
+        return parseFloat(String(str).replace(',', '.').trim());
+      }
+
+      function syncModalTankChips() {
+        document.querySelectorAll('.modal-tank-chip').forEach(function (chip) {
+          const isSelected = chip.getAttribute('data-modal-tank') === modalTank;
+          chip.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          chip.className = isSelected
+            ? 'modal-tank-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm border border-transparent'
+            : 'modal-tank-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm border border-light-outline-variant';
+        });
+      }
+
+      function renderModalParams() {
+        const data = modalTankData[modalTank];
+        if (!data || !modalParamsGrid) return;
+        if (modalTankDesc) modalTankDesc.textContent = data.desc;
+        modalParamsGrid.innerHTML = '';
+
+        data.items.forEach(function (item, idx) {
+          const card = document.createElement('div');
+          card.className = 'rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-xs';
+
+          const numVal = parseNum(item.val);
+          const hasBounds = typeof item.min === 'number' && typeof item.max === 'number' && !isNaN(numVal);
+          const inRange = !hasBounds || (numVal >= item.min && numVal <= item.max);
+
+          const badgeClass = inRange
+            ? 'px-gutter-xs py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm'
+            : 'px-gutter-xs py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm';
+          const badgeText = inRange ? 'Ideal' : 'Atenção';
+
+          card.innerHTML =
+            '<div class="flex items-center justify-between gap-gutter-xs">' +
+            '<label for="modal-input-' + idx + '" class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">' + item.name + '</label>' +
+            '<span class="param-status-badge ' + badgeClass + '" data-design-text-token="label-sm">' + badgeText + '</span>' +
+            '</div>' +
+            '<div class="flex items-baseline gap-gutter-xs">' +
+            '<input id="modal-input-' + idx + '" type="text" value="' + item.val + '" class="modal-param-input w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">' +
+            (item.unit ? '<span class="shrink-0 font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">' + item.unit + '</span>' : '') +
+            '</div>' +
+            '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Ideal: ' + item.target + '</span>';
+
+          const inputEl = card.querySelector('.modal-param-input');
+          const badgeEl = card.querySelector('.param-status-badge');
+          inputEl.addEventListener('input', function () {
+            item.val = inputEl.value;
+            const v = parseNum(inputEl.value);
+            if (typeof item.min === 'number' && typeof item.max === 'number' && !isNaN(v)) {
+              const ok = v >= item.min && v <= item.max;
+              badgeEl.className = ok
+                ? 'param-status-badge px-gutter-xs py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm'
+                : 'param-status-badge px-gutter-xs py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm';
+              badgeEl.textContent = ok ? 'Ideal' : 'Atenção';
+            }
+          });
+
+          modalParamsGrid.appendChild(card);
+        });
+      }
+
+      const modalTitleEl = document.getElementById('modal-measurement-title');
+      const modalDateEl = document.getElementById('modal-param-date');
+      const modalTimeEl = document.getElementById('modal-param-time');
+      const modalNotesEl = document.getElementById('modal-param-notes');
+      const deleteMeasureBtn = document.getElementById('btn-delete-measurement');
+      const deleteMeasureConfirm = document.getElementById('delete-measurement-confirm');
+      const cancelDeleteMeasureBtn = document.getElementById('btn-cancel-delete-measurement');
+      const confirmDeleteMeasureBtn = document.getElementById('btn-confirm-delete-measurement');
+      const submitMeasureBtn = document.getElementById('btn-submit-measurement');
+      const historyTbody = document.getElementById('history-tbody');
+      const historyPageInfo = document.getElementById('history-page-info');
+      const btnHistoryPrev = document.getElementById('btn-history-prev');
+      const btnHistoryNext = document.getElementById('btn-history-next');
+
+      let editingMeasureId = null;
+      let currentPage = 1;
+      const pageSize = 5;
+      let measurementsData = [
+        { id: 'm-1', date: '2026-12-22', time: '15:20', notes: 'Antes da fertilização semanal.', values: { 'pH': '6,8', 'NO3': '12', 'KH': '4,0', 'Temp.': '25,0', 'GH': '6', 'PO4': '0,8' } },
+        { id: 'm-2', date: '2026-12-16', time: '19:05', notes: '', values: { 'pH': '6,8', 'NO3': '14', 'KH': '4,0', 'Temp.': '25,1', 'GH': '6', 'PO4': '0,9' } },
+        { id: 'm-3', date: '2026-12-09', time: '18:40', notes: 'Após poda de Rotala.', values: { 'pH': '6,7', 'NO3': '15', 'KH': '4,2', 'Temp.': '25,2', 'GH': '6', 'PO4': '1,0' } },
+        { id: 'm-4', date: '2026-12-02', time: '10:15', notes: '', values: { 'pH': '6,8', 'NO3': '12', 'KH': '4,0', 'Temp.': '25,0', 'GH': '5', 'PO4': '0,8' } },
+        { id: 'm-5', date: '2026-11-25', time: '14:50', notes: '', values: { 'pH': '6,9', 'NO3': '10', 'KH': '3,8', 'Temp.': '24,9', 'GH': '6', 'PO4': '0,7' } },
+        { id: 'm-6', date: '2026-11-18', time: '17:30', notes: '', values: { 'pH': '6,8', 'NO3': '11', 'KH': '4,0', 'Temp.': '25,0', 'GH': '6', 'PO4': '0,8' } },
+        { id: 'm-7', date: '2026-11-11', time: '09:45', notes: '', values: { 'pH': '6,7', 'NO3': '13', 'KH': '4,1', 'Temp.': '24,8', 'GH': '6', 'PO4': '0,9' } },
+        { id: 'm-8', date: '2026-11-04', time: '16:10', notes: '', values: { 'pH': '6,8', 'NO3': '12', 'KH': '4,0', 'Temp.': '25,0', 'GH': '6', 'PO4': '0,8' } }
+      ];
+
+      function formatBrDate(isoDate) {
+        if (!isoDate || isoDate.indexOf('-') === -1) return isoDate || '';
+        const parts = isoDate.split('-');
+        return parts[2] + '/' + parts[1] + '/' + parts[0];
+      }
+
+      function renderHistoryTable() {
+        if (!historyTbody) return;
+        const total = measurementsData.length;
+        const totalPages = Math.max(1, Math.ceil(total / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+        if (currentPage < 1) currentPage = 1;
+
+        const startIdx = (currentPage - 1) * pageSize;
+        const pageItems = measurementsData.slice(startIdx, startIdx + pageSize);
+
+        historyTbody.innerHTML = '';
+        if (pageItems.length === 0) {
+          const emptyRow = document.createElement('tr');
+          emptyRow.innerHTML = '<td colspan="3" class="px-gutter-md py-gutter-md text-center font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Nenhuma medição registrada.</td>';
+          historyTbody.appendChild(emptyRow);
+        } else {
+          pageItems.forEach(function (rec) {
+            const tr = document.createElement('tr');
+            tr.innerHTML =
+              '<td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">' + formatBrDate(rec.date) + '</td>' +
+              '<td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + rec.time + '</td>' +
+              '<td class="px-gutter-md py-gutter-sm text-right">' +
+                '<button type="button" data-measure-id="' + rec.id + '" class="edit-measure-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-primary font-label text-label-sm hover:bg-light-secondary-container transition-colors">' +
+                  '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>' +
+                  '<span data-design-text-token="label-sm">Editar</span>' +
+                '</button>' +
+              '</td>';
+            historyTbody.appendChild(tr);
+          });
+        }
+
+        if (historyCountEl) {
+          historyCountEl.textContent = total + (total === 1 ? ' medição' : ' medições');
+        }
+        if (historyPageInfo) {
+          historyPageInfo.textContent = 'Página ' + currentPage + ' de ' + totalPages;
+        }
+        if (btnHistoryPrev) btnHistoryPrev.disabled = currentPage <= 1;
+        if (btnHistoryNext) btnHistoryNext.disabled = currentPage >= totalPages;
+      }
+
+      if (historyTbody) {
+        historyTbody.addEventListener('click', function (e) {
+          const btn = e.target.closest('.edit-measure-btn');
+          if (btn) {
+            openModal(btn.getAttribute('data-measure-id'));
+          }
+        });
+      }
+
+      if (btnHistoryPrev) {
+        btnHistoryPrev.addEventListener('click', function () {
+          if (currentPage > 1) {
+            currentPage -= 1;
+            renderHistoryTable();
+          }
+        });
+      }
+
+      if (btnHistoryNext) {
+        btnHistoryNext.addEventListener('click', function () {
+          const totalPages = Math.max(1, Math.ceil(measurementsData.length / pageSize));
+          if (currentPage < totalPages) {
+            currentPage += 1;
+            renderHistoryTable();
+          }
+        });
+      }
+
+      function openModal(measureId) {
+        if (!modalEl) return;
+        modalTank = 'plantado-180';
+        editingMeasureId = (typeof measureId === 'string' && measureId) ? measureId : null;
+        if (deleteMeasureConfirm) deleteMeasureConfirm.setAttribute('hidden', '');
+
+        const existing = editingMeasureId ? measurementsData.find(function (m) { return m.id === editingMeasureId; }) : null;
+        if (existing) {
+          if (modalTitleEl) modalTitleEl.textContent = 'Editar medição';
+          if (modalDateEl) modalDateEl.value = existing.date;
+          if (modalTimeEl) modalTimeEl.value = existing.time;
+          if (modalNotesEl) modalNotesEl.value = existing.notes || '';
+          if (deleteMeasureBtn) deleteMeasureBtn.removeAttribute('hidden');
+          if (submitMeasureBtn) submitMeasureBtn.innerHTML = '<span data-design-text-token="label-lg">Salvar</span>';
+          modalTankData[modalTank].items.forEach(function (it) {
+            if (existing.values && existing.values[it.name] !== undefined) {
+              it.val = existing.values[it.name];
+            }
+          });
+        } else {
+          if (modalTitleEl) modalTitleEl.textContent = 'Nova medição';
+          if (modalDateEl) modalDateEl.value = '2026-12-22';
+          if (modalTimeEl) modalTimeEl.value = '15:20';
+          if (modalNotesEl) modalNotesEl.value = '';
+          if (deleteMeasureBtn) deleteMeasureBtn.setAttribute('hidden', '');
+          if (submitMeasureBtn) submitMeasureBtn.innerHTML = '<span data-design-text-token="label-lg">Salvar medição</span>';
+        }
+
+        renderModalParams();
+        modalEl.removeAttribute('hidden');
+      }
+
+      function closeModal() {
+        if (!modalEl) return;
+        editingMeasureId = null;
+        if (deleteMeasureConfirm) deleteMeasureConfirm.setAttribute('hidden', '');
+        modalEl.setAttribute('hidden', '');
+      }
+
+      if (openModalBtn) openModalBtn.addEventListener('click', function () { openModal(null); });
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+      if (cancelModalBtn) cancelModalBtn.addEventListener('click', closeModal);
+      if (modalEl) {
+        modalEl.addEventListener('click', function (e) {
+          if (e.target === modalEl) closeModal();
+        });
+      }
+
+      if (deleteMeasureBtn && deleteMeasureConfirm) {
+        deleteMeasureBtn.addEventListener('click', function () {
+          deleteMeasureConfirm.removeAttribute('hidden');
+        });
+      }
+      if (cancelDeleteMeasureBtn && deleteMeasureConfirm) {
+        cancelDeleteMeasureBtn.addEventListener('click', function () {
+          deleteMeasureConfirm.setAttribute('hidden', '');
+        });
+      }
+      if (confirmDeleteMeasureBtn) {
+        confirmDeleteMeasureBtn.addEventListener('click', function () {
+          if (editingMeasureId) {
+            measurementsData = measurementsData.filter(function (m) { return m.id !== editingMeasureId; });
+            renderHistoryTable();
+          }
+          closeModal();
+        });
+      }
+
+      if (customToggleBtn && customCard) {
+        customToggleBtn.addEventListener('click', function () {
+          const isHidden = customCard.hasAttribute('hidden');
+          if (isHidden) {
+            customCard.removeAttribute('hidden');
+            customToggleBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            customCard.setAttribute('hidden', '');
+            customToggleBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      if (customCloseBtn && customCard && customToggleBtn) {
+        customCloseBtn.addEventListener('click', function () {
+          customCard.setAttribute('hidden', '');
+          customToggleBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      if (customAddBtn && customCard) {
+        customAddBtn.addEventListener('click', function () {
+          const nameEl = document.getElementById('modal-custom-name');
+          const unitEl = document.getElementById('modal-custom-unit');
+          const targetEl = document.getElementById('modal-custom-target');
+          const valEl = document.getElementById('modal-custom-val');
+          const name = (nameEl && nameEl.value.trim()) || 'Ferro (Fe)';
+          const unit = (unitEl && unitEl.value.trim()) || 'ppm';
+          const target = (targetEl && targetEl.value.trim()) || '0,1 – 0,3';
+          const val = (valEl && valEl.value.trim()) || '0,2';
+
+          modalTankData[modalTank].items.push({ name: name, unit: unit, target: target, val: val });
+          if (nameEl) nameEl.value = '';
+          if (unitEl) unitEl.value = '';
+          if (targetEl) targetEl.value = '';
+          if (valEl) valEl.value = '';
+          customCard.setAttribute('hidden', '');
+          if (customToggleBtn) customToggleBtn.setAttribute('aria-expanded', 'false');
+          renderModalParams();
+        });
+      }
+
+      if (modalForm) {
+        modalForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const dateVal = (modalDateEl && modalDateEl.value) || '2026-12-22';
+          const timeVal = (modalTimeEl && modalTimeEl.value) || '15:20';
+          const notesVal = (modalNotesEl && modalNotesEl.value.trim()) || '';
+          const valuesMap = {};
+          ((modalTankData[modalTank] && modalTankData[modalTank].items) || []).forEach(function (it) {
+            valuesMap[it.name] = it.val;
+          });
+
+          if (editingMeasureId) {
+            const idx = measurementsData.findIndex(function (m) { return m.id === editingMeasureId; });
+            if (idx !== -1) {
+              measurementsData[idx].date = dateVal;
+              measurementsData[idx].time = timeVal;
+              measurementsData[idx].notes = notesVal;
+              measurementsData[idx].values = valuesMap;
+            }
+          } else {
+            measurementsData.unshift({
+              id: 'm-' + Date.now(),
+              date: dateVal,
+              time: timeVal,
+              notes: notesVal,
+              values: valuesMap
+            });
+            currentPage = 1;
+          }
+
+          renderHistoryTable();
+          closeModal();
+        });
+      }
+
+      renderHistoryTable();
+
+      // Fauna & Flora filter chips + Novo habitante modal
+      let bioFilter = 'all';
+      let selectedBioCat = 'fish';
+      let faunaSpeciesCount = 4;
+      let faunaIndCount = 35;
+      let floraSpeciesCount = 5;
+
+      const bioSectionFauna = document.getElementById('bio-section-fauna');
+      const bioSectionFlora = document.getElementById('bio-section-flora');
+      const bioListFauna = document.getElementById('bio-list-fauna');
+      const bioListFlora = document.getElementById('bio-list-flora');
+      const bioFaunaCountEl = document.getElementById('bio-fauna-count');
+      const bioFloraCountEl = document.getElementById('bio-flora-count');
+      const faunaKpiTotalEl = document.getElementById('fauna-kpi-total');
+      const faunaKpiSpeciesEl = document.getElementById('fauna-kpi-species');
+      const floraKpiTotalEl = document.getElementById('flora-kpi-total');
+
+      function applyBioFilter(filter) {
+        bioFilter = filter;
+        document.querySelectorAll('.bio-filter-chip').forEach(function (chip) {
+          const active = chip.getAttribute('data-bio-filter') === bioFilter;
+          chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+          chip.className = active
+            ? 'bio-filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm border border-transparent'
+            : 'bio-filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm border border-light-outline-variant';
+        });
+
+        let faunaVisible = 0;
+        let floraVisible = 0;
+        document.querySelectorAll('.bio-card').forEach(function (card) {
+          const kind = card.getAttribute('data-bio-kind');
+          const show = bioFilter === 'all' || bioFilter === kind;
+          if (show) {
+            card.removeAttribute('hidden');
+            if (kind === 'flora') floraVisible += 1;
+            else faunaVisible += 1;
+          } else {
+            card.setAttribute('hidden', '');
+          }
+        });
+
+        if (bioSectionFauna) {
+          if (faunaVisible > 0) bioSectionFauna.removeAttribute('hidden');
+          else bioSectionFauna.setAttribute('hidden', '');
+        }
+        if (bioSectionFlora) {
+          if (floraVisible > 0) bioSectionFlora.removeAttribute('hidden');
+          else bioSectionFlora.setAttribute('hidden', '');
+        }
+      }
+
+      document.querySelectorAll('.bio-filter-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          applyBioFilter(chip.getAttribute('data-bio-filter') || 'all');
+        });
+      });
+
+      const openInhabitantBtn = document.getElementById('btn-open-inhabitant-modal');
+      const inhabitantModal = document.getElementById('new-inhabitant-modal');
+      const closeInhabitantBtn = document.getElementById('btn-close-inhabitant-modal');
+      const cancelInhabitantBtn = document.getElementById('btn-cancel-inhabitant-modal');
+      const inhabitantForm = document.getElementById('modal-inhabitant-form');
+
+      function openInhabitantModal() {
+        if (inhabitantModal) inhabitantModal.removeAttribute('hidden');
+      }
+      function closeInhabitantModal() {
+        if (inhabitantModal) inhabitantModal.setAttribute('hidden', '');
+      }
+
+      if (openInhabitantBtn) openInhabitantBtn.addEventListener('click', openInhabitantModal);
+      if (closeInhabitantBtn) closeInhabitantBtn.addEventListener('click', closeInhabitantModal);
+      if (cancelInhabitantBtn) cancelInhabitantBtn.addEventListener('click', closeInhabitantModal);
+      if (inhabitantModal) {
+        inhabitantModal.addEventListener('click', function (e) {
+          if (e.target === inhabitantModal) closeInhabitantModal();
+        });
+      }
+
+      document.querySelectorAll('.inhabitant-cat-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedBioCat = btn.getAttribute('data-inhabitant-cat') || 'fish';
+          document.querySelectorAll('.inhabitant-cat-btn').forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'inhabitant-cat-btn py-gutter-sm px-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-sm'
+              : 'inhabitant-cat-btn py-gutter-sm px-gutter-sm rounded-md bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm';
+          });
+          const qtyInput = document.getElementById('input-inhabitant-qty');
+          if (qtyInput) {
+            qtyInput.value = selectedBioCat === 'flora' ? 'Média' : '1x';
+          }
+        });
+      });
+
+      if (inhabitantForm) {
+        inhabitantForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const nameVal = (document.getElementById('input-inhabitant-name') && document.getElementById('input-inhabitant-name').value.trim()) || 'Nova espécie';
+          const qtyVal = (document.getElementById('input-inhabitant-qty') && document.getElementById('input-inhabitant-qty').value.trim()) || (selectedBioCat === 'flora' ? 'Média' : '1x');
+          const sciVal = (document.getElementById('input-inhabitant-sci') && document.getElementById('input-inhabitant-sci').value.trim()) || 'Espécie registrada';
+          const zoneVal = (document.getElementById('input-inhabitant-zone') && document.getElementById('input-inhabitant-zone').value.trim()) || (selectedBioCat === 'flora' ? 'Plano médio' : 'Meio • Pacífico');
+          const notesVal = (document.getElementById('input-inhabitant-notes') && document.getElementById('input-inhabitant-notes').value.trim()) || 'Parâmetros ideais';
+
+          const card = document.createElement('article');
+          card.setAttribute('data-bio-kind', selectedBioCat);
+          card.setAttribute('tabindex', '0');
+          card.className = 'bio-card cursor-pointer transition-colors hover:border-light-primary rounded-lg bg-light-surface-container-lowest border border-light-primary p-gutter-md shadow-sm flex flex-col gap-gutter-sm';
+
+          const badgeHtml = selectedBioCat === 'flora'
+            ? '<div class="w-10 h-10 rounded-sm bg-success-container text-on-success-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span></div>'
+            : '<div class="w-10 h-10 rounded-sm ' + (selectedBioCat === 'inverts' ? 'bg-light-tertiary-container text-light-on-tertiary-container' : 'bg-light-secondary-container text-light-on-secondary-container') + ' flex items-center justify-center shrink-0"><span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">' + qtyVal + '</span></div>';
+
+          const pillText = selectedBioCat === 'flora' ? qtyVal : zoneVal;
+          const specText = selectedBioCat === 'flora' ? (zoneVal + ' • ' + notesVal) : notesVal;
+
+          card.innerHTML =
+            '<div class="flex items-start justify-between gap-gutter-md">' +
+              '<div class="flex items-center gap-gutter-md min-w-0">' +
+                badgeHtml +
+                '<div class="min-w-0">' +
+                  '<h4 class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg"></h4>' +
+                  '<p class="font-body text-body-sm text-light-on-surface-variant italic" data-design-text-token="body-sm"></p>' +
+                '</div>' +
+              '</div>' +
+              '<span class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm"></span>' +
+            '</div>' +
+            '<div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-surface-container font-body text-body-sm text-light-on-surface-variant">' +
+              '<span data-design-text-token="body-sm"></span>' +
+              '<span class="font-label text-label-sm text-success tabular-nums" data-design-text-token="label-sm">Adicionado hoje</span>' +
+            '</div>';
+
+          card.querySelector('h4').textContent = nameVal;
+          card.querySelector('p').textContent = sciVal;
+          card.querySelectorAll('span[data-design-text-token="label-sm"]')[0].textContent = pillText;
+          card.querySelector('span[data-design-text-token="body-sm"]').textContent = specText;
+          bindBioCardEvents(card);
+
+          if (selectedBioCat === 'flora') {
+            if (bioListFlora) bioListFlora.prepend(card);
+            floraSpeciesCount += 1;
+            if (bioFloraCountEl) bioFloraCountEl.textContent = floraSpeciesCount + ' espécies';
+            if (floraKpiTotalEl) floraKpiTotalEl.textContent = String(floraSpeciesCount);
+          } else {
+            if (bioListFauna) bioListFauna.prepend(card);
+            const parsedQty = parseInt(qtyVal, 10);
+            faunaIndCount += isNaN(parsedQty) ? 1 : parsedQty;
+            faunaSpeciesCount += 1;
+            if (bioFaunaCountEl) bioFaunaCountEl.textContent = faunaIndCount + ' ind.';
+            if (faunaKpiTotalEl) faunaKpiTotalEl.textContent = String(faunaIndCount);
+            if (faunaKpiSpeciesEl) faunaKpiSpeciesEl.textContent = faunaSpeciesCount + ' espécies';
+          }
+
+          applyBioFilter('all');
+          inhabitantForm.reset();
+          closeInhabitantModal();
+        });
+      }
+
+      // Edit / Remove Inhabitant Modal
+      let activeBioCard = null;
+      let selectedEditCat = 'fish';
+      const editModal = document.getElementById('edit-species-modal');
+      const editForm = document.getElementById('edit-species-form');
+      const editName = document.getElementById('edit-species-name');
+      const editTag = document.getElementById('edit-species-tag');
+      const editSci = document.getElementById('edit-species-sci');
+      const editZone = document.getElementById('edit-species-zone');
+      const editNotes = document.getElementById('edit-species-notes');
+      const editSubtitle = document.getElementById('edit-species-subtitle');
+      const deleteConfirmBox = document.getElementById('delete-species-confirm');
+
+      function syncEditCatButtons() {
+        document.querySelectorAll('.edit-cat-btn').forEach(function (b) {
+          const active = b.getAttribute('data-edit-cat') === selectedEditCat;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.className = active
+            ? 'edit-cat-btn py-gutter-sm px-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-sm'
+            : 'edit-cat-btn py-gutter-sm px-gutter-sm rounded-md bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm';
+        });
+      }
+
+      function recalcBioCounts() {
+        let fSpecies = 0;
+        let fInd = 0;
+        let flSpecies = 0;
+        document.querySelectorAll('.bio-card').forEach(function (c) {
+          const k = c.getAttribute('data-bio-kind');
+          if (k === 'flora') {
+            flSpecies += 1;
+          } else {
+            fSpecies += 1;
+            const t = c.querySelector('div.w-10 span');
+            const q = t ? parseInt(t.textContent, 10) : 1;
+            fInd += isNaN(q) ? 1 : q;
+          }
+        });
+        faunaSpeciesCount = fSpecies;
+        faunaIndCount = fInd;
+        floraSpeciesCount = flSpecies;
+        if (bioFaunaCountEl) bioFaunaCountEl.textContent = faunaIndCount + ' ind.';
+        if (faunaKpiTotalEl) faunaKpiTotalEl.textContent = String(faunaIndCount);
+        if (faunaKpiSpeciesEl) faunaKpiSpeciesEl.textContent = faunaSpeciesCount + ' espécies';
+        if (bioFloraCountEl) bioFloraCountEl.textContent = floraSpeciesCount + ' espécies';
+        if (floraKpiTotalEl) floraKpiTotalEl.textContent = String(floraSpeciesCount);
+      }
+
+      document.querySelectorAll('.edit-cat-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedEditCat = btn.getAttribute('data-edit-cat') || 'fish';
+          syncEditCatButtons();
+        });
+      });
+
+      function openEditModal(card) {
+        if (!editModal) return;
+        activeBioCard = card;
+        const kind = card.getAttribute('data-bio-kind') || 'fish';
+        selectedEditCat = kind;
+        syncEditCatButtons();
+        const h4 = card.querySelector('h4');
+        const p = card.querySelector('p');
+        const tagEl = card.querySelector('div.w-10 span');
+        const pill = card.querySelector('span.rounded-full');
+        const bottomSpec = card.querySelector('.border-t span[data-design-text-token="body-sm"]');
+
+        if (editName) editName.value = h4 ? h4.textContent.trim() : '';
+        if (editSci) editSci.value = p ? p.textContent.trim() : '';
+        if (kind === 'flora') {
+          if (editTag) editTag.value = pill ? pill.textContent.trim() : 'Média';
+          const specText = bottomSpec ? bottomSpec.textContent.trim() : '';
+          const parts = specText.split('•');
+          if (editZone) editZone.value = parts.length > 1 ? parts[0].trim() : '';
+          if (editNotes) editNotes.value = parts.length > 1 ? parts.slice(1).join('•').trim() : specText;
+        } else {
+          if (editTag) {
+            editTag.value = (tagEl && !tagEl.classList.contains('material-symbols-outlined')) ? tagEl.textContent.trim() : '1x';
+          }
+          if (editZone) editZone.value = pill ? pill.textContent.trim() : '';
+          if (editNotes) editNotes.value = bottomSpec ? bottomSpec.textContent.trim() : '';
+        }
+        if (editSubtitle) {
+          editSubtitle.textContent = 'Plantado Amazônico • 180 L';
+        }
+        if (deleteConfirmBox) deleteConfirmBox.setAttribute('hidden', '');
+        editModal.removeAttribute('hidden');
+      }
+
+      function closeEditModal() {
+        if (!editModal) return;
+        editModal.setAttribute('hidden', '');
+        if (deleteConfirmBox) deleteConfirmBox.setAttribute('hidden', '');
+        activeBioCard = null;
+      }
+
+      function bindBioCardEvents(card) {
+        card.addEventListener('click', function () { openEditModal(card); });
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openEditModal(card);
+          }
+        });
+      }
+
+      document.querySelectorAll('.bio-card').forEach(bindBioCardEvents);
+
+      const closeEditBtn = document.getElementById('btn-close-edit-modal');
+      const cancelEditBtn = document.getElementById('btn-cancel-edit-modal');
+      const triggerDeleteBtn = document.getElementById('btn-trigger-delete-species');
+      const cancelDeleteBtn = document.getElementById('btn-cancel-delete-species');
+      const confirmDeleteBtn = document.getElementById('btn-confirm-delete-species');
+
+      if (closeEditBtn) closeEditBtn.addEventListener('click', closeEditModal);
+      if (cancelEditBtn) cancelEditBtn.addEventListener('click', closeEditModal);
+      if (editModal) {
+        editModal.addEventListener('click', function (e) {
+          if (e.target === editModal) closeEditModal();
+        });
+      }
+      if (triggerDeleteBtn && deleteConfirmBox) {
+        triggerDeleteBtn.addEventListener('click', function () {
+          deleteConfirmBox.removeAttribute('hidden');
+        });
+      }
+      if (cancelDeleteBtn && deleteConfirmBox) {
+        cancelDeleteBtn.addEventListener('click', function () {
+          deleteConfirmBox.setAttribute('hidden', '');
+        });
+      }
+      if (confirmDeleteBtn) {
+        confirmDeleteBtn.addEventListener('click', function () {
+          if (!activeBioCard) return;
+          activeBioCard.remove();
+          recalcBioCounts();
+          closeEditModal();
+        });
+      }
+      if (editForm) {
+        editForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!activeBioCard) return;
+          const prevKind = activeBioCard.getAttribute('data-bio-kind');
+          activeBioCard.setAttribute('data-bio-kind', selectedEditCat);
+
+          const h4 = activeBioCard.querySelector('h4');
+          const p = activeBioCard.querySelector('p');
+          const badgeBox = activeBioCard.querySelector('div.w-10');
+          const pill = activeBioCard.querySelector('span.rounded-full');
+          const bottomSpec = activeBioCard.querySelector('.border-t span[data-design-text-token="body-sm"]');
+
+          const nameVal = (editName && editName.value.trim()) || 'Espécie';
+          const sciVal = (editSci && editSci.value.trim()) || '';
+          const tagVal = (editTag && editTag.value.trim()) || (selectedEditCat === 'flora' ? 'Média' : '1x');
+          const zoneVal = (editZone && editZone.value.trim()) || '';
+          const notesVal = (editNotes && editNotes.value.trim()) || '';
+
+          if (h4) h4.textContent = nameVal;
+          if (p) p.textContent = sciVal;
+          if (badgeBox) {
+            if (selectedEditCat === 'flora') {
+              badgeBox.className = 'w-10 h-10 rounded-sm bg-success-container text-on-success-container flex items-center justify-center shrink-0';
+              badgeBox.innerHTML = '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span>';
+            } else {
+              badgeBox.className = 'w-10 h-10 rounded-sm ' + (selectedEditCat === 'inverts' ? 'bg-light-tertiary-container text-light-on-tertiary-container' : 'bg-light-secondary-container text-light-on-secondary-container') + ' flex items-center justify-center shrink-0';
+              badgeBox.innerHTML = '<span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm"></span>';
+              badgeBox.querySelector('span').textContent = tagVal;
+            }
+          }
+          if (pill) {
+            pill.textContent = selectedEditCat === 'flora' ? tagVal : (zoneVal || pill.textContent);
+          }
+          if (bottomSpec) {
+            bottomSpec.textContent = selectedEditCat === 'flora'
+              ? [zoneVal, notesVal].filter(Boolean).join(' • ')
+              : notesVal;
+          }
+
+          if (prevKind !== selectedEditCat) {
+            if (selectedEditCat === 'flora' && bioListFlora && activeBioCard.parentElement !== bioListFlora) {
+              bioListFlora.prepend(activeBioCard);
+            } else if (selectedEditCat !== 'flora' && bioListFauna && activeBioCard.parentElement !== bioListFauna) {
+              bioListFauna.prepend(activeBioCard);
+            }
+          }
+          recalcBioCounts();
+          applyBioFilter(bioFilter);
+          closeEditModal();
+        });
+      }
+
+      // Routine Create / Edit Modal
+      const routinesListEl = document.getElementById('routines-list');
+      const openRoutineModalBtn = document.getElementById('btn-open-routine-modal');
+      const routineModal = document.getElementById('routine-modal');
+      const closeRoutineModalBtn = document.getElementById('btn-close-routine-modal');
+      const cancelRoutineModalBtn = document.getElementById('btn-cancel-routine-modal');
+      const routineModalForm = document.getElementById('routine-modal-form');
+      const routineModalTitle = document.getElementById('routine-modal-title');
+      const routineModalSubtitle = document.getElementById('routine-modal-subtitle');
+      const routineInputName = document.getElementById('routine-input-name');
+      const routineInputFreq = document.getElementById('routine-input-freq');
+      const routineStatusToggle = document.getElementById('routine-status-toggle');
+      const routineStatusLabel = document.getElementById('routine-status-label');
+      const routineStatusTrack = document.getElementById('routine-status-track');
+      const routineStatusThumb = document.getElementById('routine-status-thumb');
+      const routineWeekdaysGroup = document.getElementById('routine-weekdays-group');
+      const routineWeekdayBtns = document.querySelectorAll('.routine-weekday-btn');
+      const routineInputDetail = document.getElementById('routine-input-detail');
+      const routineInputNotes = document.getElementById('routine-input-notes');
+      const routineCatBtns = document.querySelectorAll('.routine-cat-btn');
+      const routineDeleteBtn = document.getElementById('btn-delete-routine');
+      const routineDeleteConfirm = document.getElementById('delete-routine-confirm');
+      const routineCancelDeleteBtn = document.getElementById('btn-cancel-delete-routine');
+      const routineConfirmDeleteBtn = document.getElementById('btn-confirm-delete-routine');
+      const routineSubmitBtn = document.getElementById('btn-submit-routine');
+
+      let activeRoutineCard = null;
+      let selectedRoutineCat = 'manutencao';
+      let isRoutineDone = false;
+
+      const routineCatMeta = {
+        manutencao: { icon: 'cleaning_services', boxClass: 'bg-light-surface-container-low text-light-primary' },
+        fertilizacao: { icon: 'science', boxClass: 'bg-light-secondary-container text-light-on-secondary-container' },
+        medicao: { icon: 'water_ec', boxClass: 'bg-light-tertiary-container text-light-on-tertiary-container' }
+      };
+
+      function setRoutineCat(cat) {
+        selectedRoutineCat = cat || 'manutencao';
+        routineCatBtns.forEach(function (btn) {
+          const active = btn.getAttribute('data-routine-cat-opt') === selectedRoutineCat;
+          btn.setAttribute('aria-pressed', String(active));
+          btn.className = 'routine-cat-btn py-gutter-sm px-gutter-sm rounded-md font-label text-label-sm ' +
+            (active ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-low text-light-on-surface-variant');
+        });
+      }
+
+      function setRoutineDoneState(done) {
+        isRoutineDone = !!done;
+        if (!routineStatusToggle) return;
+        routineStatusToggle.setAttribute('aria-checked', String(isRoutineDone));
+        routineStatusToggle.className = 'w-full flex items-center justify-between gap-gutter-xs rounded-sm border px-gutter-sm py-gutter-sm transition-colors ' +
+          (isRoutineDone ? 'border-success bg-success-container/30' : 'border-light-outline-variant bg-light-surface-container-lowest');
+        if (routineStatusLabel) {
+          routineStatusLabel.textContent = isRoutineDone ? 'Concluída' : 'Pendente';
+          routineStatusLabel.className = 'font-label text-label-sm ' + (isRoutineDone ? 'text-on-success-container' : 'text-light-on-surface-variant');
+        }
+        if (routineStatusTrack) {
+          routineStatusTrack.className = 'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ' +
+            (isRoutineDone ? 'bg-success' : 'bg-light-outline-variant');
+        }
+        if (routineStatusThumb) {
+          routineStatusThumb.className = 'inline-block h-4 w-4 rounded-full bg-light-surface-container-lowest shadow-sm transition-transform ' +
+            (isRoutineDone ? 'translate-x-4' : 'translate-x-0.5');
+        }
+      }
+
+      function syncWeekdaysVisibility() {
+        if (!routineWeekdaysGroup || !routineInputFreq) return;
+        if (routineInputFreq.value === 'Diária') {
+          routineWeekdaysGroup.setAttribute('hidden', '');
+        } else {
+          routineWeekdaysGroup.removeAttribute('hidden');
+        }
+      }
+
+      function setSelectedWeekdays(daysArr) {
+        const set = new Set(daysArr || []);
+        routineWeekdayBtns.forEach(function (btn) {
+          const day = btn.getAttribute('data-routine-weekday');
+          const active = set.has(day);
+          btn.setAttribute('aria-pressed', String(active));
+          btn.className = 'routine-weekday-btn py-gutter-xs rounded-sm font-label text-label-sm text-center ' +
+            (active ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-low text-light-on-surface-variant');
+        });
+      }
+
+      function getSelectedWeekdays() {
+        const out = [];
+        routineWeekdayBtns.forEach(function (btn) {
+          if (btn.getAttribute('aria-pressed') === 'true') {
+            out.push(btn.getAttribute('data-routine-weekday'));
+          }
+        });
+        return out;
+      }
+
+      function inferWeekdays(detailStr) {
+        const all = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+        const lower = (detailStr || '').toLowerCase();
+        const matched = all.filter(function (d) {
+          return lower.includes(d.toLowerCase());
+        });
+        return matched.length ? matched : ['Dom'];
+      }
+
+      function bindRoutineCardEvents(card) {
+        if (!card || card.dataset.routineBound) return;
+        card.dataset.routineBound = '1';
+        card.addEventListener('click', function () {
+          openRoutineModal(card);
+        });
+        const doneBtn = card.querySelector('.quick-done-btn');
+        if (doneBtn) {
+          doneBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (doneBtn.disabled) return;
+            doneBtn.disabled = true;
+            doneBtn.innerHTML = '<span data-design-text-token="label-sm">Concluída</span>';
+            doneBtn.className = 'quick-done-btn shrink-0 px-gutter-md py-gutter-xs rounded-md bg-success-container text-on-success-container font-label text-label-sm';
+            card.setAttribute('data-routine-status', 'done');
+          });
+        }
+      }
+
+      function openRoutineModal(card) {
+        if (!routineModal) return;
+        activeRoutineCard = card || null;
+        if (routineDeleteConfirm) routineDeleteConfirm.setAttribute('hidden', '');
+
+        if (activeRoutineCard) {
+          const titleEl = activeRoutineCard.querySelector('h3');
+          const cat = activeRoutineCard.getAttribute('data-routine-cat') || 'manutencao';
+          const freq = activeRoutineCard.getAttribute('data-routine-freq') || 'Semanal';
+          const detail = activeRoutineCard.getAttribute('data-routine-detail') || '';
+          const statusAttr = activeRoutineCard.getAttribute('data-routine-status') || '';
+          const daysAttr = activeRoutineCard.getAttribute('data-routine-days') || '';
+          const notes = activeRoutineCard.getAttribute('data-routine-notes') || '';
+          const doneBtn = activeRoutineCard.querySelector('.quick-done-btn');
+          const cardIsDone = statusAttr === 'done' || (doneBtn && doneBtn.disabled);
+
+          if (routineModalTitle) routineModalTitle.textContent = 'Editar rotina';
+          if (routineModalSubtitle) routineModalSubtitle.textContent = 'Ajustar rotina programada';
+          if (routineInputName) routineInputName.value = titleEl ? titleEl.textContent.trim() : '';
+          if (routineInputFreq) routineInputFreq.value = freq;
+          if (routineInputDetail) routineInputDetail.value = detail;
+          if (routineInputNotes) routineInputNotes.value = notes;
+          setRoutineDoneState(cardIsDone);
+          setSelectedWeekdays(daysAttr ? daysAttr.split(',') : inferWeekdays(detail));
+          syncWeekdaysVisibility();
+          setRoutineCat(cat);
+          if (routineDeleteBtn) routineDeleteBtn.removeAttribute('hidden');
+          if (routineSubmitBtn) routineSubmitBtn.innerHTML = '<span data-design-text-token="label-lg">Salvar</span>';
+        } else {
+          if (routineModalTitle) routineModalTitle.textContent = 'Nova rotina';
+          if (routineModalSubtitle) routineModalSubtitle.textContent = 'Agendar manutenção recorrente';
+          if (routineInputName) routineInputName.value = '';
+          if (routineInputFreq) routineInputFreq.value = 'Semanal';
+          if (routineInputDetail) routineInputDetail.value = '';
+          if (routineInputNotes) routineInputNotes.value = '';
+          setRoutineDoneState(false);
+          setSelectedWeekdays(['Dom']);
+          syncWeekdaysVisibility();
+          setRoutineCat('manutencao');
+          if (routineDeleteBtn) routineDeleteBtn.setAttribute('hidden', '');
+          if (routineSubmitBtn) routineSubmitBtn.innerHTML = '<span data-design-text-token="label-lg">Salvar rotina</span>';
+        }
+
+        routineModal.removeAttribute('hidden');
+      }
+
+      function closeRoutineModal() {
+        if (!routineModal) return;
+        routineModal.setAttribute('hidden', '');
+        if (routineDeleteConfirm) routineDeleteConfirm.setAttribute('hidden', '');
+        activeRoutineCard = null;
+      }
+
+      document.querySelectorAll('[data-routine-card]').forEach(bindRoutineCardEvents);
+
+      routineCatBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setRoutineCat(btn.getAttribute('data-routine-cat-opt'));
+        });
+      });
+
+      if (routineStatusToggle) {
+        routineStatusToggle.addEventListener('click', function () {
+          setRoutineDoneState(!isRoutineDone);
+        });
+      }
+
+      if (routineInputFreq) {
+        routineInputFreq.addEventListener('change', syncWeekdaysVisibility);
+      }
+
+      routineWeekdayBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const isPressed = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', String(!isPressed));
+          btn.className = 'routine-weekday-btn py-gutter-xs rounded-sm font-label text-label-sm text-center ' +
+            (!isPressed ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-low text-light-on-surface-variant');
+        });
+      });
+
+      if (openRoutineModalBtn) {
+        openRoutineModalBtn.addEventListener('click', function () {
+          openRoutineModal(null);
+        });
+      }
+      if (closeRoutineModalBtn) closeRoutineModalBtn.addEventListener('click', closeRoutineModal);
+      if (cancelRoutineModalBtn) cancelRoutineModalBtn.addEventListener('click', closeRoutineModal);
+      if (routineModal) {
+        routineModal.addEventListener('click', function (e) {
+          if (e.target === routineModal) closeRoutineModal();
+        });
+      }
+      if (routineDeleteBtn && routineDeleteConfirm) {
+        routineDeleteBtn.addEventListener('click', function () {
+          routineDeleteConfirm.removeAttribute('hidden');
+        });
+      }
+      if (routineCancelDeleteBtn && routineDeleteConfirm) {
+        routineCancelDeleteBtn.addEventListener('click', function () {
+          routineDeleteConfirm.setAttribute('hidden', '');
+        });
+      }
+      if (routineConfirmDeleteBtn) {
+        routineConfirmDeleteBtn.addEventListener('click', function () {
+          if (activeRoutineCard) activeRoutineCard.remove();
+          closeRoutineModal();
+        });
+      }
+
+      if (routineModalForm) {
+        routineModalForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const nameVal = (routineInputName && routineInputName.value.trim()) || 'Nova rotina';
+          const freqVal = (routineInputFreq && routineInputFreq.value) || 'Semanal';
+          const detailVal = (routineInputDetail && routineInputDetail.value.trim()) || '';
+          const notesVal = (routineInputNotes && routineInputNotes.value.trim()) || '';
+          const selectedDays = freqVal === 'Diária' ? [] : getSelectedWeekdays();
+          const daysStr = selectedDays.join(', ');
+          const meta = routineCatMeta[selectedRoutineCat] || routineCatMeta.manutencao;
+          const subtitleParts = [freqVal];
+          if (daysStr) subtitleParts.push(daysStr);
+          if (detailVal && !daysStr.includes(detailVal)) subtitleParts.push(detailVal);
+          const subtitleText = subtitleParts.join(' • ');
+
+          if (activeRoutineCard) {
+            activeRoutineCard.setAttribute('data-routine-cat', selectedRoutineCat);
+            activeRoutineCard.setAttribute('data-routine-freq', freqVal);
+            activeRoutineCard.setAttribute('data-routine-detail', detailVal);
+            activeRoutineCard.setAttribute('data-routine-days', selectedDays.join(','));
+            activeRoutineCard.setAttribute('data-routine-status', isRoutineDone ? 'done' : 'pending');
+            activeRoutineCard.setAttribute('data-routine-notes', notesVal);
+
+            const h3 = activeRoutineCard.querySelector('h3');
+            const p = activeRoutineCard.querySelector('p');
+            const iconWrap = activeRoutineCard.querySelector('div.w-9');
+            const doneBtn = activeRoutineCard.querySelector('.quick-done-btn');
+            const badgeEl = activeRoutineCard.querySelector('.routine-badge');
+
+            if (h3) h3.textContent = nameVal;
+            if (p) p.textContent = subtitleText;
+            if (iconWrap) {
+              iconWrap.className = 'w-9 h-9 rounded-sm ' + meta.boxClass + ' flex items-center justify-center shrink-0';
+              iconWrap.innerHTML = '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">' + meta.icon + '</span>';
+            }
+
+            if (doneBtn) {
+              if (isRoutineDone) {
+                doneBtn.disabled = true;
+                doneBtn.innerHTML = '<span data-design-text-token="label-sm">Concluída</span>';
+                doneBtn.className = 'quick-done-btn shrink-0 px-gutter-md py-gutter-xs rounded-md bg-success-container text-on-success-container font-label text-label-sm';
+              } else {
+                doneBtn.disabled = false;
+                doneBtn.innerHTML = '<span data-design-text-token="label-sm">Concluir</span>';
+                doneBtn.className = 'quick-done-btn shrink-0 px-gutter-md py-gutter-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-sm';
+              }
+            } else if (badgeEl) {
+              if (isRoutineDone) {
+                badgeEl.textContent = 'Concluída';
+                badgeEl.className = 'routine-badge shrink-0 px-gutter-md py-gutter-xs rounded-md bg-success-container text-on-success-container font-label text-label-sm';
+              } else {
+                const origBadge = activeRoutineCard.getAttribute('data-routine-badge') || 'Pendente';
+                badgeEl.textContent = origBadge === 'Concluída' ? 'Pendente' : origBadge;
+                badgeEl.className = 'routine-badge shrink-0 font-mono text-mono-sm text-light-on-surface-variant tabular-nums';
+              }
+            }
+          } else if (routinesListEl) {
+            const newCard = document.createElement('article');
+            newCard.setAttribute('data-routine-card', '');
+            newCard.setAttribute('data-routine-cat', selectedRoutineCat);
+            newCard.setAttribute('data-routine-freq', freqVal);
+            newCard.setAttribute('data-routine-detail', detailVal);
+            newCard.setAttribute('data-routine-days', selectedDays.join(','));
+            newCard.setAttribute('data-routine-status', isRoutineDone ? 'done' : 'pending');
+            newCard.setAttribute('data-routine-badge', isRoutineDone ? 'Concluída' : 'Pendente');
+            newCard.setAttribute('data-routine-notes', notesVal);
+            newCard.className = 'rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex items-center justify-between gap-gutter-md cursor-pointer hover:border-light-primary transition-colors';
+            newCard.innerHTML =
+              '<div class="flex items-center gap-gutter-md min-w-0">' +
+                '<div class="w-9 h-9 rounded-sm ' + meta.boxClass + ' flex items-center justify-center shrink-0">' +
+                  '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">' + meta.icon + '</span>' +
+                '</div>' +
+                '<div class="min-w-0">' +
+                  '<h3 class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg"></h3>' +
+                  '<p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm"></p>' +
+                '</div>' +
+              '</div>' +
+              (isRoutineDone
+                ? '<button type="button" disabled class="quick-done-btn shrink-0 px-gutter-md py-gutter-xs rounded-md bg-success-container text-on-success-container font-label text-label-sm"><span data-design-text-token="label-sm">Concluída</span></button>'
+                : '<button type="button" class="quick-done-btn shrink-0 px-gutter-md py-gutter-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-sm"><span data-design-text-token="label-sm">Concluir</span></button>');
+            newCard.querySelector('h3').textContent = nameVal;
+            newCard.querySelector('p').textContent = subtitleText;
+            routinesListEl.prepend(newCard);
+            bindRoutineCardEvents(newCard);
+          }
+
+          closeRoutineModal();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

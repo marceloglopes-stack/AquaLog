@@ -1,0 +1,6 @@
+{
+  "name": "AquaLog",
+  "description": "Acompanhamento completo de aquários de água doce e salgada, rotinas de manutenção, evolução de parâmetros da água e fauna e flora.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

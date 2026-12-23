@@ -1,0 +1,1069 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parâmetros da Água — AquaLog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4c1f9d52ed30cb3b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#005A71',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0E7490',
+        'light-on-primary-container': '#D3F1FF',
+        'light-secondary': '#46626E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C9E7F5',
+        'light-on-secondary-container': '#17343F',
+        'light-tertiary': '#A8002F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D40C40',
+        'light-on-tertiary-container': '#FFE7E7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAFC',
+        'light-on-background': '#181C1E',
+        'light-surface': '#F7FAFC',
+        'light-surface-dim': '#D7DADC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F6',
+        'light-surface-container': '#EBEEF0',
+        'light-surface-container-high': '#E5E9EB',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#181C1E',
+        'light-surface-variant': '#DAE4E9',
+        'light-on-surface-variant': '#3F484C',
+        'light-outline': '#6F787D',
+        'light-outline-variant': '#BEC8CD',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EEF1F3',
+        'light-inverse-primary': '#81D1F0',
+        'dark-primary': '#81D1F0',
+        'dark-on-primary': '#003544',
+        'dark-primary-container': '#0E7490',
+        'dark-on-primary-container': '#D3F1FF',
+        'dark-secondary': '#AECBD9',
+        'dark-on-secondary': '#17343F',
+        'dark-secondary-container': '#314D58',
+        'dark-on-secondary-container': '#C9E7F5',
+        'dark-tertiary': '#FFB3B6',
+        'dark-on-tertiary': '#68001A',
+        'dark-tertiary-container': '#D40C40',
+        'dark-on-tertiary-container': '#FFE7E7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101416',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101416',
+        'dark-surface-dim': '#101416',
+        'dark-surface-bright': '#363A3C',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#181C1E',
+        'dark-surface-container': '#1C2022',
+        'dark-surface-container-high': '#262B2C',
+        'dark-surface-container-highest': '#313537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#3F484C',
+        'dark-on-surface-variant': '#BEC8CD',
+        'dark-outline': '#899297',
+        'dark-outline-variant': '#3F484C',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#006781',
+      },
+      borderRadius: {
+        'xs': '8px',
+        'sm': '12px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Rubik"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-light-surface flex flex-col relative">
+
+    <!-- Top App Header (Shell Parity with GaleriaDeAquarios) -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-surface-container-high px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">water_drop</span>
+        </div>
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">AquaLog</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">3 aquários ativos</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-section">
+
+      <!-- Page Title + Primary Action -->
+      <section class="flex items-center justify-between gap-gutter-sm">
+        <div>
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Parâmetros da água</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Registre e acompanhe a evolução</p>
+        </div>
+        <!-- COMPONENT: button-secondary -->
+        <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" id="btn-open-log" class="shrink-0 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-variant">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_chart</span>
+          <span data-design-text-token="label-sm">Registrar</span>
+        </button>
+      </section>
+
+      <!-- Tank Selector Chips -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs" role="group" aria-label="Selecionar aquário">
+        <!-- COMPONENT: chip-filter-selected -->
+        <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="true" data-tank-select="reef-90" class="tank-select-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Nano Reef 90L</span>
+        </button>
+
+        <!-- COMPONENT: chip-action -->
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" data-tank-select="plantado-180" class="tank-select-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-lg">Plantado 180L</span>
+        </button>
+
+        <!-- COMPONENT: chip-action -->
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" data-tank-select="blackwater-40" class="tank-select-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-lg">Blackwater 40L</span>
+        </button>
+      </div>
+
+      <!-- Evolution Chart Card -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <h3 id="chart-param-title" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Evolução de KH</h3>
+            <p id="chart-param-target" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Faixa ideal: 7,8 – 8,5 dKH</p>
+          </div>
+          <span id="chart-status-badge" class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Na faixa</span>
+        </header>
+
+        <!-- Parameter Switcher Pills -->
+        <div id="param-pills-row" class="flex items-center gap-gutter-xs overflow-x-auto" role="group" aria-label="Selecionar parâmetro para gráfico">
+          <button type="button" data-param-key="0" aria-pressed="true" class="param-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+            <span data-design-text-token="label-sm">KH</span>
+          </button>
+          <button type="button" data-param-key="1" aria-pressed="false" class="param-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">
+            <span data-design-text-token="label-sm">Salinidade</span>
+          </button>
+          <button type="button" data-param-key="2" aria-pressed="false" class="param-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">
+            <span data-design-text-token="label-sm">Cálcio</span>
+          </button>
+          <button type="button" data-param-key="3" aria-pressed="false" class="param-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">
+            <span data-design-text-token="label-sm">NO3</span>
+          </button>
+        </div>
+
+        <!-- Inline SVG Trend Chart -->
+        <div class="w-full rounded-sm bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+          <svg id="evolution-svg" viewBox="0 0 300 110" class="w-full h-28 overflow-visible" role="img" aria-label="Gráfico de evolução do parâmetro">
+            <!-- Ideal Range Band -->
+            <rect x="0" y="25" width="300" height="45" rx="4" fill="#DCFCE7" opacity="0.65"></rect>
+            <!-- Grid lines -->
+            <line x1="0" y1="25" x2="300" y2="25" stroke="#BEC8CD" stroke-dasharray="3 3" stroke-width="1"></line>
+            <line x1="0" y1="70" x2="300" y2="70" stroke="#BEC8CD" stroke-dasharray="3 3" stroke-width="1"></line>
+            <!-- Trend Polyline -->
+            <polyline id="chart-polyline" fill="none" stroke="#005A71" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="10,60 66,52 122,48 178,56 234,44 290,42"></polyline>
+            <!-- Data Points -->
+            <g id="chart-points">
+              <circle cx="10" cy="60" r="4" fill="#FFFFFF" stroke="#005A71" stroke-width="2"></circle>
+              <circle cx="66" cy="52" r="4" fill="#FFFFFF" stroke="#005A71" stroke-width="2"></circle>
+              <circle cx="122" cy="48" r="4" fill="#FFFFFF" stroke="#005A71" stroke-width="2"></circle>
+              <circle cx="178" cy="56" r="4" fill="#FFFFFF" stroke="#005A71" stroke-width="2"></circle>
+              <circle cx="234" cy="44" r="4" fill="#FFFFFF" stroke="#005A71" stroke-width="2"></circle>
+              <circle cx="290" cy="42" r="5" fill="#005A71" stroke="#FFFFFF" stroke-width="2"></circle>
+            </g>
+          </svg>
+          <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+            <span data-design-text-token="mono-sm">22 Nov</span>
+            <span data-design-text-token="mono-sm">06 Dez</span>
+            <span data-design-text-token="mono-sm">22 Dez</span>
+          </div>
+        </div>
+
+        <!-- Summary Stats Row -->
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="rounded-sm bg-light-surface-container-low p-gutter-sm">
+            <span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Atual</span>
+            <span id="stat-current" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">8,2 dKH</span>
+          </div>
+          <div class="rounded-sm bg-light-surface-container-low p-gutter-sm">
+            <span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Média 30d</span>
+            <span id="stat-avg" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">8,1 dKH</span>
+          </div>
+          <div class="rounded-sm bg-light-surface-container-low p-gutter-sm">
+            <span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Variação</span>
+            <span id="stat-delta" class="font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md">+0,1</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Measurement History List (Date, Time, Edit action + Pagination) -->
+      <section aria-labelledby="heading-history" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h3 id="heading-history" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Histórico de medições</h3>
+          <span id="history-count" class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">8 medições</span>
+        </div>
+
+        <div class="w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden">
+          <table id="history-table" class="w-full border-collapse text-left">
+            <thead>
+              <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Data</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Hora</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm text-right font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Ação</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody" class="divide-y divide-light-surface-container">
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">22/12/2026</td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10:30</td>
+                <td class="px-gutter-md py-gutter-sm text-right">
+                  <button type="button" data-measure-id="r-1" class="edit-measure-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-primary font-label text-label-sm hover:bg-light-secondary-container transition-colors">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                    <span data-design-text-token="label-sm">Editar</span>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">18/12/2026</td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">19:15</td>
+                <td class="px-gutter-md py-gutter-sm text-right">
+                  <button type="button" data-measure-id="r-2" class="edit-measure-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-primary font-label text-label-sm hover:bg-light-secondary-container transition-colors">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                    <span data-design-text-token="label-sm">Editar</span>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">12/12/2026</td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">18:40</td>
+                <td class="px-gutter-md py-gutter-sm text-right">
+                  <button type="button" data-measure-id="r-3" class="edit-measure-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-primary font-label text-label-sm hover:bg-light-secondary-container transition-colors">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                    <span data-design-text-token="label-sm">Editar</span>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">06/12/2026</td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">11:20</td>
+                <td class="px-gutter-md py-gutter-sm text-right">
+                  <button type="button" data-measure-id="r-4" class="edit-measure-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-primary font-label text-label-sm hover:bg-light-secondary-container transition-colors">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                    <span data-design-text-token="label-sm">Editar</span>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">29/11/2026</td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">16:05</td>
+                <td class="px-gutter-md py-gutter-sm text-right">
+                  <button type="button" data-measure-id="r-5" class="edit-measure-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-primary font-label text-label-sm hover:bg-light-secondary-container transition-colors">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                    <span data-design-text-token="label-sm">Editar</span>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div id="history-pagination" class="flex items-center justify-between gap-gutter-sm border-t border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm">
+            <span id="history-page-info" class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Página 1 de 2</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" id="btn-history-prev" disabled aria-label="Página anterior" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface disabled:opacity-40 hover:bg-light-surface-container transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
+                <span data-design-text-token="label-sm">Anterior</span>
+              </button>
+              <button type="button" id="btn-history-next" aria-label="Próxima página" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface disabled:opacity-40 hover:bg-light-surface-container transition-colors">
+                <span data-design-text-token="label-sm">Próxima</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Nova / Editar medição Modal -->
+    <div id="new-measurement-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-measurement-title" class="fixed inset-0 z-40 max-w-[390px] mx-auto bg-light-on-surface/40 flex items-end justify-center pt-gutter-xl">
+      <div class="w-full max-h-[88vh] rounded-t-xl bg-light-surface border-t border-light-outline-variant p-page-margin shadow-xl flex flex-col gap-gutter-md">
+        <!-- Modal Header -->
+        <div class="shrink-0 flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 id="modal-measurement-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Nova medição</h2>
+            <p id="modal-tank-type-desc" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Parâmetros de água salgada</p>
+          </div>
+          <button type="button" id="btn-close-modal" aria-label="Fechar modal" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form id="modal-param-form" class="flex flex-col gap-gutter-md flex-1 min-h-0">
+          <!-- Fixed Top Fields: Aquário, Data/Hora, Valores medidos header -->
+          <div class="shrink-0 flex flex-col gap-gutter-md">
+            <!-- Tank Selector Chips (or locked indicator when editing) -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Aquário</span>
+              <div id="modal-tank-chips-group" class="flex flex-wrap gap-gutter-xs" role="group" aria-label="Selecionar aquário da medição">
+                <button type="button" data-modal-tank="reef-90" aria-pressed="true" class="modal-tank-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm border border-transparent">
+                  <span data-design-text-token="label-sm">Nano Reef 90L</span>
+                </button>
+                <button type="button" data-modal-tank="plantado-180" aria-pressed="false" class="modal-tank-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm border border-light-outline-variant">
+                  <span data-design-text-token="label-sm">Plantado 180L</span>
+                </button>
+                <button type="button" data-modal-tank="blackwater-40" aria-pressed="false" class="modal-tank-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm border border-light-outline-variant">
+                  <span data-design-text-token="label-sm">Blackwater 40L</span>
+                </button>
+              </div>
+              <div id="modal-tank-readonly" hidden class="flex items-center justify-between gap-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm text-light-on-surface">
+                <div class="flex items-center gap-gutter-xs min-w-0">
+                  <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0" aria-hidden="true">water</span>
+                  <span id="modal-tank-readonly-label" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Nano Reef 90L</span>
+                </div>
+                <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant shrink-0" aria-hidden="true">lock</span>
+              </div>
+            </div>
+
+            <!-- Date & Time -->
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="modal-param-date" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Data</label>
+                <input id="modal-param-date" type="date" value="2026-12-22" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="modal-param-time" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Hora</label>
+                <input id="modal-param-time" type="time" value="10:30" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+            </div>
+
+            <!-- Measured Values Header + Custom Param Toggle -->
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Valores medidos</h3>
+              <button type="button" id="btn-modal-custom-param" aria-expanded="false" aria-controls="modal-custom-param-card" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-sm">Personalizar</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Scrollable Fields: Custom Param Creator, Measured Values Grid, Notes -->
+          <div class="flex-1 min-h-0 overflow-y-auto flex flex-col gap-gutter-md pr-1">
+            <!-- Expandable Custom Parameter Creator -->
+            <div id="modal-custom-param-card" hidden class="rounded-lg bg-light-surface-container-lowest border border-light-primary p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Criar parâmetro personalizado</span>
+                <button type="button" id="btn-modal-close-custom" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">
+                  <span data-design-text-token="label-sm">Fechar</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-sm">
+                <div class="col-span-2 flex flex-col gap-gutter-xs">
+                  <label for="modal-custom-name" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Nome</label>
+                  <input id="modal-custom-name" type="text" placeholder="Ex: Ferro (Fe)" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="modal-custom-unit" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Unidade</label>
+                  <input id="modal-custom-unit" type="text" placeholder="ppm" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface">
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="modal-custom-target" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Faixa ideal</label>
+                  <input id="modal-custom-target" type="text" placeholder="0,1 – 0,3" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="modal-custom-val" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Valor atual</label>
+                  <input id="modal-custom-val" type="text" placeholder="0,2" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface">
+                </div>
+              </div>
+              <div class="flex justify-end pt-gutter-xs">
+                <button type="button" id="btn-modal-add-custom" class="px-gutter-md py-gutter-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Adicionar à lista</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Adaptive 2-col Parameter Cards Grid -->
+            <div id="modal-params-grid" class="grid grid-cols-2 gap-gutter-sm"></div>
+
+            <!-- Notes -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="modal-param-notes" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Observações</label>
+              <textarea id="modal-param-notes" rows="2" placeholder="Ex: Medição feita antes da TPA semanal..." class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+            </div>
+          </div>
+
+          <!-- Inline Delete Confirmation (Edit mode only) -->
+          <div id="delete-measurement-confirm" hidden class="shrink-0 rounded-md bg-light-tertiary-container/20 border border-light-tertiary p-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-light-tertiary" data-design-text-token="body-sm">Excluir esta medição?</span>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" id="btn-cancel-delete-measurement" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container text-light-on-surface font-label text-label-sm">
+                <span data-design-text-token="label-sm">Não</span>
+              </button>
+              <button type="button" id="btn-confirm-delete-measurement" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-tertiary text-light-on-tertiary font-label text-label-sm">
+                <span data-design-text-token="label-sm">Sim, excluir</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Modal Actions -->
+          <div class="shrink-0 flex items-center gap-gutter-sm pt-gutter-xs">
+            <button type="button" id="btn-delete-measurement" hidden class="py-gutter-md px-gutter-md rounded-md border border-light-tertiary text-light-tertiary font-label text-label-sm hover:bg-light-tertiary-container/15 transition-colors">
+              <span data-design-text-token="label-sm">Excluir</span>
+            </button>
+            <button type="button" id="btn-cancel-modal" class="flex-1 py-gutter-md px-gutter-lg rounded-md bg-light-surface-container text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high transition-colors">
+              <span data-design-text-token="label-lg">Cancelar</span>
+            </button>
+            <button type="submit" id="btn-submit-measurement" class="flex-1 py-gutter-md px-gutter-lg rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
+              <span data-design-text-token="label-lg">Salvar medição</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation Bar (Shell Parity with GaleriaDeAquarios) -->
+    <nav class="fixed bottom-0 left-0 right-0 z-20 max-w-[390px] mx-auto" aria-label="Navegação principal">
+      <!-- COMPONENT: tabs-with-icon -->
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="w-full">
+        <div role="tablist" aria-label="Navegação principal" class="grid grid-cols-3 bg-light-surface-container-lowest border-t border-light-outline-variant py-gutter-sm px-gutter-md">
+          <a href="../aquarium-gallery/GaleriaDeAquarios.html" role="tab" id="tab-aquarios" aria-selected="false" tabindex="-1" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">water</span>
+            <span data-design-text-token="label-sm">Aquários</span>
+          </a>
+          <a href="../maintenance-routines/RotinasDeManutencao.html" role="tab" id="tab-rotinas" aria-selected="false" tabindex="-1" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">event_repeat</span>
+            <span data-design-text-token="label-sm">Rotinas</span>
+          </a>
+          <button role="tab" id="tab-parametros" aria-selected="true" tabindex="0" class="flex flex-col items-center justify-center gap-gutter-xs text-light-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="label-sm">Parâmetros</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const tankData = {
+        'reef-90': {
+          subtitle: 'Nano Reef 90L • Água salgada',
+          params: [
+            { label: 'KH', unit: 'dKH', target: '7,8 – 8,5 dKH', current: '8,2 dKH', avg: '8,1 dKH', delta: '+0,1', points: [60, 52, 48, 56, 44, 42] },
+            { label: 'Salinidade', unit: 'sg', target: '1.024 – 1.026 sg', current: '1.025', avg: '1.025', delta: '0,000', points: [46, 46, 52, 46, 46, 46] },
+            { label: 'Cálcio', unit: 'ppm', target: '410 – 440 ppm', current: '420 ppm', avg: '416 ppm', delta: '+5 ppm', points: [55, 52, 50, 48, 46, 44] },
+            { label: 'NO3', unit: 'ppm', target: '2 – 10 ppm', current: '5 ppm', avg: '6 ppm', delta: '-1 ppm', points: [35, 38, 40, 44, 48, 50] }
+          ],
+          inputs: [
+            { label: 'KH (dKH)', val: '8,3' },
+            { label: 'Salinidade (sg)', val: '1.025' },
+            { label: 'Cálcio (ppm)', val: '425' },
+            { label: 'NO3 (ppm)', val: '5' }
+          ]
+        },
+        'plantado-180': {
+          subtitle: 'Plantado Amazônico • Água doce',
+          params: [
+            { label: 'pH', unit: '', target: '6,6 – 7,0', current: '6,8', avg: '6,8', delta: '0,0', points: [48, 46, 50, 48, 47, 48] },
+            { label: 'NO3', unit: 'ppm', target: '10 – 20 ppm', current: '12 ppm', avg: '14 ppm', delta: '-2 ppm', points: [34, 38, 42, 46, 48, 52] },
+            { label: 'KH', unit: 'dKH', target: '3,0 – 5,0 dKH', current: '4,0 dKH', avg: '4,0 dKH', delta: '0,0', points: [46, 48, 46, 45, 46, 46] },
+            { label: 'Temp.', unit: '°C', target: '24,5 – 26,0 °C', current: '25,0°C', avg: '25,1°C', delta: '-0,1°C', points: [44, 42, 45, 46, 44, 46] }
+          ],
+          inputs: [
+            { label: 'pH', val: '6,8' },
+            { label: 'NO3 (ppm)', val: '12' },
+            { label: 'KH (dKH)', val: '4,0' },
+            { label: 'Temp. (°C)', val: '25,0' }
+          ]
+        },
+        'blackwater-40': {
+          subtitle: 'Betta Blackwater • Água doce',
+          params: [
+            { label: 'pH', unit: '', target: '6,0 – 6,5', current: '6,2', avg: '6,3', delta: '-0,1', points: [40, 42, 45, 46, 48, 50] },
+            { label: 'TDS', unit: 'ppm', target: '60 – 110 ppm', current: '85 ppm', avg: '82 ppm', delta: '+3 ppm', points: [52, 50, 48, 47, 45, 44] },
+            { label: 'Temp.', unit: '°C', target: '26,0 – 27,5 °C', current: '26,5°C', avg: '26,4°C', delta: '+0,1°C', points: [48, 46, 47, 46, 45, 44] },
+            { label: 'Amônia', unit: 'ppm', target: '0,0 ppm', current: '0,0 ppm', avg: '0,0 ppm', delta: '0,0', points: [62, 62, 62, 62, 62, 62] }
+          ],
+          inputs: [
+            { label: 'pH', val: '6,2' },
+            { label: 'TDS (ppm)', val: '85' },
+            { label: 'Temp. (°C)', val: '26,5' },
+            { label: 'Amônia (ppm)', val: '0,0' }
+          ]
+        }
+      };
+
+      const modalTankData = {
+        'reef-90': {
+          desc: 'Parâmetros de água salgada',
+          items: [
+            { name: 'KH', unit: 'dKH', target: '7,8 – 8,5', val: '8,2', min: 7.8, max: 8.5 },
+            { name: 'Salinidade', unit: 'sg', target: '1.024 – 1.026', val: '1.025', min: 1.024, max: 1.026 },
+            { name: 'Cálcio', unit: 'ppm', target: '410 – 440', val: '420', min: 410, max: 440 },
+            { name: 'NO3', unit: 'ppm', target: '2 – 10', val: '5', min: 2, max: 10 },
+            { name: 'Magnésio', unit: 'ppm', target: '1280 – 1350', val: '1310', min: 1280, max: 1350 },
+            { name: 'PO4', unit: 'ppm', target: '0,02 – 0,06', val: '0,04', min: 0.02, max: 0.06 }
+          ]
+        },
+        'plantado-180': {
+          desc: 'Parâmetros de água doce plantado',
+          items: [
+            { name: 'pH', unit: '', target: '6,6 – 7,0', val: '6,8', min: 6.6, max: 7.0 },
+            { name: 'NO3', unit: 'ppm', target: '10 – 20', val: '12', min: 10, max: 20 },
+            { name: 'KH', unit: 'dKH', target: '3,0 – 5,0', val: '4,0', min: 3.0, max: 5.0 },
+            { name: 'Temp.', unit: '°C', target: '24,5 – 26,0', val: '25,0', min: 24.5, max: 26.0 },
+            { name: 'GH', unit: 'dGH', target: '4 – 8', val: '6', min: 4, max: 8 },
+            { name: 'PO4', unit: 'ppm', target: '0,5 – 1,5', val: '0,8', min: 0.5, max: 1.5 }
+          ]
+        },
+        'blackwater-40': {
+          desc: 'Parâmetros de água ácida / blackwater',
+          items: [
+            { name: 'pH', unit: '', target: '6,0 – 6,5', val: '6,2', min: 6.0, max: 6.5 },
+            { name: 'TDS', unit: 'ppm', target: '60 – 110', val: '85', min: 60, max: 110 },
+            { name: 'Temp.', unit: '°C', target: '26,0 – 27,5', val: '26,5', min: 26.0, max: 27.5 },
+            { name: 'Amônia', unit: 'ppm', target: '0,0', val: '0,0', min: 0.0, max: 0.02 }
+          ]
+        }
+      };
+
+      const tankLabels = {
+        'reef-90': 'Nano Reef 90L',
+        'plantado-180': 'Plantado 180L',
+        'blackwater-40': 'Blackwater 40L'
+      };
+
+      const measurementsByTank = {
+        'reef-90': [
+          { id: 'r-1', date: '2026-12-22', time: '10:30', notes: 'Antes da dosagem de KH.', values: { 'KH': '8,2', 'Salinidade': '1.025', 'Cálcio': '420', 'NO3': '5', 'Magnésio': '1310', 'PO4': '0,04' } },
+          { id: 'r-2', date: '2026-12-18', time: '19:15', notes: '', values: { 'KH': '8,1', 'Salinidade': '1.025', 'Cálcio': '415', 'NO3': '6', 'Magnésio': '1305', 'PO4': '0,04' } },
+          { id: 'r-3', date: '2026-12-12', time: '18:40', notes: 'KH levemente baixo; ajustado Balling.', values: { 'KH': '7,6', 'Salinidade': '1.024', 'Cálcio': '410', 'NO3': '8', 'Magnésio': '1290', 'PO4': '0,05' } },
+          { id: 'r-4', date: '2026-12-06', time: '11:20', notes: '', values: { 'KH': '8,0', 'Salinidade': '1.025', 'Cálcio': '418', 'NO3': '6', 'Magnésio': '1300', 'PO4': '0,04' } },
+          { id: 'r-5', date: '2026-11-29', time: '16:05', notes: '', values: { 'KH': '8,1', 'Salinidade': '1.025', 'Cálcio': '422', 'NO3': '5', 'Magnésio': '1315', 'PO4': '0,03' } },
+          { id: 'r-6', date: '2026-11-22', time: '14:50', notes: '', values: { 'KH': '8,0', 'Salinidade': '1.025', 'Cálcio': '415', 'NO3': '7', 'Magnésio': '1300', 'PO4': '0,04' } },
+          { id: 'r-7', date: '2026-11-15', time: '10:10', notes: '', values: { 'KH': '7,9', 'Salinidade': '1.024', 'Cálcio': '412', 'NO3': '6', 'Magnésio': '1295', 'PO4': '0,05' } },
+          { id: 'r-8', date: '2026-11-08', time: '17:30', notes: '', values: { 'KH': '8,1', 'Salinidade': '1.025', 'Cálcio': '420', 'NO3': '5', 'Magnésio': '1310', 'PO4': '0,04' } }
+        ],
+        'plantado-180': [
+          { id: 'p-1', date: '2026-12-22', time: '15:20', notes: 'Antes da fertilização semanal.', values: { 'pH': '6,8', 'NO3': '12', 'KH': '4,0', 'Temp.': '25,0', 'GH': '6', 'PO4': '0,8' } },
+          { id: 'p-2', date: '2026-12-16', time: '19:05', notes: '', values: { 'pH': '6,8', 'NO3': '14', 'KH': '4,0', 'Temp.': '25,1', 'GH': '6', 'PO4': '0,9' } },
+          { id: 'p-3', date: '2026-12-09', time: '18:40', notes: 'Após poda de Rotala.', values: { 'pH': '6,7', 'NO3': '15', 'KH': '4,2', 'Temp.': '25,2', 'GH': '6', 'PO4': '1,0' } },
+          { id: 'p-4', date: '2026-12-02', time: '10:15', notes: '', values: { 'pH': '6,8', 'NO3': '12', 'KH': '4,0', 'Temp.': '25,0', 'GH': '5', 'PO4': '0,8' } },
+          { id: 'p-5', date: '2026-11-25', time: '14:50', notes: '', values: { 'pH': '6,9', 'NO3': '10', 'KH': '3,8', 'Temp.': '24,9', 'GH': '6', 'PO4': '0,7' } },
+          { id: 'p-6', date: '2026-11-18', time: '17:30', notes: '', values: { 'pH': '6,8', 'NO3': '11', 'KH': '4,0', 'Temp.': '25,0', 'GH': '6', 'PO4': '0,8' } }
+        ],
+        'blackwater-40': [
+          { id: 'b-1', date: '2026-12-21', time: '11:00', notes: 'Água bem âmbar após folha de amendoeira.', values: { 'pH': '6,2', 'TDS': '85', 'Temp.': '26,5', 'Amônia': '0,0' } },
+          { id: 'b-2', date: '2026-12-14', time: '18:20', notes: '', values: { 'pH': '6,3', 'TDS': '82', 'Temp.': '26,4', 'Amônia': '0,0' } },
+          { id: 'b-3', date: '2026-12-07', time: '09:45', notes: '', values: { 'pH': '6,3', 'TDS': '80', 'Temp.': '26,5', 'Amônia': '0,0' } }
+        ]
+      };
+
+      let activeTank = 'reef-90';
+      let activeParamIdx = 0;
+      let modalTank = 'reef-90';
+      let editingMeasureId = null;
+      let currentPage = 1;
+      const pageSize = 5;
+
+      const openLogBtn = document.getElementById('btn-open-log');
+      const modalEl = document.getElementById('new-measurement-modal');
+      const closeModalBtn = document.getElementById('btn-close-modal');
+      const cancelModalBtn = document.getElementById('btn-cancel-modal');
+      const modalForm = document.getElementById('modal-param-form');
+      const modalParamsGrid = document.getElementById('modal-params-grid');
+      const modalTankDesc = document.getElementById('modal-tank-type-desc');
+      const modalTitleEl = document.getElementById('modal-measurement-title');
+      const modalTankChipsGroup = document.getElementById('modal-tank-chips-group');
+      const modalTankReadonly = document.getElementById('modal-tank-readonly');
+      const modalTankReadonlyLabel = document.getElementById('modal-tank-readonly-label');
+      const modalDateEl = document.getElementById('modal-param-date');
+      const modalTimeEl = document.getElementById('modal-param-time');
+      const modalNotesEl = document.getElementById('modal-param-notes');
+      const customToggleBtn = document.getElementById('btn-modal-custom-param');
+      const customCloseBtn = document.getElementById('btn-modal-close-custom');
+      const customCard = document.getElementById('modal-custom-param-card');
+      const customAddBtn = document.getElementById('btn-modal-add-custom');
+      const deleteMeasureBtn = document.getElementById('btn-delete-measurement');
+      const deleteMeasureConfirm = document.getElementById('delete-measurement-confirm');
+      const cancelDeleteMeasureBtn = document.getElementById('btn-cancel-delete-measurement');
+      const confirmDeleteMeasureBtn = document.getElementById('btn-confirm-delete-measurement');
+      const submitMeasureBtn = document.getElementById('btn-submit-measurement');
+      const historyTbody = document.getElementById('history-tbody');
+      const historyCountEl = document.getElementById('history-count');
+      const historyPageInfo = document.getElementById('history-page-info');
+      const btnHistoryPrev = document.getElementById('btn-history-prev');
+      const btnHistoryNext = document.getElementById('btn-history-next');
+
+      function parseNum(str) {
+        if (!str) return NaN;
+        const normalized = String(str).replace(',', '.').trim();
+        return parseFloat(normalized);
+      }
+
+      function formatBrDate(isoDate) {
+        if (!isoDate || isoDate.indexOf('-') === -1) return isoDate || '';
+        const parts = isoDate.split('-');
+        return parts[2] + '/' + parts[1] + '/' + parts[0];
+      }
+
+      function renderHistoryTable() {
+        if (!historyTbody) return;
+        const list = measurementsByTank[activeTank] || [];
+        const total = list.length;
+        const totalPages = Math.max(1, Math.ceil(total / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+        if (currentPage < 1) currentPage = 1;
+
+        const startIdx = (currentPage - 1) * pageSize;
+        const pageItems = list.slice(startIdx, startIdx + pageSize);
+
+        historyTbody.innerHTML = '';
+        if (pageItems.length === 0) {
+          const emptyRow = document.createElement('tr');
+          emptyRow.innerHTML = '<td colspan="3" class="px-gutter-md py-gutter-md text-center font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Nenhuma medição registrada.</td>';
+          historyTbody.appendChild(emptyRow);
+        } else {
+          pageItems.forEach(function (rec) {
+            const tr = document.createElement('tr');
+            tr.innerHTML =
+              '<td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">' + formatBrDate(rec.date) + '</td>' +
+              '<td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + rec.time + '</td>' +
+              '<td class="px-gutter-md py-gutter-sm text-right">' +
+                '<button type="button" data-measure-id="' + rec.id + '" class="edit-measure-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-primary font-label text-label-sm hover:bg-light-secondary-container transition-colors">' +
+                  '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>' +
+                  '<span data-design-text-token="label-sm">Editar</span>' +
+                '</button>' +
+              '</td>';
+            historyTbody.appendChild(tr);
+          });
+        }
+
+        if (historyCountEl) {
+          historyCountEl.textContent = total + (total === 1 ? ' medição' : ' medições');
+        }
+        if (historyPageInfo) {
+          historyPageInfo.textContent = 'Página ' + currentPage + ' de ' + totalPages;
+        }
+        if (btnHistoryPrev) btnHistoryPrev.disabled = currentPage <= 1;
+        if (btnHistoryNext) btnHistoryNext.disabled = currentPage >= totalPages;
+      }
+
+      if (historyTbody) {
+        historyTbody.addEventListener('click', function (e) {
+          const btn = e.target.closest('.edit-measure-btn');
+          if (btn) {
+            openModal(btn.getAttribute('data-measure-id'));
+          }
+        });
+      }
+
+      if (btnHistoryPrev) {
+        btnHistoryPrev.addEventListener('click', function () {
+          if (currentPage > 1) {
+            currentPage -= 1;
+            renderHistoryTable();
+          }
+        });
+      }
+
+      if (btnHistoryNext) {
+        btnHistoryNext.addEventListener('click', function () {
+          const list = measurementsByTank[activeTank] || [];
+          const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+          if (currentPage < totalPages) {
+            currentPage += 1;
+            renderHistoryTable();
+          }
+        });
+      }
+
+      function syncModalTankChips() {
+        document.querySelectorAll('.modal-tank-chip').forEach(function (chip) {
+          const isSelected = chip.getAttribute('data-modal-tank') === modalTank;
+          chip.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          chip.className = isSelected
+            ? 'modal-tank-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm border border-transparent'
+            : 'modal-tank-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm border border-light-outline-variant';
+        });
+      }
+
+      function renderModalParams() {
+        const data = modalTankData[modalTank];
+        if (!data || !modalParamsGrid) return;
+        if (modalTankDesc) modalTankDesc.textContent = data.desc;
+        modalParamsGrid.innerHTML = '';
+
+        data.items.forEach(function (item, idx) {
+          const card = document.createElement('div');
+          card.className = 'rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-xs';
+
+          const numVal = parseNum(item.val);
+          const hasBounds = typeof item.min === 'number' && typeof item.max === 'number' && !isNaN(numVal);
+          const inRange = !hasBounds || (numVal >= item.min && numVal <= item.max);
+
+          const badgeClass = inRange
+            ? 'px-gutter-xs py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm'
+            : 'px-gutter-xs py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm';
+          const badgeText = inRange ? 'Ideal' : 'Atenção';
+
+          card.innerHTML =
+            '<div class="flex items-center justify-between gap-gutter-xs">' +
+            '<label for="modal-input-' + idx + '" class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">' + item.name + '</label>' +
+            '<span class="param-status-badge ' + badgeClass + '" data-design-text-token="label-sm">' + badgeText + '</span>' +
+            '</div>' +
+            '<div class="flex items-baseline gap-gutter-xs">' +
+            '<input id="modal-input-' + idx + '" type="text" value="' + item.val + '" class="modal-param-input w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">' +
+            (item.unit ? '<span class="shrink-0 font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">' + item.unit + '</span>' : '') +
+            '</div>' +
+            '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Ideal: ' + item.target + '</span>';
+
+          const inputEl = card.querySelector('.modal-param-input');
+          const badgeEl = card.querySelector('.param-status-badge');
+          inputEl.addEventListener('input', function () {
+            item.val = inputEl.value;
+            const v = parseNum(inputEl.value);
+            if (typeof item.min === 'number' && typeof item.max === 'number' && !isNaN(v)) {
+              const ok = v >= item.min && v <= item.max;
+              badgeEl.className = ok
+                ? 'param-status-badge px-gutter-xs py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm'
+                : 'param-status-badge px-gutter-xs py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm';
+              badgeEl.textContent = ok ? 'Ideal' : 'Atenção';
+            }
+          });
+
+          modalParamsGrid.appendChild(card);
+        });
+      }
+
+      function openModal(measureId) {
+        if (!modalEl) return;
+        modalTank = activeTank;
+        editingMeasureId = (typeof measureId === 'string' && measureId) ? measureId : null;
+        if (deleteMeasureConfirm) deleteMeasureConfirm.setAttribute('hidden', '');
+
+        const list = measurementsByTank[modalTank] || [];
+        const existing = editingMeasureId ? list.find(function (m) { return m.id === editingMeasureId; }) : null;
+
+        if (existing) {
+          if (modalTitleEl) modalTitleEl.textContent = 'Editar medição';
+          if (modalTankChipsGroup) modalTankChipsGroup.setAttribute('hidden', '');
+          if (modalTankReadonly) modalTankReadonly.removeAttribute('hidden');
+          if (modalTankReadonlyLabel) modalTankReadonlyLabel.textContent = tankLabels[modalTank] || modalTank;
+          if (modalDateEl) modalDateEl.value = existing.date;
+          if (modalTimeEl) modalTimeEl.value = existing.time;
+          if (modalNotesEl) modalNotesEl.value = existing.notes || '';
+          if (deleteMeasureBtn) deleteMeasureBtn.removeAttribute('hidden');
+          if (submitMeasureBtn) submitMeasureBtn.innerHTML = '<span data-design-text-token="label-lg">Salvar</span>';
+          modalTankData[modalTank].items.forEach(function (it) {
+            if (existing.values && existing.values[it.name] !== undefined) {
+              it.val = existing.values[it.name];
+            }
+          });
+        } else {
+          if (modalTitleEl) modalTitleEl.textContent = 'Nova medição';
+          if (modalTankChipsGroup) modalTankChipsGroup.removeAttribute('hidden');
+          if (modalTankReadonly) modalTankReadonly.setAttribute('hidden', '');
+          if (modalDateEl) modalDateEl.value = '2026-12-22';
+          if (modalTimeEl) modalTimeEl.value = '10:30';
+          if (modalNotesEl) modalNotesEl.value = '';
+          if (deleteMeasureBtn) deleteMeasureBtn.setAttribute('hidden', '');
+          if (submitMeasureBtn) submitMeasureBtn.innerHTML = '<span data-design-text-token="label-lg">Salvar medição</span>';
+        }
+
+        syncModalTankChips();
+        renderModalParams();
+        modalEl.removeAttribute('hidden');
+      }
+
+      function closeModal() {
+        if (!modalEl) return;
+        editingMeasureId = null;
+        if (deleteMeasureConfirm) deleteMeasureConfirm.setAttribute('hidden', '');
+        modalEl.setAttribute('hidden', '');
+      }
+
+      if (openLogBtn) {
+        openLogBtn.addEventListener('click', function () { openModal(null); });
+      }
+      if (closeModalBtn) {
+        closeModalBtn.addEventListener('click', closeModal);
+      }
+      if (cancelModalBtn) {
+        cancelModalBtn.addEventListener('click', closeModal);
+      }
+      if (modalEl) {
+        modalEl.addEventListener('click', function (e) {
+          if (e.target === modalEl) closeModal();
+        });
+      }
+
+      if (deleteMeasureBtn && deleteMeasureConfirm) {
+        deleteMeasureBtn.addEventListener('click', function () {
+          deleteMeasureConfirm.removeAttribute('hidden');
+        });
+      }
+      if (cancelDeleteMeasureBtn && deleteMeasureConfirm) {
+        cancelDeleteMeasureBtn.addEventListener('click', function () {
+          deleteMeasureConfirm.setAttribute('hidden', '');
+        });
+      }
+      if (confirmDeleteMeasureBtn) {
+        confirmDeleteMeasureBtn.addEventListener('click', function () {
+          if (editingMeasureId && measurementsByTank[modalTank]) {
+            measurementsByTank[modalTank] = measurementsByTank[modalTank].filter(function (m) {
+              return m.id !== editingMeasureId;
+            });
+            renderHistoryTable();
+          }
+          closeModal();
+        });
+      }
+
+      document.querySelectorAll('.modal-tank-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          if (editingMeasureId) return;
+          modalTank = chip.getAttribute('data-modal-tank') || 'reef-90';
+          syncModalTankChips();
+          renderModalParams();
+        });
+      });
+
+      if (customToggleBtn && customCard) {
+        customToggleBtn.addEventListener('click', function () {
+          const isHidden = customCard.hasAttribute('hidden');
+          if (isHidden) {
+            customCard.removeAttribute('hidden');
+            customToggleBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            customCard.setAttribute('hidden', '');
+            customToggleBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      if (customCloseBtn && customCard && customToggleBtn) {
+        customCloseBtn.addEventListener('click', function () {
+          customCard.setAttribute('hidden', '');
+          customToggleBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      if (customAddBtn && customCard) {
+        customAddBtn.addEventListener('click', function () {
+          const nameEl = document.getElementById('modal-custom-name');
+          const unitEl = document.getElementById('modal-custom-unit');
+          const targetEl = document.getElementById('modal-custom-target');
+          const valEl = document.getElementById('modal-custom-val');
+          const name = (nameEl && nameEl.value.trim()) || 'Ferro (Fe)';
+          const unit = (unitEl && unitEl.value.trim()) || 'ppm';
+          const target = (targetEl && targetEl.value.trim()) || '0,1 – 0,3';
+          const val = (valEl && valEl.value.trim()) || '0,2';
+
+          modalTankData[modalTank].items.push({ name: name, unit: unit, target: target, val: val });
+          if (nameEl) nameEl.value = '';
+          if (unitEl) unitEl.value = '';
+          if (targetEl) targetEl.value = '';
+          if (valEl) valEl.value = '';
+          customCard.setAttribute('hidden', '');
+          if (customToggleBtn) customToggleBtn.setAttribute('aria-expanded', 'false');
+          renderModalParams();
+        });
+      }
+
+      function renderChart() {
+        const tank = tankData[activeTank];
+        const param = tank.params[activeParamIdx];
+        document.getElementById('chart-param-title').textContent = 'Evolução de ' + param.label;
+        document.getElementById('chart-param-target').textContent = 'Faixa ideal: ' + param.target;
+        document.getElementById('stat-current').textContent = param.current;
+        document.getElementById('stat-avg').textContent = param.avg;
+        document.getElementById('stat-delta').textContent = param.delta;
+
+        const xs = [10, 66, 122, 178, 234, 290];
+        const ptsStr = param.points.map(function (y, i) { return xs[i] + ',' + y; }).join(' ');
+        document.getElementById('chart-polyline').setAttribute('points', ptsStr);
+
+        const circles = document.querySelectorAll('#chart-points circle');
+        circles.forEach(function (c, i) {
+          c.setAttribute('cy', param.points[i]);
+        });
+      }
+
+      function renderTank() {
+        const tank = tankData[activeTank];
+
+        const pills = document.querySelectorAll('.param-pill');
+        pills.forEach(function (pill, idx) {
+          pill.querySelector('span').textContent = tank.params[idx].label;
+          const isSelected = idx === activeParamIdx;
+          pill.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          pill.className = isSelected
+            ? 'param-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm'
+            : 'param-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container';
+        });
+
+        renderChart();
+      }
+
+      document.querySelectorAll('.tank-select-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeTank = chip.getAttribute('data-tank-select');
+          activeParamIdx = 0;
+          currentPage = 1;
+          document.querySelectorAll('.tank-select-chip').forEach(function (c) {
+            const active = c === chip;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            c.className = active
+              ? 'tank-select-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change'
+              : 'tank-select-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low';
+          });
+          renderTank();
+          renderHistoryTable();
+        });
+      });
+
+      document.querySelectorAll('.param-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeParamIdx = parseInt(pill.getAttribute('data-param-key'), 10) || 0;
+          renderTank();
+        });
+      });
+
+      if (modalForm && historyTbody) {
+        modalForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const dateVal = (modalDateEl && modalDateEl.value) || '2026-12-22';
+          const timeVal = (modalTimeEl && modalTimeEl.value) || '10:30';
+          const notesVal = (modalNotesEl && modalNotesEl.value.trim()) || '';
+          const valuesMap = {};
+          ((modalTankData[modalTank] && modalTankData[modalTank].items) || []).forEach(function (it) {
+            valuesMap[it.name] = it.val;
+          });
+
+          const list = measurementsByTank[modalTank] || [];
+          if (editingMeasureId) {
+            const target = list.find(function (m) { return m.id === editingMeasureId; });
+            if (target) {
+              target.date = dateVal;
+              target.time = timeVal;
+              target.notes = notesVal;
+              target.values = valuesMap;
+            }
+          } else {
+            list.unshift({
+              id: 'm-' + Date.now(),
+              date: dateVal,
+              time: timeVal,
+              notes: notesVal,
+              values: valuesMap
+            });
+            measurementsByTank[modalTank] = list;
+            if (modalTank === activeTank) {
+              currentPage = 1;
+            }
+          }
+
+          renderHistoryTable();
+          closeModal();
+        });
+      }
+
+      renderHistoryTable();
+    })();
+  </script>
+
+
+</body></html>

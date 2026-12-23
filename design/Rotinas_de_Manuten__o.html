@@ -1,0 +1,997 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rotinas de Manutenção — AquaLog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4c1f9d52ed30cb3b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#005A71',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0E7490',
+        'light-on-primary-container': '#D3F1FF',
+        'light-secondary': '#46626E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C9E7F5',
+        'light-on-secondary-container': '#17343F',
+        'light-tertiary': '#A8002F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D40C40',
+        'light-on-tertiary-container': '#FFE7E7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAFC',
+        'light-on-background': '#181C1E',
+        'light-surface': '#F7FAFC',
+        'light-surface-dim': '#D7DADC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F6',
+        'light-surface-container': '#EBEEF0',
+        'light-surface-container-high': '#E5E9EB',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#181C1E',
+        'light-surface-variant': '#DAE4E9',
+        'light-on-surface-variant': '#3F484C',
+        'light-outline': '#6F787D',
+        'light-outline-variant': '#BEC8CD',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EEF1F3',
+        'light-inverse-primary': '#81D1F0',
+        'dark-primary': '#81D1F0',
+        'dark-on-primary': '#003544',
+        'dark-primary-container': '#0E7490',
+        'dark-on-primary-container': '#D3F1FF',
+        'dark-secondary': '#AECBD9',
+        'dark-on-secondary': '#17343F',
+        'dark-secondary-container': '#314D58',
+        'dark-on-secondary-container': '#C9E7F5',
+        'dark-tertiary': '#FFB3B6',
+        'dark-on-tertiary': '#68001A',
+        'dark-tertiary-container': '#D40C40',
+        'dark-on-tertiary-container': '#FFE7E7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101416',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101416',
+        'dark-surface-dim': '#101416',
+        'dark-surface-bright': '#363A3C',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#181C1E',
+        'dark-surface-container': '#1C2022',
+        'dark-surface-container-high': '#262B2C',
+        'dark-surface-container-highest': '#313537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#3F484C',
+        'dark-on-surface-variant': '#BEC8CD',
+        'dark-outline': '#899297',
+        'dark-outline-variant': '#3F484C',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#006781',
+      },
+      borderRadius: {
+        'xs': '8px',
+        'sm': '12px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Rubik"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-light-surface flex flex-col relative">
+
+    <!-- Top App Header (Shell Parity with GaleriaDeAquarios) -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-surface-container-high px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">water_drop</span>
+        </div>
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">AquaLog</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">3 aquários ativos</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Page Title + New Routine Action -->
+      <section class="flex items-center justify-between gap-gutter-sm">
+        <div>
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Rotinas</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Calendário de manutenção</p>
+        </div>
+        <!-- COMPONENT: button-secondary -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" id="btn-open-routine-form" class="shrink-0 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-variant">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_task</span>
+          <span data-design-text-token="label-sm">Nova rotina</span>
+        </button>
+      </section>
+
+      <!-- Tank Filter Chips -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs" role="group" aria-label="Filtrar rotinas por aquário">
+        <!-- COMPONENT: chip-filter-selected -->
+        <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="true" data-tank-filter="all" class="routine-tank-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Todos</span>
+        </button>
+
+        <!-- COMPONENT: chip-action -->
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" data-tank-filter="plantado-180" class="routine-tank-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-lg">Plantado 180L</span>
+        </button>
+
+        <!-- COMPONENT: chip-action -->
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" data-tank-filter="reef-90" class="routine-tank-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-lg">Nano Reef 90L</span>
+        </button>
+
+        <!-- COMPONENT: chip-action -->
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" data-tank-filter="blackwater-40" class="routine-tank-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-lg">Blackwater 40L</span>
+        </button>
+      </div>
+
+      <!-- Interactive Monthly Calendar Card -->
+      <!-- COMPONENT: card-elevated -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-label="Calendário de rotinas" class="w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" id="btn-prev-month" aria-label="Mês anterior" class="w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center hover:bg-light-surface-container transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+            </button>
+            <h3 id="calendar-month-label" class="font-headline text-title-md text-light-on-surface px-gutter-xs" data-design-text-token="title-md">Dezembro 2026</h3>
+            <button type="button" id="btn-next-month" aria-label="Próximo mês" class="w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center hover:bg-light-surface-container transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+          <button type="button" id="btn-today" class="px-gutter-sm py-gutter-xs rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm hover:bg-light-surface-variant transition-colors">
+            <span data-design-text-token="label-sm">Hoje</span>
+          </button>
+        </header>
+
+        <!-- Weekday Headers -->
+        <div class="grid grid-cols-7 gap-gutter-xs text-center pt-gutter-xs border-t border-light-surface-container">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Seg</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Ter</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Qua</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Qui</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Sex</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Sáb</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Dom</span>
+        </div>
+
+        <!-- Calendar Days Grid -->
+        <div id="calendar-grid" class="grid grid-cols-7 gap-gutter-xs" role="grid" aria-label="Dias do mês"></div>
+
+        <!-- Calendar Legend -->
+        <div class="flex items-center justify-end gap-gutter-md pt-gutter-xs border-t border-light-surface-container">
+          <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            <span class="w-2 h-2 rounded-full bg-light-primary inline-block"></span>
+            Programada
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            <span class="w-2 h-2 rounded-full bg-success inline-block"></span>
+            Concluída
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            <span class="w-2 h-2 rounded-full bg-light-tertiary inline-block"></span>
+            Atrasada
+          </span>
+        </div>
+      </section>
+
+      <!-- Selected Day Activities Detail -->
+      <section id="day-detail-section" aria-labelledby="heading-selected-day" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h3 id="heading-selected-day" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Terça, 22 Dez</h3>
+            <p id="selected-day-subtitle" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Atividades programadas para esta data</p>
+          </div>
+          <span id="day-count-badge" class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">2 pendentes</span>
+        </div>
+
+        <div id="day-routines-list" class="flex flex-col gap-gutter-sm"></div>
+
+        <div id="day-empty-state" hidden class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col items-center text-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[28px] text-light-on-surface-variant" aria-hidden="true">event_available</span>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Nenhuma rotina programada para esta data.</p>
+          <button type="button" id="btn-empty-add-routine" class="px-gutter-md py-gutter-xs rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm hover:bg-light-surface-variant transition-colors">
+            <span data-design-text-token="label-sm">+ Agendar para este dia</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Nova / Editar Rotina Modal -->
+    <div id="new-routine-modal" hidden role="dialog" aria-modal="true" aria-labelledby="heading-new-routine" class="fixed inset-0 z-40 max-w-[390px] mx-auto bg-light-on-surface/40 flex items-end justify-center pt-gutter-xl">
+      <div class="w-full max-h-[88vh] rounded-t-xl bg-light-surface border-t border-light-outline-variant p-page-margin shadow-xl flex flex-col gap-gutter-md">
+        <div class="shrink-0 flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 id="heading-new-routine" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Nova rotina</h2>
+            <p id="routine-modal-subtitle" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Configure a frequência e o aquário</p>
+          </div>
+          <button type="button" id="btn-close-routine-modal" aria-label="Fechar modal" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form id="routine-form" class="flex flex-col gap-gutter-md flex-1 min-h-0">
+          <!-- Fixed Top: Aquarium -->
+          <div class="shrink-0 flex flex-col gap-gutter-xs">
+            <label for="routine-tank" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Aquário</label>
+            <select id="routine-tank" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="plantado-180">Plantado Amazônico (180L)</option>
+              <option value="reef-90">Nano Reef 90L</option>
+              <option value="blackwater-40">Betta Blackwater (40L)</option>
+            </select>
+          </div>
+
+          <!-- Scrollable Middle Fields -->
+          <div class="flex-1 min-h-0 overflow-y-auto flex flex-col gap-gutter-md pr-gutter-xs">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="routine-title" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Nome da rotina</label>
+              <input id="routine-title" type="text" required placeholder="Ex: Fertilização Potássio 10 ml" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="routine-category" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Categoria</label>
+              <select id="routine-category" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-sm font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="manutencao">Manutenção / TPA</option>
+                <option value="fertilizacao">Fertilização</option>
+                <option value="medicao">Medição</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm items-end">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="routine-freq" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Frequência</label>
+                <select id="routine-freq" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-sm font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="Diária">Diária</option>
+                  <option value="A cada 3 dias">A cada 3 dias</option>
+                  <option value="Semanal" selected>Semanal</option>
+                  <option value="Quinzenal">Quinzenal</option>
+                  <option value="Mensal">Mensal</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Status</span>
+                <button type="button" id="routine-status-toggle" role="switch" aria-checked="false" class="w-full flex items-center justify-between gap-gutter-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-sm transition-colors">
+                  <span id="routine-status-label" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Pendente</span>
+                  <span id="routine-status-track" class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-light-outline-variant transition-colors">
+                    <span id="routine-status-thumb" class="inline-block h-4 w-4 translate-x-0.5 rounded-full bg-light-surface-container-lowest shadow-sm transition-transform"></span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div id="routine-weekdays-group" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Dia da semana</span>
+              <div class="grid grid-cols-7 gap-gutter-xs" role="group" aria-label="Selecionar dia da semana">
+                <button type="button" data-routine-weekday="Seg" aria-pressed="false" class="routine-weekday-btn py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm text-center">
+                  <span data-design-text-token="label-sm">Seg</span>
+                </button>
+                <button type="button" data-routine-weekday="Ter" aria-pressed="false" class="routine-weekday-btn py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm text-center">
+                  <span data-design-text-token="label-sm">Ter</span>
+                </button>
+                <button type="button" data-routine-weekday="Qua" aria-pressed="false" class="routine-weekday-btn py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm text-center">
+                  <span data-design-text-token="label-sm">Qua</span>
+                </button>
+                <button type="button" data-routine-weekday="Qui" aria-pressed="false" class="routine-weekday-btn py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm text-center">
+                  <span data-design-text-token="label-sm">Qui</span>
+                </button>
+                <button type="button" data-routine-weekday="Sex" aria-pressed="false" class="routine-weekday-btn py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm text-center">
+                  <span data-design-text-token="label-sm">Sex</span>
+                </button>
+                <button type="button" data-routine-weekday="Sáb" aria-pressed="false" class="routine-weekday-btn py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm text-center">
+                  <span data-design-text-token="label-sm">Sáb</span>
+                </button>
+                <button type="button" data-routine-weekday="Dom" aria-pressed="true" class="routine-weekday-btn py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm text-center">
+                  <span data-design-text-token="label-sm">Dom</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="routine-detail" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Detalhes / Dosagem</label>
+              <input id="routine-detail" type="text" placeholder="Ex: 5 ml ou troca de perlon" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </div>
+
+          <div id="delete-routine-confirm" hidden class="shrink-0 rounded-md bg-light-tertiary-container/15 border border-light-tertiary p-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-light-tertiary" data-design-text-token="body-sm">Excluir esta rotina?</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" id="btn-cancel-delete-routine" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container text-light-on-surface font-label text-label-sm">
+                <span data-design-text-token="label-sm">Não</span>
+              </button>
+              <button type="button" id="btn-confirm-delete-routine" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-tertiary text-light-on-primary font-label text-label-sm">
+                <span data-design-text-token="label-sm">Excluir</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="shrink-0 flex items-center gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant/60">
+            <button type="button" id="btn-delete-routine" hidden class="py-gutter-md px-gutter-md rounded-md border border-light-tertiary text-light-tertiary font-label text-label-sm hover:bg-light-tertiary-container/15 transition-colors">
+              <span data-design-text-token="label-sm">Excluir</span>
+            </button>
+            <button type="button" id="btn-cancel-routine-modal" class="flex-1 py-gutter-md px-gutter-lg rounded-md bg-light-surface-container text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high transition-colors">
+              <span data-design-text-token="label-lg">Cancelar</span>
+            </button>
+            <button type="submit" id="btn-submit-routine" class="flex-1 py-gutter-md px-gutter-lg rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
+              <span data-design-text-token="label-lg">Adicionar rotina</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation Bar (Shell Parity with GaleriaDeAquarios) -->
+    <nav class="fixed bottom-0 left-0 right-0 z-20 max-w-[390px] mx-auto" aria-label="Navegação principal">
+      <!-- COMPONENT: tabs-with-icon -->
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="w-full">
+        <div role="tablist" aria-label="Navegação principal" class="grid grid-cols-3 bg-light-surface-container-lowest border-t border-light-outline-variant py-gutter-sm px-gutter-md">
+          <a href="../aquarium-gallery/GaleriaDeAquarios.html" role="tab" id="tab-aquarios" aria-selected="false" tabindex="-1" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">water</span>
+            <span data-design-text-token="label-sm">Aquários</span>
+          </a>
+          <button role="tab" id="tab-rotinas" aria-selected="true" tabindex="0" class="flex flex-col items-center justify-center gap-gutter-xs text-light-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">event_repeat</span>
+            <span data-design-text-token="label-sm">Rotinas</span>
+          </button>
+          <a href="../water-parameters/ParametrosDaAgua.html" role="tab" id="tab-parametros" aria-selected="false" tabindex="-1" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="label-sm">Parâmetros</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const tankLabels = {
+        'plantado-180': 'Plantado Amazônico',
+        'reef-90': 'Nano Reef 90L',
+        'blackwater-40': 'Betta Blackwater'
+      };
+      const catMeta = {
+        manutencao: { icon: 'cleaning_services', boxClass: 'bg-light-surface-container-low text-light-primary' },
+        fertilizacao: { icon: 'science', boxClass: 'bg-light-secondary-container text-light-on-secondary-container' },
+        medicao: { icon: 'water_ec', boxClass: 'bg-light-tertiary-container text-light-on-tertiary-container' }
+      };
+
+      const monthNames = [
+        'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+        'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+      ];
+      const monthShort = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+      const weekdayLabels = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+      const weekdayFull = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+
+      const todayKey = '2026-12-22';
+      let viewYear = 2026;
+      let viewMonth = 11; // December (0-indexed)
+      let selectedDate = todayKey;
+      let activeTankFilter = 'all';
+
+      // Scheduled routines dataset mapped by frequency & weekdays
+      let routines = [
+        {
+          id: 'r1',
+          tank: 'reef-90',
+          title: 'Medir KH, Cálcio e Magnésio',
+          cat: 'medicao',
+          freq: 'A cada 3 dias',
+          days: ['Ter', 'Sex'],
+          detail: 'Última: 18 Dez',
+          status: 'overdue',
+          specificDates: ['2026-12-19', '2026-12-22', '2026-12-25', '2026-12-28']
+        },
+        {
+          id: 'r2',
+          tank: 'plantado-180',
+          title: 'Fertilização NPK + Ferro',
+          cat: 'fertilizacao',
+          freq: 'Semanal',
+          days: ['Seg', 'Qua', 'Sex'],
+          detail: '5 ml',
+          status: 'pending',
+          specificDates: ['2026-12-21', '2026-12-22', '2026-12-23', '2026-12-25', '2026-12-28', '2026-12-30']
+        },
+        {
+          id: 'r3',
+          tank: 'blackwater-40',
+          title: 'TPA 25% + Sifonagem',
+          cat: 'manutencao',
+          freq: 'Semanal',
+          days: ['Sex'],
+          detail: 'Água descansada',
+          status: 'scheduled',
+          specificDates: ['2026-12-18', '2026-12-25']
+        },
+        {
+          id: 'r4',
+          tank: 'reef-90',
+          title: 'TPA 15% com água RO/DI',
+          cat: 'manutencao',
+          freq: 'Semanal',
+          days: ['Sáb'],
+          detail: 'Salinidade 1.025',
+          status: 'scheduled',
+          specificDates: ['2026-12-19', '2026-12-26']
+        },
+        {
+          id: 'r5',
+          tank: 'plantado-180',
+          title: 'TPA 30% + Sifonagem',
+          cat: 'manutencao',
+          freq: 'Semanal',
+          days: ['Dom'],
+          detail: 'Podar moitas',
+          status: 'done',
+          specificDates: ['2026-12-20', '2026-12-27']
+        },
+        {
+          id: 'r6',
+          tank: 'plantado-180',
+          title: 'Limpeza do canister e perlon',
+          cat: 'manutencao',
+          freq: 'Mensal',
+          days: ['Dom'],
+          detail: 'Troca de perlon',
+          status: 'scheduled',
+          specificDates: ['2026-12-06']
+        },
+        {
+          id: 'r7',
+          tank: 'reef-90',
+          title: 'Dosagem Balling (KH/Ca/Mg)',
+          cat: 'fertilizacao',
+          freq: 'Diária',
+          days: [],
+          detail: '12 ml automática',
+          status: 'done',
+          specificDates: []
+        }
+      ];
+
+      function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function toDateKey(y, m, d) {
+        return y + '-' + pad2(m + 1) + '-' + pad2(d);
+      }
+
+      function parseDateKey(key) {
+        const parts = key.split('-').map(Number);
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+      }
+
+      function getRoutinesForDate(dateKey) {
+        const dt = parseDateKey(dateKey);
+        const wd = weekdayLabels[dt.getDay()];
+        return routines.filter(function (r) {
+          if (activeTankFilter !== 'all' && r.tank !== activeTankFilter) return false;
+          if (r.specificDates && r.specificDates.indexOf(dateKey) !== -1) return true;
+          if (r.freq === 'Diária') return true;
+          if (r.freq === 'Semanal' && r.days && r.days.indexOf(wd) !== -1) return true;
+          return false;
+        });
+      }
+
+      const calendarGrid = document.getElementById('calendar-grid');
+      const calendarMonthLabel = document.getElementById('calendar-month-label');
+      const prevMonthBtn = document.getElementById('btn-prev-month');
+      const nextMonthBtn = document.getElementById('btn-next-month');
+      const todayBtn = document.getElementById('btn-today');
+
+      const headingSelectedDay = document.getElementById('heading-selected-day');
+      const dayCountBadge = document.getElementById('day-count-badge');
+      const dayRoutinesList = document.getElementById('day-routines-list');
+      const dayEmptyState = document.getElementById('day-empty-state');
+      const emptyAddBtn = document.getElementById('btn-empty-add-routine');
+
+      function renderCalendar() {
+        if (!calendarGrid || !calendarMonthLabel) return;
+        calendarMonthLabel.textContent = monthNames[viewMonth] + ' ' + viewYear;
+        calendarGrid.innerHTML = '';
+
+        const firstDay = new Date(viewYear, viewMonth, 1);
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+        // Convert Sunday=0..Saturday=6 into Monday=0..Sunday=6
+        const startOffset = (firstDay.getDay() + 6) % 7;
+
+        for (let i = 0; i < startOffset; i++) {
+          const spacer = document.createElement('div');
+          spacer.className = 'h-11';
+          calendarGrid.appendChild(spacer);
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const key = toDateKey(viewYear, viewMonth, d);
+          const dayItems = getRoutinesForDate(key);
+          const isSelected = key === selectedDate;
+          const isToday = key === todayKey;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('data-date-key', key);
+          btn.setAttribute('aria-pressed', String(isSelected));
+          btn.setAttribute('aria-label', d + ' de ' + monthNames[viewMonth] + (dayItems.length ? ', ' + dayItems.length + ' rotinas' : ''));
+
+          let btnClass = 'h-11 rounded-md flex flex-col items-center justify-center gap-0.5 transition-colors ';
+          if (isSelected) {
+            btnClass += 'bg-light-primary text-light-on-primary shadow-sm';
+          } else if (isToday) {
+            btnClass += 'bg-light-secondary-container/60 text-light-on-surface border border-light-primary';
+          } else {
+            btnClass += 'bg-light-surface text-light-on-surface hover:bg-light-surface-container-low';
+          }
+          btn.className = btnClass;
+
+          const numSpan = document.createElement('span');
+          numSpan.className = 'font-mono text-mono-sm tabular-nums leading-none';
+          numSpan.setAttribute('data-design-text-token', 'mono-sm');
+          numSpan.textContent = String(d);
+          btn.appendChild(numSpan);
+
+          if (dayItems.length > 0) {
+            const dotsRow = document.createElement('span');
+            dotsRow.className = 'flex items-center justify-center gap-0.5 h-1.5';
+            const maxDots = Math.min(dayItems.length, 3);
+            for (let k = 0; k < maxDots; k++) {
+              const item = dayItems[k];
+              const dot = document.createElement('span');
+              let dotColor = 'bg-light-primary';
+              if (isSelected) {
+                dotColor = 'bg-light-on-primary';
+              } else if (item.status === 'done') {
+                dotColor = 'bg-success';
+              } else if (item.status === 'overdue') {
+                dotColor = 'bg-light-tertiary';
+              }
+              dot.className = 'w-1.5 h-1.5 rounded-full ' + dotColor;
+              dotsRow.appendChild(dot);
+            }
+            btn.appendChild(dotsRow);
+          } else {
+            const emptyDots = document.createElement('span');
+            emptyDots.className = 'h-1.5';
+            btn.appendChild(emptyDots);
+          }
+
+          btn.addEventListener('click', function () {
+            selectedDate = key;
+            renderCalendar();
+            renderDayDetail();
+          });
+
+          calendarGrid.appendChild(btn);
+        }
+      }
+
+      function renderDayDetail() {
+        const dt = parseDateKey(selectedDate);
+        if (headingSelectedDay) {
+          headingSelectedDay.textContent = weekdayFull[dt.getDay()] + ', ' + dt.getDate() + ' ' + monthShort[dt.getMonth()];
+        }
+
+        const items = getRoutinesForDate(selectedDate);
+        if (dayRoutinesList) dayRoutinesList.innerHTML = '';
+
+        const pendingItems = items.filter(function (it) { return it.status !== 'done'; });
+        if (dayCountBadge) {
+          if (items.length === 0) {
+            dayCountBadge.textContent = 'Sem rotinas';
+            dayCountBadge.className = 'shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums';
+          } else if (pendingItems.length === 0) {
+            dayCountBadge.textContent = 'Tudo em dia';
+            dayCountBadge.className = 'shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums';
+          } else {
+            dayCountBadge.textContent = pendingItems.length + (pendingItems.length === 1 ? ' pendente' : ' pendentes');
+            dayCountBadge.className = 'shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums';
+          }
+        }
+
+        if (items.length === 0) {
+          if (dayEmptyState) dayEmptyState.removeAttribute('hidden');
+          return;
+        }
+        if (dayEmptyState) dayEmptyState.setAttribute('hidden', '');
+
+        items.forEach(function (item) {
+          const meta = catMeta[item.cat] || catMeta.manutencao;
+          const card = document.createElement('article');
+          card.className = 'routine-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex items-center justify-between gap-gutter-md cursor-pointer hover:border-light-primary transition-colors';
+
+          const subParts = [tankLabels[item.tank] || '', item.freq];
+          if (item.detail) subParts.push(item.detail);
+
+          const isDone = item.status === 'done';
+          card.innerHTML =
+            '<div class="flex items-center gap-gutter-md min-w-0">' +
+              '<div class="w-9 h-9 rounded-sm ' + meta.boxClass + ' flex items-center justify-center shrink-0">' +
+                '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">' + meta.icon + '</span>' +
+              '</div>' +
+              '<div class="min-w-0">' +
+                '<h4 class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg"></h4>' +
+                '<p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm"></p>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" class="complete-btn shrink-0 px-gutter-md py-gutter-xs rounded-md font-label text-label-sm transition-colors ' +
+              (isDone ? 'bg-success-container text-on-success-container' : 'bg-light-primary text-light-on-primary hover:bg-light-primary-container') + '">' +
+              '<span data-design-text-token="label-sm">' + (isDone ? 'Concluída' : 'Concluir') + '</span>' +
+            '</button>';
+
+          card.querySelector('h4').textContent = item.title;
+          card.querySelector('p').textContent = subParts.filter(Boolean).join(' • ');
+
+          const doneBtn = card.querySelector('.complete-btn');
+          if (doneBtn) {
+            doneBtn.addEventListener('click', function (e) {
+              e.stopPropagation();
+              item.status = item.status === 'done' ? 'pending' : 'done';
+              renderCalendar();
+              renderDayDetail();
+            });
+          }
+
+          card.addEventListener('click', function () {
+            openRoutineModal(item);
+          });
+
+          dayRoutinesList.appendChild(card);
+        });
+      }
+
+      if (prevMonthBtn) {
+        prevMonthBtn.addEventListener('click', function () {
+          viewMonth -= 1;
+          if (viewMonth < 0) {
+            viewMonth = 11;
+            viewYear -= 1;
+          }
+          renderCalendar();
+        });
+      }
+      if (nextMonthBtn) {
+        nextMonthBtn.addEventListener('click', function () {
+          viewMonth += 1;
+          if (viewMonth > 11) {
+            viewMonth = 0;
+            viewYear += 1;
+          }
+          renderCalendar();
+        });
+      }
+      if (todayBtn) {
+        todayBtn.addEventListener('click', function () {
+          viewYear = 2026;
+          viewMonth = 11;
+          selectedDate = todayKey;
+          renderCalendar();
+          renderDayDetail();
+        });
+      }
+
+      // Tank filter chips
+      const filterChips = document.querySelectorAll('.routine-tank-chip');
+      filterChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeTankFilter = chip.getAttribute('data-tank-filter') || 'all';
+          filterChips.forEach(function (c) {
+            const active = c === chip;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            c.className = active
+              ? 'routine-tank-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change'
+              : 'routine-tank-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low';
+          });
+          renderCalendar();
+          renderDayDetail();
+        });
+      });
+
+      // Routine Create / Edit Modal
+      const openFormBtn = document.getElementById('btn-open-routine-form');
+      const closeModalBtn = document.getElementById('btn-close-routine-modal');
+      const cancelModalBtn = document.getElementById('btn-cancel-routine-modal');
+      const newRoutineModal = document.getElementById('new-routine-modal');
+      const routineForm = document.getElementById('routine-form');
+      const modalTitleEl = document.getElementById('heading-new-routine');
+      const modalSubtitleEl = document.getElementById('routine-modal-subtitle');
+      const inputTank = document.getElementById('routine-tank');
+      const inputTitle = document.getElementById('routine-title');
+      const inputCategory = document.getElementById('routine-category');
+      const inputFreq = document.getElementById('routine-freq');
+      const inputDetail = document.getElementById('routine-detail');
+      const statusToggle = document.getElementById('routine-status-toggle');
+      const statusLabel = document.getElementById('routine-status-label');
+      const statusTrack = document.getElementById('routine-status-track');
+      const statusThumb = document.getElementById('routine-status-thumb');
+      const weekdaysGroup = document.getElementById('routine-weekdays-group');
+      const weekdayBtns = document.querySelectorAll('.routine-weekday-btn');
+      const deleteBtn = document.getElementById('btn-delete-routine');
+      const deleteConfirm = document.getElementById('delete-routine-confirm');
+      const cancelDeleteBtn = document.getElementById('btn-cancel-delete-routine');
+      const confirmDeleteBtn = document.getElementById('btn-confirm-delete-routine');
+      const submitBtn = document.getElementById('btn-submit-routine');
+
+      let editingRoutine = null;
+      let isModalDone = false;
+
+      function setModalDoneState(done) {
+        isModalDone = !!done;
+        if (!statusToggle) return;
+        statusToggle.setAttribute('aria-checked', String(isModalDone));
+        statusToggle.className = 'w-full flex items-center justify-between gap-gutter-xs rounded-md border px-gutter-sm py-gutter-sm transition-colors ' +
+          (isModalDone ? 'border-success bg-success-container/30' : 'border-light-outline-variant bg-light-surface-container-lowest');
+        if (statusLabel) {
+          statusLabel.textContent = isModalDone ? 'Concluída' : 'Pendente';
+          statusLabel.className = 'font-label text-label-sm ' + (isModalDone ? 'text-on-success-container' : 'text-light-on-surface-variant');
+        }
+        if (statusTrack) {
+          statusTrack.className = 'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ' +
+            (isModalDone ? 'bg-success' : 'bg-light-outline-variant');
+        }
+        if (statusThumb) {
+          statusThumb.className = 'inline-block h-4 w-4 rounded-full bg-light-surface-container-lowest shadow-sm transition-transform ' +
+            (isModalDone ? 'translate-x-4' : 'translate-x-0.5');
+        }
+      }
+
+      function syncWeekdaysVisibility() {
+        if (!weekdaysGroup || !inputFreq) return;
+        if (inputFreq.value === 'Diária') {
+          weekdaysGroup.setAttribute('hidden', '');
+        } else {
+          weekdaysGroup.removeAttribute('hidden');
+        }
+      }
+
+      function setSelectedWeekdays(daysArr) {
+        const set = new Set(daysArr || []);
+        weekdayBtns.forEach(function (btn) {
+          const day = btn.getAttribute('data-routine-weekday');
+          const active = set.has(day);
+          btn.setAttribute('aria-pressed', String(active));
+          btn.className = 'routine-weekday-btn py-gutter-xs rounded-sm font-label text-label-sm text-center ' +
+            (active ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-low text-light-on-surface-variant');
+        });
+      }
+
+      function getSelectedWeekdays() {
+        const out = [];
+        weekdayBtns.forEach(function (btn) {
+          if (btn.getAttribute('aria-pressed') === 'true') {
+            out.push(btn.getAttribute('data-routine-weekday'));
+          }
+        });
+        return out;
+      }
+
+      function openRoutineModal(routineObj) {
+        if (!newRoutineModal) return;
+        editingRoutine = routineObj || null;
+        if (deleteConfirm) deleteConfirm.setAttribute('hidden', '');
+
+        if (editingRoutine) {
+          if (modalTitleEl) modalTitleEl.textContent = 'Editar rotina';
+          if (modalSubtitleEl) modalSubtitleEl.textContent = 'Ajustar rotina programada';
+          if (inputTank) inputTank.value = editingRoutine.tank;
+          if (inputTitle) inputTitle.value = editingRoutine.title;
+          if (inputCategory) inputCategory.value = editingRoutine.cat;
+          if (inputFreq) inputFreq.value = editingRoutine.freq;
+          if (inputDetail) inputDetail.value = editingRoutine.detail || '';
+          setModalDoneState(editingRoutine.status === 'done');
+          setSelectedWeekdays(editingRoutine.days && editingRoutine.days.length ? editingRoutine.days : [weekdayLabels[parseDateKey(selectedDate).getDay()]]);
+          syncWeekdaysVisibility();
+          if (deleteBtn) deleteBtn.removeAttribute('hidden');
+          if (submitBtn) submitBtn.innerHTML = '<span data-design-text-token="label-lg">Salvar</span>';
+        } else {
+          if (modalTitleEl) modalTitleEl.textContent = 'Nova rotina';
+          if (modalSubtitleEl) modalSubtitleEl.textContent = 'Configure a frequência e o aquário';
+          if (inputTank) inputTank.value = activeTankFilter !== 'all' ? activeTankFilter : 'plantado-180';
+          if (inputTitle) inputTitle.value = '';
+          if (inputCategory) inputCategory.value = 'manutencao';
+          if (inputFreq) inputFreq.value = 'Semanal';
+          if (inputDetail) inputDetail.value = '';
+          setModalDoneState(false);
+          setSelectedWeekdays([weekdayLabels[parseDateKey(selectedDate).getDay()]]);
+          syncWeekdaysVisibility();
+          if (deleteBtn) deleteBtn.setAttribute('hidden', '');
+          if (submitBtn) submitBtn.innerHTML = '<span data-design-text-token="label-lg">Adicionar rotina</span>';
+        }
+
+        newRoutineModal.removeAttribute('hidden');
+      }
+
+      function closeRoutineModal() {
+        if (!newRoutineModal) return;
+        newRoutineModal.setAttribute('hidden', '');
+        if (deleteConfirm) deleteConfirm.setAttribute('hidden', '');
+        editingRoutine = null;
+      }
+
+      if (openFormBtn) openFormBtn.addEventListener('click', function () { openRoutineModal(null); });
+      if (emptyAddBtn) emptyAddBtn.addEventListener('click', function () { openRoutineModal(null); });
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeRoutineModal);
+      if (cancelModalBtn) cancelModalBtn.addEventListener('click', closeRoutineModal);
+      if (newRoutineModal) {
+        newRoutineModal.addEventListener('click', function (e) {
+          if (e.target === newRoutineModal) closeRoutineModal();
+        });
+      }
+      if (statusToggle) {
+        statusToggle.addEventListener('click', function () {
+          setModalDoneState(!isModalDone);
+        });
+      }
+      if (inputFreq) {
+        inputFreq.addEventListener('change', syncWeekdaysVisibility);
+      }
+      weekdayBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const isPressed = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', String(!isPressed));
+          btn.className = 'routine-weekday-btn py-gutter-xs rounded-sm font-label text-label-sm text-center ' +
+            (!isPressed ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-low text-light-on-surface-variant');
+        });
+      });
+      if (deleteBtn && deleteConfirm) {
+        deleteBtn.addEventListener('click', function () {
+          deleteConfirm.removeAttribute('hidden');
+        });
+      }
+      if (cancelDeleteBtn && deleteConfirm) {
+        cancelDeleteBtn.addEventListener('click', function () {
+          deleteConfirm.setAttribute('hidden', '');
+        });
+      }
+      if (confirmDeleteBtn) {
+        confirmDeleteBtn.addEventListener('click', function () {
+          if (editingRoutine) {
+            routines = routines.filter(function (r) { return r.id !== editingRoutine.id; });
+          }
+          closeRoutineModal();
+          renderCalendar();
+          renderDayDetail();
+        });
+      }
+
+      if (routineForm) {
+        routineForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const tankVal = inputTank ? inputTank.value : 'plantado-180';
+          const titleVal = (inputTitle && inputTitle.value.trim()) || 'Nova rotina';
+          const catVal = inputCategory ? inputCategory.value : 'manutencao';
+          const freqVal = inputFreq ? inputFreq.value : 'Semanal';
+          const detailVal = (inputDetail && inputDetail.value.trim()) || '';
+          const daysVal = freqVal === 'Diária' ? [] : getSelectedWeekdays();
+          const statusVal = isModalDone ? 'done' : 'pending';
+
+          if (editingRoutine) {
+            editingRoutine.tank = tankVal;
+            editingRoutine.title = titleVal;
+            editingRoutine.cat = catVal;
+            editingRoutine.freq = freqVal;
+            editingRoutine.days = daysVal;
+            editingRoutine.detail = detailVal;
+            editingRoutine.status = statusVal;
+          } else {
+            routines.unshift({
+              id: 'r_' + Date.now(),
+              tank: tankVal,
+              title: titleVal,
+              cat: catVal,
+              freq: freqVal,
+              days: daysVal,
+              detail: detailVal,
+              status: statusVal,
+              specificDates: [selectedDate]
+            });
+          }
+
+          closeRoutineModal();
+          renderCalendar();
+          renderDayDetail();
+        });
+      }
+
+      renderCalendar();
+      renderDayDetail();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --color-success: #15803d;
+  --color-on-success: #ffffff;
+  --color-success-container: #dcfce7;
+  --color-on-success-container: #14532d;
+  --color-warning: #b45309;
+  --color-on-warning: #ffffff;
+  --color-warning-container: #fef3c7;
+  --color-on-warning-container: #78350f;
+
+  --color-light-primary: #005a71;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #0e7490;
+  --color-light-on-primary-container: #d3f1ff;
+  --color-light-secondary: #46626e;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #c9e7f5;
+  --color-light-on-secondary-container: #17343f;
+  --color-light-tertiary: #a8002f;
+  --color-light-on-tertiary: #ffffff;
+  --color-light-tertiary-container: #d40c40;
+  --color-light-on-tertiary-container: #ffe7e7;
+  --color-light-error: #ba1a1a;
+  --color-light-on-error: #ffffff;
+  --color-light-error-container: #ffdad6;
+  --color-light-on-error-container: #93000a;
+  --color-light-background: #f7fafc;
+  --color-light-on-background: #181c1e;
+  --color-light-surface: #f7fafc;
+  --color-light-surface-dim: #d7dadc;
+  --color-light-surface-bright: #ffffff;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f1f4f6;
+  --color-light-surface-container: #ebeef0;
+  --color-light-surface-container-high: #e5e9eb;
+  --color-light-surface-container-highest: #e0e3e5;
+  --color-light-on-surface: #181c1e;
+  --color-light-surface-variant: #dae4e9;
+  --color-light-on-surface-variant: #3f484c;
+  --color-light-outline: #6f787d;
+  --color-light-outline-variant: #bec8cd;
+
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-headline: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-title: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Rubik", system-ui, sans-serif;
+  --font-label: "Rubik", system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, monospace;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --color-success: #4ade80;
+  --color-on-success: #052e16;
+  --color-success-container: #123622;
+  --color-on-success-container: #bbf7d0;
+  --color-warning: #fbbf24;
+  --color-on-warning: #351c03;
+  --color-warning-container: #3d2807;
+  --color-on-warning-container: #fde68a;
+
+  --color-light-primary: #48b4cf;
+  --color-light-on-primary: #04242d;
+  --color-light-primary-container: #2d99b4;
+  --color-light-on-primary-container: #d8f5ff;
+  --color-light-secondary: #92b5c4;
+  --color-light-on-secondary: #0b242e;
+  --color-light-secondary-container: #1e3d49;
+  --color-light-on-secondary-container: #c7e7f5;
+  --color-light-tertiary: #ff6b8a;
+  --color-light-on-tertiary: #380412;
+  --color-light-tertiary-container: #5c1628;
+  --color-light-on-tertiary-container: #ffd9e0;
+  --color-light-error: #ff7b72;
+  --color-light-on-error: #3b0706;
+  --color-light-error-container: #5c1c1a;
+  --color-light-on-error-container: #ffd7d3;
+  --color-light-background: #0c1316;
+  --color-light-on-background: #e7eff2;
+  --color-light-surface: #0f171a;
+  --color-light-surface-dim: #0a1013;
+  --color-light-surface-bright: #223138;
+  --color-light-surface-container-lowest: #162025;
+  --color-light-surface-container-low: #1c282e;
+  --color-light-surface-container: #223138;
+  --color-light-surface-container-high: #2a3b44;
+  --color-light-surface-container-highest: #334650;
+  --color-light-on-surface: #e7eff2;
+  --color-light-surface-variant: #25363f;
+  --color-light-on-surface-variant: #a2b4bd;
+  --color-light-outline: #6d818b;
+  --color-light-outline-variant: #2c3d46;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-light-surface);
+    color: var(--color-light-on-surface);
+    font-family: "Rubik", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: var(--color-light-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-light-primary);
+    outline-offset: 2px;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
