@@ -1,8 +1,13 @@
 import { useState } from 'react';
-import { ArrowLeft, LineChart, Sprout } from 'lucide-react';
+import { ArrowLeft, LineChart, Pencil, Sprout } from 'lucide-react';
 import { useAquaLog } from '../context/AquaLogContext';
 import { InhabitantRecord, MeasurementRecord, RoutineRecord } from '../types/aqualog';
-import { getRoutineStatusOnDate, TODAY_KEY } from '../utils/format';
+import {
+  computeAquariumStatus,
+  getRoutineStatusOnDate,
+  isRoutineScheduledOnDate,
+  TODAY_KEY,
+} from '../utils/format';
 import { TankImage } from '../components/TankImage';
 import { RoutineIcon } from '../components/RoutineIcon';
 import { ParameterChartCard } from '../components/ParameterChartCard';
@@ -10,6 +15,7 @@ import { HistoryTable } from '../components/HistoryTable';
 import { MeasurementModal } from '../components/modals/MeasurementModal';
 import { RoutineModal } from '../components/modals/RoutineModal';
 import { InhabitantModal } from '../components/modals/InhabitantModal';
+import { AquariumModal } from '../components/modals/AquariumModal';
 
 type DetailTab = 'rotinas' | 'parametros' | 'biologia';
 
@@ -23,16 +29,22 @@ export function TankDetailScreen({ tankId, onBack }: TankDetailScreenProps) {
   const aquarium = state.aquariums.find((t) => t.id === tankId) || state.aquariums[0];
 
   const [activeTab, setActiveTab] = useState<DetailTab>('rotinas');
+  const [routineFilter, setRoutineFilter] = useState<'today' | 'all'>('today');
   const [activeParamIdx, setActiveParamIdx] = useState(0);
   const [bioFilter, setBioFilter] = useState<string>('all');
 
   // Modals
   const [measurementModalOpen, setMeasurementModalOpen] = useState(false);
   const [editingMeasurement, setEditingMeasurement] = useState<MeasurementRecord | null>(null);
+  const [pendingRoutineForMeasure, setPendingRoutineForMeasure] = useState<{
+    routineId: string;
+    dateKey: string;
+  } | null>(null);
   const [routineModalOpen, setRoutineModalOpen] = useState(false);
   const [editingRoutine, setEditingRoutine] = useState<RoutineRecord | null>(null);
   const [inhabitantModalOpen, setInhabitantModalOpen] = useState(false);
   const [editingInhabitant, setEditingInhabitant] = useState<InhabitantRecord | null>(null);
+  const [aquariumModalOpen, setAquariumModalOpen] = useState(false);
 
   if (!aquarium) {
     return null;
@@ -40,8 +52,13 @@ export function TankDetailScreen({ tankId, onBack }: TankDetailScreenProps) {
 
   const isMarine = aquarium.waterType === 'saltwater';
   const routines = state.routines.filter((r) => r.tankId === aquarium.id);
+  const todayRoutines = routines.filter((r) => isRoutineScheduledOnDate(r, TODAY_KEY));
+  const todayPendingCount = todayRoutines.filter(
+    (r) => getRoutineStatusOnDate(r, TODAY_KEY) !== 'done'
+  ).length;
   const measurements = state.measurements.filter((m) => m.tankId === aquarium.id);
   const inhabitants = state.inhabitants.filter((i) => i.tankId === aquarium.id);
+  const aquariumStatus = computeAquariumStatus(aquarium, state.measurements, state.routines);
 
   // Freshwater groups
   const fishItems = inhabitants.filter((i) => i.kind === 'fish');
@@ -72,11 +89,19 @@ export function TankDetailScreen({ tankId, onBack }: TankDetailScreenProps) {
     (isMarine ? bioFilter === 'fish' || bioFilter === 'cleanup' : bioFilter === 'flora');
 
   const openNewMeasurement = () => {
+    setPendingRoutineForMeasure(null);
+    setEditingMeasurement(null);
+    setMeasurementModalOpen(true);
+  };
+
+  const openMeasurementForRoutine = (routine: RoutineRecord, dateKey: string) => {
+    setPendingRoutineForMeasure({ routineId: routine.id, dateKey });
     setEditingMeasurement(null);
     setMeasurementModalOpen(true);
   };
 
   const openEditMeasurement = (rec: MeasurementRecord) => {
+    setPendingRoutineForMeasure(null);
     setEditingMeasurement(rec);
     setMeasurementModalOpen(true);
   };
@@ -214,9 +239,19 @@ export function TankDetailScreen({ tankId, onBack }: TankDetailScreenProps) {
                 <ArrowLeft className="w-5 h-5" />
               </button>
               <div className="min-w-0">
-                <h1 className="font-headline text-[19px] leading-[24px] font-semibold text-light-on-surface truncate">
-                  {aquarium.name}
-                </h1>
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <h1 className="font-headline text-[19px] leading-[24px] font-semibold text-light-on-surface truncate">
+                    {aquarium.name}
+                  </h1>
+                  <button
+                    type="button"
+                    onClick={() => setAquariumModalOpen(true)}
+                    aria-label="Editar aquário"
+                    className="shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low transition-colors cursor-pointer"
+                  >
+                    <Pencil className="w-3.5 h-3.5" />
+                  </button>
+                </div>
                 <p className="text-[13px] leading-[18px] text-light-on-surface-variant truncate">
                   {isMarine ? 'Água salgada' : 'Água doce'} • {aquarium.volumeLiters} L
                 </p>
@@ -248,12 +283,12 @@ export function TankDetailScreen({ tankId, onBack }: TankDetailScreenProps) {
                   />
                   <span
                     className={`absolute top-3 right-3 px-2.5 py-1 rounded-full text-[12px] font-medium shadow-sm ${
-                      aquarium.statusTone === 'warning'
+                      aquariumStatus.tone === 'warning'
                         ? 'bg-warning-container text-on-warning-container'
                         : 'bg-success-container text-on-success-container'
                     }`}
                   >
-                    {aquarium.statusLabel}
+                    {aquariumStatus.label}
                   </span>
                 </div>
 
@@ -322,75 +357,213 @@ export function TankDetailScreen({ tankId, onBack }: TankDetailScreenProps) {
 
             {/* Panel 1: Routines */}
             {activeTab === 'rotinas' && (
-              <div role="tabpanel" className="flex flex-col gap-3">
-                <div className="py-1 border-b border-light-surface-container-high flex items-center justify-between gap-2">
-                  <h2 className="font-headline text-[16px] font-semibold text-light-on-surface">
-                    {isMarine ? 'Rotinas do reef' : 'Rotinas do aquário'}
-                  </h2>
+              <div role="tabpanel" className="flex flex-col gap-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div
+                    className="flex flex-wrap gap-1.5"
+                    role="group"
+                    aria-label="Filtrar rotinas do aquário"
+                  >
+                    <button
+                      type="button"
+                      aria-pressed={routineFilter === 'today'}
+                      onClick={() => setRoutineFilter('today')}
+                      className={`px-3 py-1.5 rounded-full text-[12px] font-medium border transition-colors whitespace-nowrap cursor-pointer ${
+                        routineFilter === 'today'
+                          ? 'bg-light-primary text-light-on-primary border-transparent'
+                          : 'bg-light-surface-container-lowest text-light-on-surface-variant border-light-outline-variant hover:bg-light-surface-container-low'
+                      }`}
+                    >
+                      Rotinas de hoje ({todayRoutines.length})
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={routineFilter === 'all'}
+                      onClick={() => setRoutineFilter('all')}
+                      className={`px-3 py-1.5 rounded-full text-[12px] font-medium border transition-colors whitespace-nowrap cursor-pointer ${
+                        routineFilter === 'all'
+                          ? 'bg-light-primary text-light-on-primary border-transparent'
+                          : 'bg-light-surface-container-lowest text-light-on-surface-variant border-light-outline-variant hover:bg-light-surface-container-low'
+                      }`}
+                    >
+                      Todas ({routines.length})
+                    </button>
+                  </div>
+
                   <button
                     type="button"
                     onClick={openNewRoutine}
-                    className="text-[12px] font-medium text-light-primary hover:underline cursor-pointer"
+                    className="shrink-0 text-[12px] font-medium text-light-primary hover:underline whitespace-nowrap cursor-pointer"
                   >
-                    + Nova rotina
+                    + Nova
                   </button>
                 </div>
 
-                {routines.length === 0 ? (
-                  <div className="rounded-[20px] bg-light-surface-container-low border border-light-outline-variant p-6 text-center text-[13px] text-light-on-surface-variant">
-                    Nenhuma rotina cadastrada para este aquário.
+                {routineFilter === 'today' ? (
+                  <div className="flex flex-col gap-3">
+                    <div className="py-1 border-b border-light-surface-container-high flex items-center justify-between gap-2">
+                      <h2 className="font-headline text-[16px] font-semibold text-light-on-surface">
+                        Programação de hoje
+                      </h2>
+                      <span
+                        className={`shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-medium tabular-nums whitespace-nowrap ${
+                          todayPendingCount === 0
+                            ? 'bg-success-container text-on-success-container'
+                            : 'bg-warning-container text-on-warning-container'
+                        }`}
+                      >
+                        {todayPendingCount === 0
+                          ? 'Tudo em dia'
+                          : todayPendingCount === 1
+                          ? '1 pendente'
+                          : `${todayPendingCount} pendentes`}
+                      </span>
+                    </div>
+
+                    {todayRoutines.length === 0 ? (
+                      <div className="rounded-[20px] bg-light-surface-container-low border border-light-outline-variant p-5 text-center text-[13px] text-light-on-surface-variant">
+                        Nenhuma rotina agendada para hoje.
+                      </div>
+                    ) : (
+                      <div className="flex flex-col gap-2.5">
+                        {todayRoutines.map((routine) => {
+                          const status = getRoutineStatusOnDate(routine, TODAY_KEY);
+                          const isDone = status === 'done';
+                          const isUrgent = status === 'overdue';
+                          const isMeasurement = routine.category === 'medicao' && !isDone;
+
+                          return (
+                            <article
+                              key={`today-${routine.id}`}
+                              onClick={() => openEditRoutine(routine)}
+                              className="w-full rounded-[20px] bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex items-center justify-between gap-3 cursor-pointer hover:border-light-primary transition-colors"
+                            >
+                              <div className="flex items-center gap-3 min-w-0">
+                                <RoutineIcon
+                                  category={routine.category}
+                                  urgent={isUrgent && !isDone}
+                                />
+                                <div className="min-w-0">
+                                  <h3 className="font-headline text-[14px] leading-[20px] font-semibold text-light-on-surface truncate">
+                                    {routine.title}
+                                  </h3>
+                                  <p className="text-[13px] leading-[18px] text-light-on-surface-variant truncate">
+                                    {routine.frequency}
+                                    {routine.detail ? ` • ${routine.detail}` : ''}
+                                  </p>
+                                </div>
+                              </div>
+
+                              {isMeasurement ? (
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    openMeasurementForRoutine(routine, TODAY_KEY);
+                                  }}
+                                  className="shrink-0 px-3.5 py-2 rounded-[14px] bg-light-primary text-light-on-primary text-[12px] font-medium hover:bg-light-primary-container transition-colors whitespace-nowrap cursor-pointer"
+                                >
+                                  Medir
+                                </button>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    toggleRoutineDoneOnDate(routine.id, TODAY_KEY);
+                                  }}
+                                  className={`shrink-0 px-3.5 py-2 rounded-[14px] text-[12px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                                    isDone
+                                      ? 'bg-success-container text-on-success-container'
+                                      : 'bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-variant'
+                                  }`}
+                                >
+                                  {isDone ? 'Feito' : 'Concluir'}
+                                </button>
+                              )}
+                            </article>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
                 ) : (
-                  <div className="flex flex-col gap-2.5">
-                    {routines.map((routine) => {
-                      const status = getRoutineStatusOnDate(routine, TODAY_KEY);
-                      const isDone = status === 'done';
-                      const isDue = status === 'pending' || status === 'overdue';
-                      return (
-                        <article
-                          key={routine.id}
-                          onClick={() => openEditRoutine(routine)}
-                          className="rounded-[20px] bg-light-surface-container-lowest border border-light-outline-variant p-3.5 md:p-4 flex items-center justify-between gap-3 cursor-pointer hover:border-light-primary transition-colors"
-                        >
-                          <div className="flex items-center gap-3 min-w-0">
-                            <RoutineIcon
-                              category={routine.category}
-                              urgent={status === 'overdue'}
-                            />
-                            <div className="min-w-0">
-                              <h3 className="font-headline text-[14px] leading-[20px] font-semibold text-light-on-surface truncate">
-                                {routine.title}
-                              </h3>
-                              <p className="text-[13px] leading-[18px] text-light-on-surface-variant truncate">
-                                {routine.frequency}
-                                {routine.detail ? ` • ${routine.detail}` : ''}
-                              </p>
-                            </div>
-                          </div>
+                  <div className="flex flex-col gap-3">
+                    <div className="py-1 border-b border-light-surface-container-high flex items-center justify-between gap-2">
+                      <h2 className="font-headline text-[16px] font-semibold text-light-on-surface">
+                        Todas as rotinas
+                      </h2>
+                      <span className="font-mono text-[12px] text-light-on-surface-variant tabular-nums">
+                        {routines.length === 1 ? '1 rotina' : `${routines.length} rotinas`}
+                      </span>
+                    </div>
 
-                          {isDue ? (
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                toggleRoutineDoneOnDate(routine.id, TODAY_KEY);
-                              }}
-                              className="shrink-0 px-3.5 py-1.5 rounded-[14px] bg-light-primary text-light-on-primary text-[12px] font-medium hover:bg-light-primary-container transition-colors whitespace-nowrap cursor-pointer"
+                    {routines.length === 0 ? (
+                      <div className="rounded-[20px] bg-light-surface-container-low border border-light-outline-variant p-6 text-center text-[13px] text-light-on-surface-variant">
+                        Nenhuma rotina cadastrada para este aquário.
+                      </div>
+                    ) : (
+                      <div className="flex flex-col gap-2.5">
+                        {routines.map((routine) => {
+                          const status = getRoutineStatusOnDate(routine, TODAY_KEY);
+                          const isDone = status === 'done';
+                          const isDue = status === 'pending' || status === 'overdue';
+                          const isMeasurement = routine.category === 'medicao' && !isDone;
+                          return (
+                            <article
+                              key={routine.id}
+                              onClick={() => openEditRoutine(routine)}
+                              className="rounded-[20px] bg-light-surface-container-lowest border border-light-outline-variant p-3.5 md:p-4 flex items-center justify-between gap-3 cursor-pointer hover:border-light-primary transition-colors"
                             >
-                              Concluir
-                            </button>
-                          ) : (
-                            <span
-                              className={`shrink-0 font-mono text-[12px] font-medium tabular-nums whitespace-nowrap ${
-                                isDone ? 'text-success' : 'text-light-on-surface-variant'
-                              }`}
-                            >
-                              {isDone ? 'Feito' : routine.frequency === 'Diária' ? 'Ativa' : 'Agendada'}
-                            </span>
-                          )}
-                        </article>
-                      );
-                    })}
+                              <div className="flex items-center gap-3 min-w-0">
+                                <RoutineIcon
+                                  category={routine.category}
+                                  urgent={status === 'overdue'}
+                                />
+                                <div className="min-w-0">
+                                  <h3 className="font-headline text-[14px] leading-[20px] font-semibold text-light-on-surface truncate">
+                                    {routine.title}
+                                  </h3>
+                                  <p className="text-[13px] leading-[18px] text-light-on-surface-variant truncate">
+                                    {routine.frequency}
+                                    {routine.detail ? ` • ${routine.detail}` : ''}
+                                  </p>
+                                </div>
+                              </div>
+
+                              {isDue ? (
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    if (isMeasurement) {
+                                      openMeasurementForRoutine(routine, TODAY_KEY);
+                                    } else {
+                                      toggleRoutineDoneOnDate(routine.id, TODAY_KEY);
+                                    }
+                                  }}
+                                  className="shrink-0 px-3.5 py-1.5 rounded-[14px] bg-light-primary text-light-on-primary text-[12px] font-medium hover:bg-light-primary-container transition-colors whitespace-nowrap cursor-pointer"
+                                >
+                                  {isMeasurement ? 'Medir' : 'Concluir'}
+                                </button>
+                              ) : (
+                                <span
+                                  className={`shrink-0 font-mono text-[12px] font-medium tabular-nums whitespace-nowrap ${
+                                    isDone ? 'text-success' : 'text-light-on-surface-variant'
+                                  }`}
+                                >
+                                  {isDone
+                                    ? 'Feito'
+                                    : routine.frequency === 'Diária'
+                                    ? 'Ativa'
+                                    : 'Agendada'}
+                                </span>
+                              )}
+                            </article>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
@@ -563,9 +736,30 @@ export function TankDetailScreen({ tankId, onBack }: TankDetailScreenProps) {
       <MeasurementModal
         open={measurementModalOpen}
         initialTankId={aquarium.id}
+        initialDate={pendingRoutineForMeasure?.dateKey}
         lockTank
         editingRecord={editingMeasurement}
-        onClose={() => setMeasurementModalOpen(false)}
+        onSaved={() => {
+          if (pendingRoutineForMeasure) {
+            const targetRoutine = state.routines.find(
+              (r) => r.id === pendingRoutineForMeasure.routineId
+            );
+            if (
+              targetRoutine &&
+              getRoutineStatusOnDate(targetRoutine, pendingRoutineForMeasure.dateKey) !== 'done'
+            ) {
+              toggleRoutineDoneOnDate(
+                pendingRoutineForMeasure.routineId,
+                pendingRoutineForMeasure.dateKey
+              );
+            }
+            setPendingRoutineForMeasure(null);
+          }
+        }}
+        onClose={() => {
+          setMeasurementModalOpen(false);
+          setPendingRoutineForMeasure(null);
+        }}
       />
 
       <RoutineModal
@@ -581,6 +775,13 @@ export function TankDetailScreen({ tankId, onBack }: TankDetailScreenProps) {
         aquarium={aquarium}
         editingItem={editingInhabitant}
         onClose={() => setInhabitantModalOpen(false)}
+      />
+
+      <AquariumModal
+        open={aquariumModalOpen}
+        aquarium={aquarium}
+        onClose={() => setAquariumModalOpen(false)}
+        onDeleted={onBack}
       />
       </div>
     </div>

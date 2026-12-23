@@ -13,6 +13,7 @@ import {
 } from '../utils/format';
 import { RoutineIcon } from '../components/RoutineIcon';
 import { RoutineModal } from '../components/modals/RoutineModal';
+import { MeasurementModal } from '../components/modals/MeasurementModal';
 
 export function RoutinesScreen() {
   const { state, toggleRoutineDoneOnDate } = useAquaLog();
@@ -24,6 +25,10 @@ export function RoutinesScreen() {
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editingRoutine, setEditingRoutine] = useState<RoutineRecord | null>(null);
+  const [pendingMeasureRoutine, setPendingMeasureRoutine] = useState<{
+    routine: RoutineRecord;
+    dateKey: string;
+  } | null>(null);
 
   const tankMap = new Map(state.aquariums.map((t) => [t.id, t]));
 
@@ -305,6 +310,8 @@ export function RoutinesScreen() {
                 const subtitleParts = [tank?.name || '', routine.frequency];
                 if (routine.detail) subtitleParts.push(routine.detail);
 
+                const isMeasurement = routine.category === 'medicao' && !isDone;
+
                 return (
                   <article
                     key={routine.id}
@@ -330,7 +337,11 @@ export function RoutinesScreen() {
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
-                        toggleRoutineDoneOnDate(routine.id, selectedDate);
+                        if (isMeasurement) {
+                          setPendingMeasureRoutine({ routine, dateKey: selectedDate });
+                        } else {
+                          toggleRoutineDoneOnDate(routine.id, selectedDate);
+                        }
                       }}
                       className={`shrink-0 px-3.5 py-2 rounded-[14px] text-[12px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
                         isDone
@@ -338,7 +349,7 @@ export function RoutinesScreen() {
                           : 'bg-light-primary text-light-on-primary hover:bg-light-primary-container'
                       }`}
                     >
-                      {isDone ? 'Concluída' : 'Concluir'}
+                      {isDone ? 'Concluída' : isMeasurement ? 'Medir' : 'Concluir'}
                     </button>
                   </article>
                 );
@@ -354,6 +365,23 @@ export function RoutinesScreen() {
         defaultDateKey={selectedDate}
         editingRoutine={editingRoutine}
         onClose={() => setModalOpen(false)}
+      />
+
+      <MeasurementModal
+        open={Boolean(pendingMeasureRoutine)}
+        initialTankId={pendingMeasureRoutine?.routine.tankId || state.aquariums[0]?.id || ''}
+        initialDate={pendingMeasureRoutine?.dateKey}
+        lockTank
+        onSaved={() => {
+          if (pendingMeasureRoutine) {
+            const { routine, dateKey } = pendingMeasureRoutine;
+            if (getRoutineStatusOnDate(routine, dateKey) !== 'done') {
+              toggleRoutineDoneOnDate(routine.id, dateKey);
+            }
+            setPendingMeasureRoutine(null);
+          }
+        }}
+        onClose={() => setPendingMeasureRoutine(null)}
       />
     </div>
   );

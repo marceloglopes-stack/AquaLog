@@ -11,7 +11,6 @@ import { RoutinesScreen } from './screens/RoutinesScreen';
 import { ParametersScreen } from './screens/ParametersScreen';
 import { SecurityScreen } from './screens/SecurityScreen';
 import { RegistriesScreen } from './screens/RegistriesScreen';
-import { MeasurementModal } from './components/modals/MeasurementModal';
 
 type ViewMode =
   | { kind: 'tab'; tab: NavTab }
@@ -27,7 +26,6 @@ function AquaLogApp() {
   const [selectedTankId, setSelectedTankId] = useState<string>(
     state.aquariums[0]?.id || 'plantado-180'
   );
-  const [quickMeasureTankId, setQuickMeasureTankId] = useState<string | null>(null);
 
   useEffect(() => {
     if (
@@ -169,7 +167,6 @@ function AquaLogApp() {
             onSelectTank={setSelectedTankId}
             onOpenTankDetail={openDetail}
             onOpenNewAquarium={openNewAquarium}
-            onQuickLogMeasurement={(tankId) => setQuickMeasureTankId(tankId)}
           />
         )}
         {view.tab === 'rotinas' && <RoutinesScreen />}
@@ -177,13 +174,6 @@ function AquaLogApp() {
       </AppShell>
 
       <OfflineIndicator />
-
-      <MeasurementModal
-        open={Boolean(quickMeasureTankId)}
-        initialTankId={quickMeasureTankId || selectedTankId}
-        lockTank
-        onClose={() => setQuickMeasureTankId(null)}
-      />
     </>
   );
 }

@@ -1039,6 +1039,10 @@ export function dbAddAquarium(db: Database, aquarium: Aquarium): void {
   insertAquariumRow(db, aquarium, nextSortOrder(db, 'aquariums', false));
 }
 
+export function dbUpdateAquarium(db: Database, aquarium: Aquarium): void {
+  insertAquariumRow(db, aquarium, getSortOrderById(db, 'aquariums', aquarium.id));
+}
+
 export function dbDeleteAquarium(db: Database, tankId: string): void {
   db.run('BEGIN TRANSACTION');
   try {

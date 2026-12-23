@@ -8,6 +8,7 @@ import { BottomSheetModal } from '../BottomSheetModal';
 interface MeasurementModalProps {
   open: boolean;
   initialTankId: string;
+  initialDate?: string;
   lockTank?: boolean;
   editingRecord?: MeasurementRecord | null;
   onClose: () => void;
@@ -17,6 +18,7 @@ interface MeasurementModalProps {
 export function MeasurementModal({
   open,
   initialTankId,
+  initialDate,
   lockTank = false,
   editingRecord = null,
   onClose,
@@ -79,13 +81,13 @@ export function MeasurementModal({
     } else {
       const nextTankId = initialTankId || state.aquariums[0]?.id || '';
       setTankId(nextTankId);
-      setDate(TODAY_KEY);
+      setDate(initialDate || TODAY_KEY);
       setTime('15:20');
       setNotes('');
       populateDefaultsForTank(nextTankId);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, editingRecord, initialTankId]);
+  }, [open, editingRecord, initialTankId, initialDate]);
 
   if (!tank) return null;
 

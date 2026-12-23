@@ -33,6 +33,7 @@ import {
   dbDeleteRoutineTemplate,
   dbDeleteTankStyle,
   dbDeleteUnit,
+  dbUpdateAquarium,
   dbUpdateAquariumParameters,
   dbUpdateInhabitant,
   dbUpdateMeasurement,
@@ -60,6 +61,7 @@ interface AquaLogContextValue {
   storageWarning: string | null;
   dbStats: DatabaseStats | null;
   addAquarium: (aquarium: Aquarium) => void;
+  updateAquarium: (aquarium: Aquarium) => void;
   deleteAquarium: (tankId: string) => void;
   addRoutine: (routine: Omit<RoutineRecord, 'id'>) => RoutineRecord;
   updateRoutine: (routine: RoutineRecord) => void;
@@ -167,6 +169,11 @@ export function AquaLogProvider({ children }: { children: React.ReactNode }) {
 
   const addAquarium = useCallback(
     (aquarium: Aquarium) => commitDbChanges((db) => dbAddAquarium(db, aquarium)),
+    [commitDbChanges]
+  );
+
+  const updateAquarium = useCallback(
+    (aquarium: Aquarium) => commitDbChanges((db) => dbUpdateAquarium(db, aquarium)),
     [commitDbChanges]
   );
 
@@ -435,6 +442,7 @@ export function AquaLogProvider({ children }: { children: React.ReactNode }) {
         storageWarning,
         dbStats,
         addAquarium,
+        updateAquarium,
         deleteAquarium,
         addRoutine,
         updateRoutine,
