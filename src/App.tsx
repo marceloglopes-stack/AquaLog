@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AlertTriangle, Droplet } from 'lucide-react';
+import { AlertTriangle, Droplet, X } from 'lucide-react';
 import { AquaLogProvider, useAquaLog } from './context/AquaLogContext';
 import { NavTab } from './types/aqualog';
 import { AppShell } from './components/AppShell';
@@ -20,7 +20,7 @@ type ViewMode =
   | { kind: 'registries' };
 
 function AquaLogApp() {
-  const { state, isReady, dbError } = useAquaLog();
+  const { state, isReady, dbError, storageWarning, clearStorageWarning } = useAquaLog();
   const [view, setView] = useState<ViewMode>({ kind: 'tab', tab: 'aquarios' });
   const [lastTab, setLastTab] = useState<NavTab>('aquarios');
   const [selectedTankId, setSelectedTankId] = useState<string>(
@@ -110,9 +110,25 @@ function AquaLogApp() {
     );
   }
 
+  const storageBanner = storageWarning ? (
+    <div className="fixed top-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[406px] z-[70] rounded-[14px] bg-warning-container border border-warning text-on-warning-container px-3.5 py-2.5 shadow-md flex items-start gap-2.5">
+      <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+      <span className="text-[12px] leading-[17px] font-medium flex-1">{storageWarning}</span>
+      <button
+        type="button"
+        onClick={clearStorageWarning}
+        aria-label="Fechar aviso"
+        className="shrink-0 p-0.5 rounded-full hover:bg-black/10 transition-colors cursor-pointer"
+      >
+        <X className="w-4 h-4" />
+      </button>
+    </div>
+  ) : null;
+
   if (view.kind === 'new-aquarium') {
     return (
       <>
+        {storageBanner}
         <NewAquariumScreen
           onBack={() => navigateTab('aquarios')}
           onCreated={(newTankId) => {
@@ -128,6 +144,7 @@ function AquaLogApp() {
   if (view.kind === 'detail') {
     return (
       <>
+        {storageBanner}
         <TankDetailScreen tankId={view.tankId} onBack={() => navigateTab('aquarios')} />
         <OfflineIndicator />
       </>
@@ -137,6 +154,7 @@ function AquaLogApp() {
   if (view.kind === 'security') {
     return (
       <>
+        {storageBanner}
         <SecurityScreen onBack={() => navigateTab(lastTab)} />
         <OfflineIndicator />
       </>
@@ -146,6 +164,7 @@ function AquaLogApp() {
   if (view.kind === 'registries') {
     return (
       <>
+        {storageBanner}
         <RegistriesScreen onBack={() => navigateTab(lastTab)} />
         <OfflineIndicator />
       </>
@@ -154,6 +173,7 @@ function AquaLogApp() {
 
   return (
     <>
+      {storageBanner}
       <AppShell
         activeTab={view.tab}
         tankCount={state.aquariums.length}

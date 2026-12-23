@@ -33,6 +33,7 @@ export function MeasurementModal({
   const [notes, setNotes] = useState('');
   const [values, setValues] = useState<Record<string, string>>({});
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
   // Custom parameter inline creator
   const [showCustom, setShowCustom] = useState(false);
@@ -40,6 +41,7 @@ export function MeasurementModal({
   const [customUnit, setCustomUnit] = useState('');
   const [customTarget, setCustomTarget] = useState('');
   const [customVal, setCustomVal] = useState('');
+  const [customSubmitted, setCustomSubmitted] = useState(false);
 
   const tank = state.aquariums.find((t) => t.id === tankId) || state.aquariums[0];
   const isEditing = Boolean(editingRecord);
@@ -61,11 +63,13 @@ export function MeasurementModal({
   useEffect(() => {
     if (!open) return;
     setConfirmDelete(false);
+    setSubmitted(false);
     setShowCustom(false);
     setCustomName('');
     setCustomUnit('');
     setCustomTarget('');
     setCustomVal('');
+    setCustomSubmitted(false);
 
     if (editingRecord) {
       setTankId(editingRecord.tankId);
@@ -97,7 +101,12 @@ export function MeasurementModal({
     populateDefaultsForTank(nextId);
   };
 
+  const dateInvalid = !date.trim() && submitted;
+  const timeInvalid = !time.trim() && submitted;
+  const customNameInvalid = !customName.trim() && customSubmitted;
+
   const handleAddCustomParam = () => {
+    setCustomSubmitted(true);
     const trimmedName = customName.trim();
     if (!trimmedName) return;
     const unit = customUnit.trim();
@@ -120,11 +129,18 @@ export function MeasurementModal({
     setCustomUnit('');
     setCustomTarget('');
     setCustomVal('');
+    setCustomSubmitted(false);
     setShowCustom(false);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitted(true);
+    if (!date.trim() || !time.trim()) {
+      const targetId = !date.trim() ? 'modal-param-date' : 'modal-param-time';
+      document.getElementById(targetId)?.focus();
+      return;
+    }
     if (isEditing && editingRecord) {
       updateMeasurement({
         ...editingRecord,
@@ -160,7 +176,7 @@ export function MeasurementModal({
       subtitle={tank.parametersDesc}
       onClose={onClose}
     >
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4 flex-1 min-h-0">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4 flex-1 min-h-0" noValidate>
         {/* Fixed top fields */}
         <div className="shrink-0 flex flex-col gap-3">
           <div className="flex flex-col gap-1.5">
@@ -200,37 +216,61 @@ export function MeasurementModal({
           </div>
 
           <div className="grid grid-cols-2 gap-2.5">
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-1 min-w-0">
               <label
                 htmlFor="modal-param-date"
-                className="text-[12px] font-medium text-light-on-surface-variant"
+                className={`text-[12px] font-medium ${
+                  dateInvalid ? 'text-light-error' : 'text-light-on-surface-variant'
+                }`}
               >
-                Data
+                Data <span className="text-light-error">*</span>
               </label>
               <input
                 id="modal-param-date"
                 type="date"
+                aria-invalid={dateInvalid}
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
                 required
-                className="w-full rounded-[14px] bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 font-mono text-[13px] text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                className={`w-full min-w-0 rounded-[14px] border px-3 py-2 font-mono text-[13px] text-light-on-surface tabular-nums focus:ring-1 ${
+                  dateInvalid
+                    ? 'border-light-error bg-light-error-container/20 ring-1 ring-light-error focus:border-light-error focus:ring-light-error'
+                    : 'bg-light-surface-container-lowest border-light-outline-variant focus:border-light-primary focus:ring-light-primary'
+                }`}
               />
+              {dateInvalid && (
+                <p className="text-[11px] font-medium text-light-error">
+                  Informe a data.
+                </p>
+              )}
             </div>
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-1 min-w-0">
               <label
                 htmlFor="modal-param-time"
-                className="text-[12px] font-medium text-light-on-surface-variant"
+                className={`text-[12px] font-medium ${
+                  timeInvalid ? 'text-light-error' : 'text-light-on-surface-variant'
+                }`}
               >
-                Hora
+                Hora <span className="text-light-error">*</span>
               </label>
               <input
                 id="modal-param-time"
                 type="time"
+                aria-invalid={timeInvalid}
                 value={time}
                 onChange={(e) => setTime(e.target.value)}
                 required
-                className="w-full rounded-[14px] bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 font-mono text-[13px] text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                className={`w-full min-w-0 rounded-[14px] border px-3 py-2 font-mono text-[13px] text-light-on-surface tabular-nums focus:ring-1 ${
+                  timeInvalid
+                    ? 'border-light-error bg-light-error-container/20 ring-1 ring-light-error focus:border-light-error focus:ring-light-error'
+                    : 'bg-light-surface-container-lowest border-light-outline-variant focus:border-light-primary focus:ring-light-primary'
+                }`}
               />
+              {timeInvalid && (
+                <p className="text-[11px] font-medium text-light-error">
+                  Informe a hora.
+                </p>
+              )}
             </div>
           </div>
 
@@ -251,7 +291,7 @@ export function MeasurementModal({
         </div>
 
         {/* Scrollable fields */}
-        <div className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-3 pr-1">
+        <div className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-3 px-1.5 py-1 -mx-1.5">
           {showCustom && (
             <div className="rounded-[16px] bg-light-surface-container-lowest border border-light-primary p-3.5 flex flex-col gap-2.5">
               <div className="flex items-center justify-between">
@@ -303,26 +343,40 @@ export function MeasurementModal({
                 );
               })()}
               <div className="grid grid-cols-3 gap-2">
-                <div className="col-span-2 flex flex-col gap-1">
-                  <label className="text-[12px] font-medium text-light-on-surface-variant">
-                    Nome
+                <div className="col-span-2 flex flex-col gap-1 min-w-0">
+                  <label
+                    className={`text-[12px] font-medium ${
+                      customNameInvalid ? 'text-light-error' : 'text-light-on-surface-variant'
+                    }`}
+                  >
+                    Nome <span className="text-light-error">*</span>
                   </label>
                   <input
                     type="text"
+                    aria-invalid={customNameInvalid}
                     value={customName}
                     onChange={(e) => setCustomName(e.target.value)}
                     placeholder="Ex: Ferro (Fe)"
-                    className="w-full rounded-[10px] border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 text-[13px] text-light-on-surface"
+                    className={`w-full min-w-0 rounded-[10px] border px-2.5 py-1.5 text-[13px] text-light-on-surface focus:ring-1 ${
+                      customNameInvalid
+                        ? 'border-light-error bg-light-error-container/20 ring-1 ring-light-error focus:border-light-error focus:ring-light-error'
+                        : 'border-light-outline-variant bg-light-surface-container-lowest focus:border-light-primary focus:ring-light-primary'
+                    }`}
                   />
+                  {customNameInvalid && (
+                    <p className="text-[11px] font-medium text-light-error">
+                      Informe o nome.
+                    </p>
+                  )}
                 </div>
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-col gap-1 min-w-0">
                   <label className="text-[12px] font-medium text-light-on-surface-variant">
                     Unidade
                   </label>
                   <select
                     value={customUnit}
                     onChange={(e) => setCustomUnit(e.target.value)}
-                    className="w-full rounded-[10px] border border-light-outline-variant bg-light-surface-container-lowest px-2 py-1.5 font-mono text-[12px] text-light-on-surface"
+                    className="w-full min-w-0 rounded-[10px] border border-light-outline-variant bg-light-surface-container-lowest px-2 py-1.5 font-mono text-[12px] text-light-on-surface"
                   >
                     <option value="">—</option>
                     {state.units.map((u) => (

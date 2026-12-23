@@ -9,6 +9,7 @@ interface BottomSheetModalProps {
   onClose: () => void;
   children: React.ReactNode;
   maxWidthClass?: string;
+  zIndexClass?: string;
 }
 
 export function BottomSheetModal({
@@ -18,6 +19,7 @@ export function BottomSheetModal({
   onClose,
   children,
   maxWidthClass = 'max-w-[430px]',
+  zIndexClass = 'z-50',
 }: BottomSheetModalProps) {
   useEffect(() => {
     if (!open) return;
@@ -43,7 +45,7 @@ export function BottomSheetModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 bg-light-on-surface/40 backdrop-blur-[2px] flex items-end justify-center"
+      className={`fixed inset-0 ${zIndexClass} bg-light-on-surface/40 backdrop-blur-[2px] flex items-end justify-center`}
     >
       <div
         className={`w-full ${maxWidthClass} max-h-[90vh] rounded-t-[24px] bg-light-surface border-t border-light-outline-variant p-4 pb-[calc(16px+env(safe-area-inset-bottom))] shadow-xl flex flex-col gap-4 overflow-hidden`}
@@ -72,7 +74,9 @@ export function BottomSheetModal({
           </div>
         </div>
 
-        <div className="flex-1 min-h-0 flex flex-col overflow-y-auto">{children}</div>
+        <div className="flex-1 min-h-0 flex flex-col overflow-y-auto px-1.5 py-1 -mx-1.5">
+          {children}
+        </div>
       </div>
     </div>,
     document.body

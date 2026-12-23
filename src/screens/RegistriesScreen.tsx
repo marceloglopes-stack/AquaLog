@@ -63,10 +63,10 @@ const UNIT_CAT_LABELS: Record<UnitCategory, string> = {
 
 const FREQUENCY_OPTIONS: RoutineFrequency[] = [
   'Diária',
-  'A cada 3 dias',
   'Semanal',
   'Quinzenal',
   'Mensal',
+  'Customizada',
 ];
 
 const ICON_OPTIONS: { key: RoutineIconKey; label: string; Icon: typeof Sparkles }[] = [
@@ -1016,21 +1016,30 @@ function TankStyleForm({
         })}
       </div>
 
-      <div className="flex flex-col gap-1">
-        <label className="text-[12px] font-medium text-light-on-surface-variant">
-          Nome do estilo
+      <div className="flex flex-col gap-1 min-w-0">
+        <label
+          className={`text-[12px] font-medium ${
+            error && !label.trim() ? 'text-light-error' : 'text-light-on-surface-variant'
+          }`}
+        >
+          Nome do estilo <span className="text-light-error">*</span>
         </label>
         <input
           type="text"
+          aria-invalid={Boolean(error && !label.trim())}
           value={label}
           onChange={(e) => {
             setLabel(e.target.value);
             if (error) setError('');
           }}
           placeholder="Ex: Iwagumi, Paludário, Mangue..."
-          className="w-full rounded-[12px] border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-[13px] text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+          className={`w-full rounded-[12px] border px-3 py-2 text-[13px] text-light-on-surface focus:ring-1 ${
+            error && !label.trim()
+              ? 'border-light-error bg-light-error-container/20 ring-1 ring-light-error focus:border-light-error focus:ring-light-error'
+              : 'border-light-outline-variant bg-light-surface-container-lowest focus:border-light-primary focus:ring-light-primary'
+          }`}
         />
-        {error && <p className="text-[12px] text-light-error">{error}</p>}
+        {error && <p className="text-[12px] font-medium text-light-error">{error}</p>}
       </div>
 
       <div className="flex flex-col gap-1">
@@ -1117,32 +1126,41 @@ function ParameterTemplateForm({
         })}
       </div>
 
-      <div className="flex flex-col gap-1">
-        <label className="text-[12px] font-medium text-light-on-surface-variant">
-          Nome / Sigla
+      <div className="flex flex-col gap-1 min-w-0">
+        <label
+          className={`text-[12px] font-medium ${
+            error && !label.trim() ? 'text-light-error' : 'text-light-on-surface-variant'
+          }`}
+        >
+          Nome / Sigla <span className="text-light-error">*</span>
         </label>
         <input
           type="text"
+          aria-invalid={Boolean(error && !label.trim())}
           value={label}
           onChange={(e) => {
             setLabel(e.target.value);
             if (error) setError('');
           }}
           placeholder="Ex: Potássio (K), Nitrito (NO2)..."
-          className="w-full rounded-[12px] border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-[13px] text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+          className={`w-full rounded-[12px] border px-3 py-2 text-[13px] text-light-on-surface focus:ring-1 ${
+            error && !label.trim()
+              ? 'border-light-error bg-light-error-container/20 ring-1 ring-light-error focus:border-light-error focus:ring-light-error'
+              : 'border-light-outline-variant bg-light-surface-container-lowest focus:border-light-primary focus:ring-light-primary'
+          }`}
         />
-        {error && <p className="text-[12px] text-light-error">{error}</p>}
+        {error && <p className="text-[12px] font-medium text-light-error">{error}</p>}
       </div>
 
       <div className="grid grid-cols-2 gap-2.5">
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-1 min-w-0">
           <label className="text-[12px] font-medium text-light-on-surface-variant">
             Unidade
           </label>
           <select
             value={unit}
             onChange={(e) => setUnit(e.target.value)}
-            className="w-full rounded-[12px] border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-[13px] text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+            className="w-full min-w-0 rounded-[12px] border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-[13px] text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
           >
             <option value="">Sem unidade</option>
             {units.map((u) => (
@@ -1153,7 +1171,7 @@ function ParameterTemplateForm({
           </select>
         </div>
 
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-1 min-w-0">
           <label className="text-[12px] font-medium text-light-on-surface-variant">
             Faixa ideal
           </label>
@@ -1162,7 +1180,7 @@ function ParameterTemplateForm({
             value={target}
             onChange={(e) => setTarget(e.target.value)}
             placeholder="Ex: 6,6 – 7,0"
-            className="w-full rounded-[12px] border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-[13px] text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+            className="w-full min-w-0 rounded-[12px] border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-[13px] text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary"
           />
         </div>
       </div>
@@ -1239,34 +1257,56 @@ function UnitForm({
       </div>
 
       <div className="grid grid-cols-3 gap-2.5">
-        <div className="flex flex-col gap-1">
-          <label className="text-[12px] font-medium text-light-on-surface-variant">Sigla</label>
+        <div className="flex flex-col gap-1 min-w-0">
+          <label
+            className={`text-[12px] font-medium ${
+              error && !symbol.trim() ? 'text-light-error' : 'text-light-on-surface-variant'
+            }`}
+          >
+            Sigla <span className="text-light-error">*</span>
+          </label>
           <input
             type="text"
+            aria-invalid={Boolean(error && !symbol.trim())}
             value={symbol}
             onChange={(e) => {
               setSymbol(e.target.value);
               if (error) setError('');
             }}
             placeholder="mg/L"
-            className="w-full rounded-[12px] border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-[13px] text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+            className={`w-full min-w-0 rounded-[12px] border px-3 py-2 font-mono text-[13px] text-light-on-surface focus:ring-1 ${
+              error && !symbol.trim()
+                ? 'border-light-error bg-light-error-container/20 ring-1 ring-light-error focus:border-light-error focus:ring-light-error'
+                : 'border-light-outline-variant bg-light-surface-container-lowest focus:border-light-primary focus:ring-light-primary'
+            }`}
           />
         </div>
-        <div className="col-span-2 flex flex-col gap-1">
-          <label className="text-[12px] font-medium text-light-on-surface-variant">Nome</label>
+        <div className="col-span-2 flex flex-col gap-1 min-w-0">
+          <label
+            className={`text-[12px] font-medium ${
+              error && !name.trim() ? 'text-light-error' : 'text-light-on-surface-variant'
+            }`}
+          >
+            Nome <span className="text-light-error">*</span>
+          </label>
           <input
             type="text"
+            aria-invalid={Boolean(error && !name.trim())}
             value={name}
             onChange={(e) => {
               setName(e.target.value);
               if (error) setError('');
             }}
             placeholder="Ex: Miligramas por litro"
-            className="w-full rounded-[12px] border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-[13px] text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+            className={`w-full min-w-0 rounded-[12px] border px-3 py-2 text-[13px] text-light-on-surface focus:ring-1 ${
+              error && !name.trim()
+                ? 'border-light-error bg-light-error-container/20 ring-1 ring-light-error focus:border-light-error focus:ring-light-error'
+                : 'border-light-outline-variant bg-light-surface-container-lowest focus:border-light-primary focus:ring-light-primary'
+            }`}
           />
         </div>
       </div>
-      {error && <p className="text-[12px] text-light-error -mt-2">{error}</p>}
+      {error && <p className="text-[12px] font-medium text-light-error -mt-2">{error}</p>}
 
       <FormActions isEditing={Boolean(initial)} onCancel={onCancel} onDelete={onDelete} />
     </form>
@@ -1310,21 +1350,30 @@ function RoutineCategoryForm({
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-3.5" noValidate>
-      <div className="flex flex-col gap-1">
-        <label className="text-[12px] font-medium text-light-on-surface-variant">
-          Nome da categoria
+      <div className="flex flex-col gap-1 min-w-0">
+        <label
+          className={`text-[12px] font-medium ${
+            error && !label.trim() ? 'text-light-error' : 'text-light-on-surface-variant'
+          }`}
+        >
+          Nome da categoria <span className="text-light-error">*</span>
         </label>
         <input
           type="text"
+          aria-invalid={Boolean(error && !label.trim())}
           value={label}
           onChange={(e) => {
             setLabel(e.target.value);
             if (error) setError('');
           }}
           placeholder="Ex: Alimentação, Poda, Equipamento..."
-          className="w-full rounded-[12px] border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-[13px] text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+          className={`w-full rounded-[12px] border px-3 py-2 text-[13px] text-light-on-surface focus:ring-1 ${
+            error && !label.trim()
+              ? 'border-light-error bg-light-error-container/20 ring-1 ring-light-error focus:border-light-error focus:ring-light-error'
+              : 'border-light-outline-variant bg-light-surface-container-lowest focus:border-light-primary focus:ring-light-primary'
+          }`}
         />
-        {error && <p className="text-[12px] text-light-error">{error}</p>}
+        {error && <p className="text-[12px] font-medium text-light-error">{error}</p>}
       </div>
 
       <div className="flex flex-col gap-1">
@@ -1378,14 +1427,14 @@ function RoutineCategoryForm({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setTone(t.key)}
-                className={`py-2 px-2 rounded-[12px] flex items-center justify-center gap-1.5 text-[12px] font-medium transition-colors cursor-pointer ${
+                className={`py-2 px-1.5 rounded-[12px] flex items-center justify-center gap-1 text-[11px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
                   active
                     ? 'bg-light-secondary-container text-light-on-secondary-container ring-1 ring-light-primary'
                     : 'bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container'
                 }`}
               >
-                <span className={`w-2.5 h-2.5 rounded-full ${t.swatchClass}`} />
-                <span>{t.label}</span>
+                <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${t.swatchClass}`} />
+                <span className="truncate">{t.label}</span>
               </button>
             );
           })}
@@ -1462,32 +1511,41 @@ function RoutineTemplateForm({
         })}
       </div>
 
-      <div className="flex flex-col gap-1">
-        <label className="text-[12px] font-medium text-light-on-surface-variant">
-          Título do modelo
+      <div className="flex flex-col gap-1 min-w-0">
+        <label
+          className={`text-[12px] font-medium ${
+            error && !title.trim() ? 'text-light-error' : 'text-light-on-surface-variant'
+          }`}
+        >
+          Título do modelo <span className="text-light-error">*</span>
         </label>
         <input
           type="text"
+          aria-invalid={Boolean(error && !title.trim())}
           value={title}
           onChange={(e) => {
             setTitle(e.target.value);
             if (error) setError('');
           }}
           placeholder="Ex: Limpeza do vidro frontal"
-          className="w-full rounded-[12px] border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-[13px] text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+          className={`w-full rounded-[12px] border px-3 py-2 text-[13px] text-light-on-surface focus:ring-1 ${
+            error && !title.trim()
+              ? 'border-light-error bg-light-error-container/20 ring-1 ring-light-error focus:border-light-error focus:ring-light-error'
+              : 'border-light-outline-variant bg-light-surface-container-lowest focus:border-light-primary focus:ring-light-primary'
+          }`}
         />
-        {error && <p className="text-[12px] text-light-error">{error}</p>}
+        {error && <p className="text-[12px] font-medium text-light-error">{error}</p>}
       </div>
 
       <div className="grid grid-cols-2 gap-2.5">
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-1 min-w-0">
           <label className="text-[12px] font-medium text-light-on-surface-variant">
             Categoria
           </label>
           <select
             value={categoryCode}
             onChange={(e) => setCategoryCode(e.target.value)}
-            className="w-full rounded-[12px] border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-[13px] text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+            className="w-full min-w-0 rounded-[12px] border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-[13px] text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
           >
             {categories.map((cat) => (
               <option key={cat.id} value={cat.code}>
@@ -1497,14 +1555,14 @@ function RoutineTemplateForm({
           </select>
         </div>
 
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-1 min-w-0">
           <label className="text-[12px] font-medium text-light-on-surface-variant">
             Frequência
           </label>
           <select
             value={frequency}
             onChange={(e) => setFrequency(e.target.value as RoutineFrequency)}
-            className="w-full rounded-[12px] border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-[13px] text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+            className="w-full min-w-0 rounded-[12px] border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-[13px] text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
           >
             {FREQUENCY_OPTIONS.map((freq) => (
               <option key={freq} value={freq}>

@@ -150,7 +150,62 @@ export function isRoutineDoneOnDate(routine: RoutineRecord, dateKey: string): bo
   return false;
 }
 
+export function getDiffInDays(fromKey: string, toKey: string): number {
+  const from = parseDateKey(fromKey);
+  const to = parseDateKey(toKey);
+  const utcFrom = Date.UTC(from.getFullYear(), from.getMonth(), from.getDate());
+  const utcTo = Date.UTC(to.getFullYear(), to.getMonth(), to.getDate());
+  return Math.round((utcTo - utcFrom) / 86400000);
+}
+
+export function addDaysToDateKey(dateKey: string, daysToAdd: number): string {
+  const dt = parseDateKey(dateKey);
+  dt.setDate(dt.getDate() + daysToAdd);
+  return toDateKey(dt.getFullYear(), dt.getMonth(), dt.getDate());
+}
+
+export function getFirstOccurrenceFromStart(
+  startDate: string,
+  days: WeekdayShort[]
+): string {
+  if (!days || days.length === 0) return startDate;
+  for (let offset = 0; offset < 7; offset++) {
+    const candidate = addDaysToDateKey(startDate, offset);
+    const wd = WEEKDAY_LABELS[parseDateKey(candidate).getDay()];
+    if (days.includes(wd)) return candidate;
+  }
+  return startDate;
+}
+
+function isLastWeekdayOfMonth(dt: Date): boolean {
+  const next = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + 7);
+  return next.getMonth() !== dt.getMonth();
+}
+
+function matchesMonthlyAnchor(anchorKey: string, dateKey: string): boolean {
+  const anchor = parseDateKey(anchorKey);
+  const dt = parseDateKey(dateKey);
+  if (dt.getDay() !== anchor.getDay()) return false;
+  const anchorWeekIdx = Math.floor((anchor.getDate() - 1) / 7);
+  const dtWeekIdx = Math.floor((dt.getDate() - 1) / 7);
+  if (dtWeekIdx === anchorWeekIdx) return true;
+  if (anchorWeekIdx === 4 && isLastWeekdayOfMonth(dt)) return true;
+  return false;
+}
+
+export function getRoutineEffectiveStartDate(routine: Pick<RoutineRecord, 'startDate' | 'specificDates'>): string | undefined {
+  if (routine.startDate) return routine.startDate;
+  if (routine.specificDates && routine.specificDates.length > 0) {
+    return [...routine.specificDates].sort()[0];
+  }
+  return undefined;
+}
+
 export function isRoutineScheduledOnDate(routine: RoutineRecord, dateKey: string): boolean {
+  const start = getRoutineEffectiveStartDate(routine);
+  if (start && dateKey < start) {
+    return false;
+  }
   if (routine.specificDates && routine.specificDates.includes(dateKey)) {
     return true;
   }
@@ -162,10 +217,48 @@ export function isRoutineScheduledOnDate(routine: RoutineRecord, dateKey: string
   if (routine.frequency === 'Semanal' && routine.days.includes(wd)) {
     return true;
   }
-  if (routine.frequency === 'A cada 3 dias' && routine.days.includes(wd)) {
+  if (routine.frequency === 'Customizada' && routine.days.includes(wd)) {
     return true;
   }
+  if (routine.frequency === 'Quinzenal' && start) {
+    const anchor = getFirstOccurrenceFromStart(start, routine.days);
+    if (dateKey < anchor) return false;
+    return getDiffInDays(anchor, dateKey) % 14 === 0;
+  }
+  if (routine.frequency === 'Mensal' && start) {
+    const anchor = getFirstOccurrenceFromStart(start, routine.days);
+    if (dateKey < anchor) return false;
+    return matchesMonthlyAnchor(anchor, dateKey);
+  }
   return false;
+}
+
+export function getUpcomingRoutineDates(
+  routine: Pick<RoutineRecord, 'frequency' | 'days' | 'startDate'>,
+  count = 3
+): string[] {
+  const start = routine.startDate || TODAY_KEY;
+  const mock: RoutineRecord = {
+    id: '__preview__',
+    tankId: '',
+    title: '',
+    category: '',
+    frequency: routine.frequency,
+    days: routine.days,
+    detail: '',
+    status: 'scheduled',
+    startDate: start,
+    specificDates: [],
+    completedDates: [],
+  };
+  const results: string[] = [];
+  for (let offset = 0; offset < 160 && results.length < count; offset++) {
+    const candidate = addDaysToDateKey(start, offset);
+    if (isRoutineScheduledOnDate(mock, candidate)) {
+      results.push(candidate);
+    }
+  }
+  return results;
 }
 
 export function getRoutineStatusOnDate(routine: RoutineRecord, dateKey: string): RoutineRecord['status'] {

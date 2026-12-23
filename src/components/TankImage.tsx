@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Droplets, Leaf } from 'lucide-react';
 import { WaterType } from '../types/aqualog';
 
@@ -12,6 +12,10 @@ interface TankImageProps {
 
 export function TankImage({ src, alt, name, waterType, className = '' }: TankImageProps) {
   const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    setHasError(false);
+  }, [src]);
 
   if (!src || hasError) {
     const isMarine = waterType === 'saltwater';
@@ -35,6 +39,7 @@ export function TankImage({ src, alt, name, waterType, className = '' }: TankIma
 
   return (
     <img
+      key={src}
       src={src}
       alt={alt}
       referrerPolicy="no-referrer"

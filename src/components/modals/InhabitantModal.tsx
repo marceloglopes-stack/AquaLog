@@ -39,10 +39,12 @@ export function InhabitantModal({
   const [zone, setZone] = useState('');
   const [notes, setNotes] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     if (!open) return;
     setConfirmDelete(false);
+    setSubmitted(false);
     if (editingItem) {
       setKind(editingItem.kind);
       setName(editingItem.name);
@@ -60,10 +62,16 @@ export function InhabitantModal({
     }
   }, [open, editingItem, isMarine]);
 
+  const nameInvalid = !name.trim() && submitted;
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitted(true);
     const trimmedName = name.trim();
-    if (!trimmedName) return;
+    if (!trimmedName) {
+      document.getElementById('inhabitant-name-input')?.focus();
+      return;
+    }
 
     const numericMatch = qtyOrTag.match(/\d+/);
     const countNumeric =
@@ -131,7 +139,7 @@ export function InhabitantModal({
       subtitle={`${aquarium.name} • ${aquarium.volumeLiters} L`}
       onClose={onClose}
     >
-      <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-3.5" noValidate>
         <div className="grid grid-cols-3 gap-1.5" role="group" aria-label="Categoria do habitante">
           {kindOptions.map((opt) => {
             const active = kind === opt.id;
@@ -154,28 +162,44 @@ export function InhabitantModal({
         </div>
 
         <div className="grid grid-cols-3 gap-2.5">
-          <div className="col-span-2 flex flex-col gap-1">
-            <label className="text-[12px] font-medium text-light-on-surface-variant">
-              Nome popular
+          <div className="col-span-2 flex flex-col gap-1 min-w-0">
+            <label
+              htmlFor="inhabitant-name-input"
+              className={`text-[12px] font-medium ${
+                nameInvalid ? 'text-light-error' : 'text-light-on-surface-variant'
+              }`}
+            >
+              Nome popular <span className="text-light-error">*</span>
             </label>
             <input
+              id="inhabitant-name-input"
               type="text"
               required
+              aria-invalid={nameInvalid}
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder={isMarine ? 'Ex: Duncanopsammia' : 'Ex: Rodóstomo'}
-              className="w-full rounded-[12px] border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-[13px] text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+              className={`w-full min-w-0 rounded-[12px] border px-3 py-2 text-[13px] text-light-on-surface focus:ring-1 ${
+                nameInvalid
+                  ? 'border-light-error bg-light-error-container/20 ring-1 ring-light-error focus:border-light-error focus:ring-light-error'
+                  : 'border-light-outline-variant bg-light-surface-container-lowest focus:border-light-primary focus:ring-light-primary'
+              }`}
             />
+            {nameInvalid && (
+              <p className="text-[11px] font-medium text-light-error">
+                Informe o nome popular.
+              </p>
+            )}
           </div>
-          <div className="flex flex-col gap-1">
-            <label className="text-[12px] font-medium text-light-on-surface-variant">
+          <div className="flex flex-col gap-1 min-w-0">
+            <label className="text-[12px] font-medium text-light-on-surface-variant truncate">
               {isMarine ? 'Qtd. / Tipo' : 'Qtd. / Demanda'}
             </label>
             <input
               type="text"
               value={qtyOrTag}
               onChange={(e) => setQtyOrTag(e.target.value)}
-              className="w-full rounded-[12px] border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-[13px] text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+              className="w-full min-w-0 rounded-[12px] border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-[13px] text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary"
             />
           </div>
         </div>

@@ -6,10 +6,10 @@ export type RoutineCategory = string;
 
 export type RoutineFrequency =
   | 'Diária'
-  | 'A cada 3 dias'
   | 'Semanal'
   | 'Quinzenal'
-  | 'Mensal';
+  | 'Mensal'
+  | 'Customizada';
 
 export type RoutineStatus = 'pending' | 'scheduled' | 'done' | 'overdue';
 
@@ -108,6 +108,7 @@ export interface RoutineRecord {
   detail: string;
   notes?: string;
   status: RoutineStatus;
+  startDate?: string; // YYYY-MM-DD
   specificDates?: string[]; // YYYY-MM-DD
   completedDates?: string[]; // YYYY-MM-DD overrides for recurring tasks
 }

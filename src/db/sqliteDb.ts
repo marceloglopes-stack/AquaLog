@@ -98,6 +98,7 @@ function createSchema(db: Database): void {
       detail TEXT NOT NULL,
       notes TEXT,
       status TEXT NOT NULL,
+      start_date TEXT,
       specific_dates_json TEXT,
       completed_dates_json TEXT
     );
@@ -251,7 +252,15 @@ function normalizeState(raw: Partial<AquaLogState> & {
       ...tank,
       imageUrl: resolveAquariumImageUrl(tank.imageUrl),
     })),
-    routines: raw.routines,
+    routines: raw.routines.map((r) => ({
+      ...r,
+      frequency:
+        (r.frequency as string) === 'A cada 3 dias' ? 'Customizada' : r.frequency,
+      startDate:
+        typeof r.startDate === 'string' && r.startDate
+          ? r.startDate
+          : undefined,
+    })),
     measurements: raw.measurements,
     inhabitants: raw.inhabitants,
     tankStyles:
@@ -273,7 +282,13 @@ function normalizeState(raw: Partial<AquaLogState> & {
         : INITIAL_STATE.routineCategories,
     routineTemplates:
       Array.isArray(raw.routineTemplates) && raw.routineTemplates.length > 0
-        ? raw.routineTemplates
+        ? raw.routineTemplates.map((tpl) => ({
+            ...tpl,
+            frequency:
+              (tpl.frequency as string) === 'A cada 3 dias'
+                ? 'Customizada'
+                : tpl.frequency,
+          }))
         : INITIAL_STATE.routineTemplates,
   };
 }
@@ -342,8 +357,8 @@ function insertRoutineRow(db: Database, routine: RoutineRecord, sortOrder: numbe
   db.run(
     `INSERT INTO routines (
       id, sort_order, tank_id, title, category, frequency, days_json,
-      detail, notes, status, specific_dates_json, completed_dates_json
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      detail, notes, status, start_date, specific_dates_json, completed_dates_json
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(id) DO UPDATE SET
       sort_order = excluded.sort_order,
       tank_id = excluded.tank_id,
@@ -354,6 +369,7 @@ function insertRoutineRow(db: Database, routine: RoutineRecord, sortOrder: numbe
       detail = excluded.detail,
       notes = excluded.notes,
       status = excluded.status,
+      start_date = excluded.start_date,
       specific_dates_json = excluded.specific_dates_json,
       completed_dates_json = excluded.completed_dates_json`,
     [
@@ -367,6 +383,7 @@ function insertRoutineRow(db: Database, routine: RoutineRecord, sortOrder: numbe
       routine.detail || '',
       routine.notes ?? null,
       routine.status,
+      routine.startDate ?? null,
       routine.specificDates ? JSON.stringify(routine.specificDates) : null,
       routine.completedDates ? JSON.stringify(routine.completedDates) : null,
     ]
@@ -596,6 +613,31 @@ function seedMissingRegistries(db: Database): boolean {
       insertRoutineTemplateRow(db, item, idx)
     );
     changed = true;
+  } else {
+    const legacyTpl = db.exec(
+      "SELECT COUNT(*) FROM routine_templates WHERE frequency = 'A cada 3 dias'"
+    );
+    if (Number(legacyTpl[0]?.values?.[0]?.[0] ?? 0) > 0) {
+      db.run(
+        "UPDATE routine_templates SET frequency = 'Customizada' WHERE frequency = 'A cada 3 dias'"
+      );
+      changed = true;
+    }
+  }
+  const colsInfo = db.exec('PRAGMA table_info(routines)');
+  const hasStartDateCol = Boolean(
+    colsInfo[0]?.values?.some((row) => String(row[1]) === 'start_date')
+  );
+  if (!hasStartDateCol) {
+    db.run('ALTER TABLE routines ADD COLUMN start_date TEXT');
+    changed = true;
+  }
+  const legacyRoutine = db.exec(
+    "SELECT COUNT(*) FROM routines WHERE frequency = 'A cada 3 dias'"
+  );
+  if (Number(legacyRoutine[0]?.values?.[0]?.[0] ?? 0) > 0) {
+    db.run("UPDATE routines SET frequency = 'Customizada' WHERE frequency = 'A cada 3 dias'");
+    changed = true;
   }
   return changed;
 }
@@ -733,6 +775,7 @@ export function readAllState(db: Database): AquaLogState {
         detail: String(r.detail ?? ''),
         notes: typeof r.notes === 'string' ? r.notes : undefined,
         status: r.status as RoutineRecord['status'],
+        startDate: typeof r.start_date === 'string' && r.start_date ? r.start_date : undefined,
         specificDates:
           typeof r.specific_dates_json === 'string'
             ? safeJsonParse<string[]>(r.specific_dates_json, [])
