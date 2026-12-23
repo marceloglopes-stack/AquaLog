@@ -1,10 +1,25 @@
 import { AquaLogState } from '../types/aqualog';
 
+import plantedImg from '../assets/images/tank_planted_180_1797995114165.jpg';
+import reefImg from '../assets/images/tank_reef_90_1797995119180.jpg';
+import blackwaterImg from '../assets/images/tank_blackwater_40_1797995115101.jpg';
+
 export const TANK_IMAGES = {
-  planted: '/src/assets/images/tank_planted_180_1797995114165.jpg',
-  reef: '/src/assets/images/tank_reef_90_1797995119180.jpg',
-  blackwater: '/src/assets/images/tank_blackwater_40_1797995115101.jpg',
+  planted: plantedImg,
+  reef: reefImg,
+  blackwater: blackwaterImg,
 };
+
+const LEGACY_TANK_IMAGE_MAP: Record<string, string> = {
+  '/src/assets/images/tank_planted_180_1797995114165.jpg': plantedImg,
+  '/src/assets/images/tank_reef_90_1797995119180.jpg': reefImg,
+  '/src/assets/images/tank_blackwater_40_1797995115101.jpg': blackwaterImg,
+};
+
+export function resolveAquariumImageUrl(url?: string): string | undefined {
+  if (!url) return url;
+  return LEGACY_TANK_IMAGE_MAP[url] ?? url;
+}
 
 export const INITIAL_STATE: AquaLogState = {
   aquariums: [

@@ -18,7 +18,7 @@ import {
   WaterTypeFilter,
   WeekdayShort,
 } from '../types/aqualog';
-import { INITIAL_STATE } from '../data/seedData';
+import { INITIAL_STATE, resolveAquariumImageUrl } from '../data/seedData';
 
 export const SQLITE_STORAGE_KEY = 'aqualog_sqlite_db_v1';
 const LEGACY_JSON_STORAGE_KEY = 'aqualog_state_v1';
@@ -29,7 +29,7 @@ let sqlInstancePromise: Promise<SqlJsStatic> | null = null;
 function getSqlInstance(): Promise<SqlJsStatic> {
   if (!sqlInstancePromise) {
     sqlInstancePromise = initSqlJs({
-      locateFile: () => '/sql-wasm.wasm',
+      locateFile: () => `${import.meta.env.BASE_URL}sql-wasm.wasm`,
     });
   }
   return sqlInstancePromise;
@@ -247,7 +247,10 @@ function normalizeState(raw: Partial<AquaLogState> & {
   inhabitants: InhabitantRecord[];
 }): AquaLogState {
   return {
-    aquariums: raw.aquariums,
+    aquariums: raw.aquariums.map((tank) => ({
+      ...tank,
+      imageUrl: resolveAquariumImageUrl(tank.imageUrl),
+    })),
     routines: raw.routines,
     measurements: raw.measurements,
     inhabitants: raw.inhabitants,
