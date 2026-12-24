@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Lock, Plus, Waves } from 'lucide-react';
 import { useAquaLog } from '../../context/AquaLogContext';
 import { MeasurementRecord, ParameterConfig } from '../../types/aqualog';
-import { isValueInRange, parseRangeBounds, TODAY_KEY } from '../../utils/format';
+import { getTodayKey, isValueInRange, parseRangeBounds } from '../../utils/format';
+import { getFieldBorderClass } from '../../utils/formStyles';
 import { BottomSheetModal } from '../BottomSheetModal';
 
 interface MeasurementModalProps {
@@ -28,7 +29,7 @@ export function MeasurementModal({
     useAquaLog();
 
   const [tankId, setTankId] = useState(initialTankId);
-  const [date, setDate] = useState(TODAY_KEY);
+  const [date, setDate] = useState(() => getTodayKey());
   const [time, setTime] = useState('10:30');
   const [notes, setNotes] = useState('');
   const [values, setValues] = useState<Record<string, string>>({});
@@ -85,7 +86,7 @@ export function MeasurementModal({
     } else {
       const nextTankId = initialTankId || state.aquariums[0]?.id || '';
       setTankId(nextTankId);
-      setDate(initialDate || TODAY_KEY);
+      setDate(initialDate || getTodayKey());
       setTime('15:20');
       setNotes('');
       populateDefaultsForTank(nextTankId);
@@ -232,11 +233,9 @@ export function MeasurementModal({
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
                 required
-                className={`w-full min-w-0 rounded-[14px] border px-3 py-2 font-mono text-[13px] text-light-on-surface tabular-nums focus:ring-1 ${
+                className={`w-full min-w-0 rounded-[14px] border bg-light-surface-container-lowest px-3 py-2 font-mono text-[13px] text-light-on-surface tabular-nums ${getFieldBorderClass(
                   dateInvalid
-                    ? 'border-light-error bg-light-error-container/20 ring-1 ring-light-error focus:border-light-error focus:ring-light-error'
-                    : 'bg-light-surface-container-lowest border-light-outline-variant focus:border-light-primary focus:ring-light-primary'
-                }`}
+                )}`}
               />
               {dateInvalid && (
                 <p className="text-[11px] font-medium text-light-error">
@@ -260,11 +259,9 @@ export function MeasurementModal({
                 value={time}
                 onChange={(e) => setTime(e.target.value)}
                 required
-                className={`w-full min-w-0 rounded-[14px] border px-3 py-2 font-mono text-[13px] text-light-on-surface tabular-nums focus:ring-1 ${
+                className={`w-full min-w-0 rounded-[14px] border bg-light-surface-container-lowest px-3 py-2 font-mono text-[13px] text-light-on-surface tabular-nums ${getFieldBorderClass(
                   timeInvalid
-                    ? 'border-light-error bg-light-error-container/20 ring-1 ring-light-error focus:border-light-error focus:ring-light-error'
-                    : 'bg-light-surface-container-lowest border-light-outline-variant focus:border-light-primary focus:ring-light-primary'
-                }`}
+                )}`}
               />
               {timeInvalid && (
                 <p className="text-[11px] font-medium text-light-error">
@@ -357,11 +354,9 @@ export function MeasurementModal({
                     value={customName}
                     onChange={(e) => setCustomName(e.target.value)}
                     placeholder="Ex: Ferro (Fe)"
-                    className={`w-full min-w-0 rounded-[10px] border px-2.5 py-1.5 text-[13px] text-light-on-surface focus:ring-1 ${
+                    className={`w-full min-w-0 rounded-[10px] border bg-light-surface-container-lowest px-2.5 py-1.5 text-[13px] text-light-on-surface ${getFieldBorderClass(
                       customNameInvalid
-                        ? 'border-light-error bg-light-error-container/20 ring-1 ring-light-error focus:border-light-error focus:ring-light-error'
-                        : 'border-light-outline-variant bg-light-surface-container-lowest focus:border-light-primary focus:ring-light-primary'
-                    }`}
+                    )}`}
                   />
                   {customNameInvalid && (
                     <p className="text-[11px] font-medium text-light-error">

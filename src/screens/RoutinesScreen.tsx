@@ -5,9 +5,10 @@ import { RoutineRecord } from '../types/aqualog';
 import {
   formatFullDayHeading,
   getRoutineStatusOnDate,
+  getTodayKey,
   isRoutineScheduledOnDate,
   MONTH_NAMES,
-  TODAY_KEY,
+  parseDateKey,
   toDateKey,
   WEEKDAY_MON_FIRST,
 } from '../utils/format';
@@ -18,10 +19,12 @@ import { MeasurementModal } from '../components/modals/MeasurementModal';
 export function RoutinesScreen() {
   const { state, toggleRoutineDoneOnDate } = useAquaLog();
 
+  const todayKey = getTodayKey();
+  const initialDate = parseDateKey(todayKey);
   const [tankFilter, setTankFilter] = useState<string>('all');
-  const [viewYear, setViewYear] = useState(2026);
-  const [viewMonth, setViewMonth] = useState(11); // December (0-indexed)
-  const [selectedDate, setSelectedDate] = useState(TODAY_KEY);
+  const [viewYear, setViewYear] = useState(() => initialDate.getFullYear());
+  const [viewMonth, setViewMonth] = useState(() => initialDate.getMonth());
+  const [selectedDate, setSelectedDate] = useState(todayKey);
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editingRoutine, setEditingRoutine] = useState<RoutineRecord | null>(null);
@@ -66,9 +69,11 @@ export function RoutinesScreen() {
   };
 
   const handleToday = () => {
-    setViewYear(2026);
-    setViewMonth(11);
-    setSelectedDate(TODAY_KEY);
+    const currentKey = getTodayKey();
+    const dt = parseDateKey(currentKey);
+    setViewYear(dt.getFullYear());
+    setViewMonth(dt.getMonth());
+    setSelectedDate(currentKey);
   };
 
   const openNewRoutine = () => {
@@ -199,7 +204,7 @@ export function RoutinesScreen() {
               const key = toDateKey(viewYear, viewMonth, day);
               const items = getRoutinesForDate(key);
               const isSelected = key === selectedDate;
-              const isToday = key === TODAY_KEY;
+              const isToday = key === todayKey;
 
               return (
                 <button

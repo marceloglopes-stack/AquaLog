@@ -19,13 +19,25 @@ type ViewMode =
   | { kind: 'security' }
   | { kind: 'registries' };
 
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
 function AquaLogApp() {
-  const { state, isReady, dbError, storageWarning, clearStorageWarning } = useAquaLog();
+  const {
+    state,
+    isReady,
+    dbError,
+    storageWarning,
+    clearStorageWarning,
+    recoverWithSeedDatabase,
+  } = useAquaLog();
   const [view, setView] = useState<ViewMode>({ kind: 'tab', tab: 'aquarios' });
   const [lastTab, setLastTab] = useState<NavTab>('aquarios');
   const [selectedTankId, setSelectedTankId] = useState<string>(
-    state.aquariums[0]?.id || 'plantado-180'
+    () => state.aquariums[0]?.id ?? ''
   );
+  const [confirmRecover, setConfirmRecover] = useState(false);
 
   useEffect(() => {
     if (
@@ -36,37 +48,20 @@ function AquaLogApp() {
     }
   }, [state.aquariums, selectedTankId]);
 
-  const navigateTab = (tab: NavTab) => {
-    setLastTab(tab);
-    window.scrollTo({ top: 0, behavior: 'auto' });
-    setView({ kind: 'tab', tab });
+  const navigate = (nextView: ViewMode) => {
+    if (nextView.kind === 'tab') {
+      setLastTab(nextView.tab);
+    } else if (view.kind === 'tab' && (nextView.kind === 'security' || nextView.kind === 'registries')) {
+      setLastTab(view.tab);
+    }
+    scrollToTop();
+    setView(nextView);
   };
 
+  const navigateTab = (tab: NavTab) => navigate({ kind: 'tab', tab });
   const openDetail = (tankId: string) => {
     setSelectedTankId(tankId);
-    window.scrollTo({ top: 0, behavior: 'auto' });
-    setView({ kind: 'detail', tankId });
-  };
-
-  const openNewAquarium = () => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
-    setView({ kind: 'new-aquarium' });
-  };
-
-  const openSecurity = () => {
-    if (view.kind === 'tab') {
-      setLastTab(view.tab);
-    }
-    window.scrollTo({ top: 0, behavior: 'auto' });
-    setView({ kind: 'security' });
-  };
-
-  const openRegistries = () => {
-    if (view.kind === 'tab') {
-      setLastTab(view.tab);
-    }
-    window.scrollTo({ top: 0, behavior: 'auto' });
-    setView({ kind: 'registries' });
+    navigate({ kind: 'detail', tankId });
   };
 
   if (!isReady) {
@@ -98,101 +93,104 @@ function AquaLogApp() {
             Erro ao iniciar banco local
           </h1>
           <p className="text-[13px] leading-[19px] text-light-on-surface-variant">{dbError}</p>
-          <button
-            type="button"
-            onClick={() => window.location.reload()}
-            className="mt-2 px-5 py-2.5 rounded-[14px] bg-light-primary text-light-on-primary text-[14px] font-medium hover:bg-light-primary-container transition-colors cursor-pointer"
-          >
-            Tentar novamente
-          </button>
+          <div className="mt-2 flex flex-col gap-2 w-full max-w-[260px]">
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="w-full px-5 py-2.5 rounded-[14px] bg-light-primary text-light-on-primary text-[14px] font-medium hover:bg-light-primary-container transition-colors cursor-pointer"
+            >
+              Tentar novamente
+            </button>
+            {!confirmRecover ? (
+              <button
+                type="button"
+                onClick={() => setConfirmRecover(true)}
+                className="w-full px-5 py-2.5 rounded-[14px] bg-light-surface-container text-light-on-surface text-[13px] font-medium hover:bg-light-surface-container-high transition-colors cursor-pointer"
+              >
+                Restaurar dados iniciais
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  void recoverWithSeedDatabase();
+                }}
+                className="w-full px-5 py-2.5 rounded-[14px] bg-light-error text-light-on-error text-[13px] font-medium hover:opacity-90 transition-opacity cursor-pointer"
+              >
+                Confirmar restauração
+              </button>
+            )}
+          </div>
         </div>
       </div>
     );
   }
 
-  const storageBanner = storageWarning ? (
-    <div className="fixed top-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[406px] z-[70] rounded-[14px] bg-warning-container border border-warning text-on-warning-container px-3.5 py-2.5 shadow-md flex items-start gap-2.5">
-      <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
-      <span className="text-[12px] leading-[17px] font-medium flex-1">{storageWarning}</span>
-      <button
-        type="button"
-        onClick={clearStorageWarning}
-        aria-label="Fechar aviso"
-        className="shrink-0 p-0.5 rounded-full hover:bg-black/10 transition-colors cursor-pointer"
-      >
-        <X className="w-4 h-4" />
-      </button>
-    </div>
-  ) : null;
-
-  if (view.kind === 'new-aquarium') {
-    return (
-      <>
-        {storageBanner}
-        <NewAquariumScreen
-          onBack={() => navigateTab('aquarios')}
-          onCreated={(newTankId) => {
-            setSelectedTankId(newTankId);
-            navigateTab('aquarios');
-          }}
-        />
-        <OfflineIndicator />
-      </>
-    );
-  }
-
-  if (view.kind === 'detail') {
-    return (
-      <>
-        {storageBanner}
-        <TankDetailScreen tankId={view.tankId} onBack={() => navigateTab('aquarios')} />
-        <OfflineIndicator />
-      </>
-    );
-  }
-
-  if (view.kind === 'security') {
-    return (
-      <>
-        {storageBanner}
-        <SecurityScreen onBack={() => navigateTab(lastTab)} />
-        <OfflineIndicator />
-      </>
-    );
-  }
-
-  if (view.kind === 'registries') {
-    return (
-      <>
-        {storageBanner}
-        <RegistriesScreen onBack={() => navigateTab(lastTab)} />
-        <OfflineIndicator />
-      </>
-    );
-  }
+  const renderScreen = () => {
+    switch (view.kind) {
+      case 'new-aquarium':
+        return (
+          <NewAquariumScreen
+            onBack={() => navigateTab('aquarios')}
+            onCreated={(newTankId) => {
+              setSelectedTankId(newTankId);
+              navigateTab('aquarios');
+            }}
+          />
+        );
+      case 'detail':
+        return (
+          <TankDetailScreen tankId={view.tankId} onBack={() => navigateTab('aquarios')} />
+        );
+      case 'security':
+        return <SecurityScreen onBack={() => navigateTab(lastTab)} />;
+      case 'registries':
+        return <RegistriesScreen onBack={() => navigateTab(lastTab)} />;
+      default:
+        return (
+          <AppShell
+            activeTab={view.tab}
+            tankCount={state.aquariums.length}
+            onSelectTab={navigateTab}
+            onOpenSecurity={() => navigate({ kind: 'security' })}
+            onOpenRegistries={() => navigate({ kind: 'registries' })}
+          >
+            {view.tab === 'aquarios' && (
+              <GalleryScreen
+                selectedTankId={selectedTankId}
+                onSelectTank={setSelectedTankId}
+                onOpenTankDetail={openDetail}
+                onOpenNewAquarium={() => navigate({ kind: 'new-aquarium' })}
+              />
+            )}
+            {view.tab === 'rotinas' && <RoutinesScreen />}
+            {view.tab === 'parametros' && (
+              <ParametersScreen initialTankId={selectedTankId || undefined} />
+            )}
+          </AppShell>
+        );
+    }
+  };
 
   return (
     <>
-      {storageBanner}
-      <AppShell
-        activeTab={view.tab}
-        tankCount={state.aquariums.length}
-        onSelectTab={navigateTab}
-        onOpenSecurity={openSecurity}
-        onOpenRegistries={openRegistries}
-      >
-        {view.tab === 'aquarios' && (
-          <GalleryScreen
-            selectedTankId={selectedTankId}
-            onSelectTank={setSelectedTankId}
-            onOpenTankDetail={openDetail}
-            onOpenNewAquarium={openNewAquarium}
-          />
-        )}
-        {view.tab === 'rotinas' && <RoutinesScreen />}
-        {view.tab === 'parametros' && <ParametersScreen initialTankId="reef-90" />}
-      </AppShell>
-
+      {storageWarning && (
+        <div className="fixed top-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[406px] z-[70] rounded-[14px] bg-warning-container border border-warning text-on-warning-container px-3.5 py-2.5 shadow-md flex items-start gap-2.5">
+          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+          <span className="text-[12px] leading-[17px] font-medium flex-1">
+            {storageWarning}
+          </span>
+          <button
+            type="button"
+            onClick={clearStorageWarning}
+            aria-label="Fechar aviso"
+            className="shrink-0 p-0.5 rounded-full hover:bg-black/10 transition-colors cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+      {renderScreen()}
       <OfflineIndicator />
     </>
   );

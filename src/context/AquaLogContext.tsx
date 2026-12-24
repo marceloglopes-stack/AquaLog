@@ -1,4 +1,12 @@
-import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import type { Database } from 'sql.js';
 import {
   AquaLogState,
@@ -17,7 +25,10 @@ import {
   UnitRecord,
 } from '../types/aqualog';
 import { INITIAL_STATE } from '../data/seedData';
-import { TODAY_KEY } from '../utils/format';
+import { getTodayKey } from '../utils/date';
+import { triggerBlobDownload } from '../utils/download';
+import { makeId } from '../utils/id';
+import { isRoutineDoneOnDate } from '../utils/routineSchedule';
 import {
   createDatabaseFromSqliteBytes,
   dbAddAquarium,
@@ -33,6 +44,8 @@ import {
   dbDeleteRoutineTemplate,
   dbDeleteTankStyle,
   dbDeleteUnit,
+  dbGetAquariumById,
+  dbGetRoutineById,
   dbUpdateAquarium,
   dbUpdateAquariumParameters,
   dbUpdateInhabitant,
@@ -50,6 +63,7 @@ import {
   inspectBackupFile,
   readAllState,
   resetDatabaseToSeed,
+  resetLocalStorageAndInitSeed,
   saveDatabaseToLocalStorage,
   writeAllState,
 } from '../db/sqliteDb';
@@ -85,19 +99,16 @@ interface AquaLogContextValue {
   deleteRoutineCategory: (id: string) => void;
   saveRoutineTemplate: (item: Omit<RoutineTemplateRecord, 'id'> & { id?: string }) => void;
   deleteRoutineTemplate: (id: string) => void;
-  // Backup / Restore
+  // Backup / Restore / Recovery
   exportBackup: (format: BackupFormat) => { fileName: string; sizeBytes: number };
   inspectBackup: (file: File) => Promise<BackupInspection>;
   restoreBackup: (inspection: BackupInspection) => Promise<void>;
   resetDemoData: () => void;
+  recoverWithSeedDatabase: () => Promise<void>;
   clearStorageWarning: () => void;
 }
 
 const AquaLogContext = createContext<AquaLogContextValue | null>(null);
-
-function makeId(prefix: string): string {
-  return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-}
 
 function formatBackupTimestamp(): string {
   const now = new Date();
@@ -148,24 +159,33 @@ export function AquaLogProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  const commitDbChanges = useCallback((mutate: (db: Database) => void) => {
-    const db = dbRef.current;
-    if (!db) return;
-    mutate(db);
+  const applyDatabaseSnapshot = useCallback((db: Database, throwOnStorageError = false) => {
     const nextState = readAllState(db);
     setState(nextState);
+    let savedSizeBytes: number | undefined;
     try {
-      saveDatabaseToLocalStorage(db);
+      savedSizeBytes = saveDatabaseToLocalStorage(db).sizeBytes;
       setStorageWarning(null);
     } catch (err) {
+      if (throwOnStorageError) throw err;
       setStorageWarning(
         err instanceof Error
           ? err.message
-          : 'Não foi possível salvar os dados no localStorage.'
+          : 'Não foi possível salvar os dados no armazenamento local.'
       );
     }
-    setDbStats(getDatabaseStats(db, nextState));
+    setDbStats(getDatabaseStats(db, nextState, savedSizeBytes));
   }, []);
+
+  const commitDbChanges = useCallback(
+    (mutate: (db: Database) => void) => {
+      const db = dbRef.current;
+      if (!db) return;
+      mutate(db);
+      applyDatabaseSnapshot(db, false);
+    },
+    [applyDatabaseSnapshot]
+  );
 
   const addAquarium = useCallback(
     (aquarium: Aquarium) => commitDbChanges((db) => dbAddAquarium(db, aquarium)),
@@ -202,22 +222,19 @@ export function AquaLogProvider({ children }: { children: React.ReactNode }) {
   );
 
   const toggleRoutineDoneOnDate = useCallback(
-    (routineId: string, dateKey: string = TODAY_KEY) => {
+    (routineId: string, dateKey: string = getTodayKey()) => {
+      const todayKey = getTodayKey();
       commitDbChanges((db) => {
-        const current = readAllState(db).routines.find((r) => r.id === routineId);
+        const current = dbGetRoutineById(db, routineId);
         if (!current) return;
         const completed = new Set(current.completedDates || []);
-        const currentlyDone =
-          completed.has(dateKey) ||
-          (current.status === 'done' &&
-            (!current.completedDates || current.completedDates.length === 0) &&
-            dateKey <= TODAY_KEY);
+        const currentlyDone = isRoutineDoneOnDate(current, dateKey, todayKey);
 
         const updated: RoutineRecord = currentlyDone
           ? {
               ...current,
               status:
-                dateKey === TODAY_KEY
+                dateKey === todayKey
                   ? 'pending'
                   : current.status === 'done'
                   ? 'pending'
@@ -226,7 +243,7 @@ export function AquaLogProvider({ children }: { children: React.ReactNode }) {
             }
           : {
               ...current,
-              status: dateKey === TODAY_KEY ? 'done' : current.status,
+              status: dateKey === todayKey ? 'done' : current.status,
               completedDates: [...Array.from(completed), dateKey],
             };
 
@@ -259,7 +276,7 @@ export function AquaLogProvider({ children }: { children: React.ReactNode }) {
   const addCustomParameter = useCallback(
     (tankId: string, param: ParameterConfig) => {
       commitDbChanges((db) => {
-        const tank = readAllState(db).aquariums.find((t) => t.id === tankId);
+        const tank = dbGetAquariumById(db, tankId);
         if (!tank) return;
         const exists = tank.parameters.some(
           (p) => p.name.toLowerCase() === param.name.toLowerCase()
@@ -384,15 +401,7 @@ export function AquaLogProvider({ children }: { children: React.ReactNode }) {
         fileName = `aqualog-backup-${stamp}.json`;
       }
 
-      const url = URL.createObjectURL(blob);
-      const anchor = document.createElement('a');
-      anchor.href = url;
-      anchor.download = fileName;
-      document.body.appendChild(anchor);
-      anchor.click();
-      document.body.removeChild(anchor);
-      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-
+      triggerBlobDownload(blob, fileName);
       return { fileName, sizeBytes: blob.size };
     },
     []
@@ -400,81 +409,122 @@ export function AquaLogProvider({ children }: { children: React.ReactNode }) {
 
   const inspectBackup = useCallback((file: File) => inspectBackupFile(file), []);
 
-  const restoreBackup = useCallback(async (inspection: BackupInspection) => {
-    if (inspection.format === 'sqlite' && inspection.rawSqliteBytes) {
-      const nextDb = await createDatabaseFromSqliteBytes(inspection.rawSqliteBytes);
-      const prevDb = dbRef.current;
-      dbRef.current = nextDb;
-      prevDb?.close();
+  const restoreBackup = useCallback(
+    async (inspection: BackupInspection) => {
+      if (inspection.format === 'sqlite' && inspection.rawSqliteBytes) {
+        const nextDb = await createDatabaseFromSqliteBytes(inspection.rawSqliteBytes);
+        const prevDb = dbRef.current;
+        dbRef.current = nextDb;
+        prevDb?.close();
+        applyDatabaseSnapshot(nextDb, true);
+        return;
+      }
 
-      const nextState = readAllState(nextDb);
-      setState(nextState);
-      saveDatabaseToLocalStorage(nextDb);
-      setStorageWarning(null);
-      setDbStats(getDatabaseStats(nextDb, nextState));
-      return;
-    }
-
-    const db = dbRef.current;
-    if (!db) {
-      throw new Error('O banco SQLite ainda não está pronto para restauração.');
-    }
-    writeAllState(db, inspection.state);
-    const nextState = readAllState(db);
-    setState(nextState);
-    saveDatabaseToLocalStorage(db);
-    setStorageWarning(null);
-    setDbStats(getDatabaseStats(db, nextState));
-  }, []);
+      const db = dbRef.current;
+      if (!db) {
+        throw new Error('O banco SQLite ainda não está pronto para restauração.');
+      }
+      writeAllState(db, inspection.state);
+      applyDatabaseSnapshot(db, true);
+    },
+    [applyDatabaseSnapshot]
+  );
 
   const resetDemoData = useCallback(() => {
     commitDbChanges((db) => resetDatabaseToSeed(db));
   }, [commitDbChanges]);
 
+  const recoverWithSeedDatabase = useCallback(async () => {
+    const { db, state: loadedState, stats } = await resetLocalStorageAndInitSeed();
+    dbRef.current?.close();
+    dbRef.current = db;
+    setState(loadedState);
+    setDbStats(stats);
+    setStorageWarning(null);
+    setDbError(null);
+    setIsReady(true);
+  }, []);
+
   const clearStorageWarning = useCallback(() => setStorageWarning(null), []);
 
-  return (
-    <AquaLogContext.Provider
-      value={{
-        state,
-        isReady,
-        dbError,
-        storageWarning,
-        dbStats,
-        addAquarium,
-        updateAquarium,
-        deleteAquarium,
-        addRoutine,
-        updateRoutine,
-        deleteRoutine,
-        toggleRoutineDoneOnDate,
-        addMeasurement,
-        updateMeasurement,
-        deleteMeasurement,
-        addCustomParameter,
-        addInhabitant,
-        updateInhabitant,
-        deleteInhabitant,
-        saveTankStyle,
-        deleteTankStyle,
-        saveParameterTemplate,
-        deleteParameterTemplate,
-        saveUnit,
-        deleteUnit,
-        saveRoutineCategory,
-        deleteRoutineCategory,
-        saveRoutineTemplate,
-        deleteRoutineTemplate,
-        exportBackup,
-        inspectBackup,
-        restoreBackup,
-        resetDemoData,
-        clearStorageWarning,
-      }}
-    >
-      {children}
-    </AquaLogContext.Provider>
+  const value = useMemo<AquaLogContextValue>(
+    () => ({
+      state,
+      isReady,
+      dbError,
+      storageWarning,
+      dbStats,
+      addAquarium,
+      updateAquarium,
+      deleteAquarium,
+      addRoutine,
+      updateRoutine,
+      deleteRoutine,
+      toggleRoutineDoneOnDate,
+      addMeasurement,
+      updateMeasurement,
+      deleteMeasurement,
+      addCustomParameter,
+      addInhabitant,
+      updateInhabitant,
+      deleteInhabitant,
+      saveTankStyle,
+      deleteTankStyle,
+      saveParameterTemplate,
+      deleteParameterTemplate,
+      saveUnit,
+      deleteUnit,
+      saveRoutineCategory,
+      deleteRoutineCategory,
+      saveRoutineTemplate,
+      deleteRoutineTemplate,
+      exportBackup,
+      inspectBackup,
+      restoreBackup,
+      resetDemoData,
+      recoverWithSeedDatabase,
+      clearStorageWarning,
+    }),
+    [
+      state,
+      isReady,
+      dbError,
+      storageWarning,
+      dbStats,
+      addAquarium,
+      updateAquarium,
+      deleteAquarium,
+      addRoutine,
+      updateRoutine,
+      deleteRoutine,
+      toggleRoutineDoneOnDate,
+      addMeasurement,
+      updateMeasurement,
+      deleteMeasurement,
+      addCustomParameter,
+      addInhabitant,
+      updateInhabitant,
+      deleteInhabitant,
+      saveTankStyle,
+      deleteTankStyle,
+      saveParameterTemplate,
+      deleteParameterTemplate,
+      saveUnit,
+      deleteUnit,
+      saveRoutineCategory,
+      deleteRoutineCategory,
+      saveRoutineTemplate,
+      deleteRoutineTemplate,
+      exportBackup,
+      inspectBackup,
+      restoreBackup,
+      resetDemoData,
+      recoverWithSeedDatabase,
+      clearStorageWarning,
+    ]
   );
+
+  return <AquaLogContext.Provider value={value}>{children}</AquaLogContext.Provider>;
 }
 
 export function useAquaLog(): AquaLogContextValue {

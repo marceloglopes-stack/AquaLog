@@ -10,12 +10,13 @@ import {
 import {
   formatShortDate,
   getRoutineEffectiveStartDate,
+  getTodayKey,
   getUpcomingRoutineDates,
   parseDateKey,
-  TODAY_KEY,
   WEEKDAY_LABELS,
   WEEKDAY_MON_FIRST,
 } from '../../utils/format';
+import { getFieldBorderClass } from '../../utils/formStyles';
 import { BottomSheetModal } from '../BottomSheetModal';
 
 interface RoutineModalProps {
@@ -37,7 +38,7 @@ export function RoutineModal({
   open,
   defaultTankId,
   lockTank = false,
-  defaultDateKey = TODAY_KEY,
+  defaultDateKey = getTodayKey(),
   editingRoutine = null,
   onClose,
 }: RoutineModalProps) {
@@ -175,7 +176,7 @@ export function RoutineModal({
       : [fallbackDay];
     const status = isDone
       ? 'done'
-      : effectiveStart > TODAY_KEY
+      : effectiveStart > getTodayKey()
       ? 'scheduled'
       : 'pending';
 
@@ -332,11 +333,9 @@ export function RoutineModal({
               placeholder={
                 isSaltwater ? 'Ex: TPA 15% com água RO/DI' : 'Ex: Fertilização Potássio 10 ml'
               }
-              className={`w-full rounded-[14px] border px-3 py-2.5 text-[14px] text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-1 ${
+              className={`w-full rounded-[14px] border bg-light-surface-container-lowest px-3 py-2.5 text-[14px] text-light-on-surface placeholder:text-light-on-surface-variant ${getFieldBorderClass(
                 titleInvalid
-                  ? 'border-light-error bg-light-error-container/20 ring-1 ring-light-error focus:border-light-error focus:ring-light-error'
-                  : 'bg-light-surface-container-lowest border-light-outline-variant focus:border-light-primary focus:ring-light-primary'
-              }`}
+              )}`}
             />
             {titleInvalid && (
               <p className="text-[12px] font-medium text-light-error">
@@ -406,11 +405,9 @@ export function RoutineModal({
                 aria-invalid={startDateInvalid}
                 value={startDate}
                 onChange={(e) => handleStartDateChange(e.target.value)}
-                className={`w-full min-w-0 rounded-[14px] border px-3 py-2 font-mono text-[13px] text-light-on-surface tabular-nums focus:ring-1 ${
+                className={`w-full min-w-0 rounded-[14px] border bg-light-surface-container-lowest px-3 py-2 font-mono text-[13px] text-light-on-surface tabular-nums ${getFieldBorderClass(
                   startDateInvalid
-                    ? 'border-light-error bg-light-error-container/20 ring-1 ring-light-error focus:border-light-error focus:ring-light-error'
-                    : 'bg-light-surface-container-lowest border-light-outline-variant focus:border-light-primary focus:ring-light-primary'
-                }`}
+                )}`}
               />
               {startDateInvalid && (
                 <p className="text-[11px] font-medium text-light-error">

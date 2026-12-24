@@ -1,10 +1,11 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ArrowLeft, Bell, Camera, Crop, Leaf, SlidersHorizontal, Trash2, Waves } from 'lucide-react';
 import { useAquaLog } from '../context/AquaLogContext';
 import { TANK_IMAGES } from '../data/seedData';
 import { Aquarium, ParameterConfig, WaterType } from '../types/aqualog';
-import { formatSetupDateShort, parseRangeBounds, TODAY_KEY } from '../utils/format';
-import { processTankImageFile } from '../utils/image';
+import { formatSetupDateShort, getTodayKey, parseRangeBounds } from '../utils/format';
+import { getFieldBorderClass } from '../utils/formStyles';
+import { useTankPhotoEditor } from '../hooks/useTankPhotoEditor';
 import { PhotoEditorModal } from '../components/modals/PhotoEditorModal';
 
 interface NewAquariumScreenProps {
@@ -14,13 +15,8 @@ interface NewAquariumScreenProps {
 
 export function NewAquariumScreen({ onBack, onCreated }: NewAquariumScreenProps) {
   const { state, addAquarium } = useAquaLog();
-  const fileRef = useRef<HTMLInputElement | null>(null);
+  const photo = useTankPhotoEditor();
 
-  const [photoPreview, setPhotoPreview] = useState<string | undefined>(undefined);
-  const [photoEditorSource, setPhotoEditorSource] = useState<string | undefined>(undefined);
-  const [photoEditorOpen, setPhotoEditorOpen] = useState(false);
-  const [isProcessingPhoto, setIsProcessingPhoto] = useState(false);
-  const [photoError, setPhotoError] = useState('');
   const [name, setName] = useState('');
   const [waterType, setWaterType] = useState<WaterType>('freshwater');
 
@@ -34,7 +30,7 @@ export function NewAquariumScreen({ onBack, onCreated }: NewAquariumScreenProps)
       state.tankStyles.find((s) => s.waterType === 'freshwater')?.value || 'plantado'
   );
   const [volume, setVolume] = useState('120');
-  const [setupDate, setSetupDate] = useState(TODAY_KEY);
+  const [setupDate, setSetupDate] = useState(() => getTodayKey());
   const [showAdvanced, setShowAdvanced] = useState(true);
   const [alertOutOfRange, setAlertOutOfRange] = useState(true);
   const [submitted, setSubmitted] = useState(false);
@@ -60,33 +56,6 @@ export function NewAquariumScreen({ onBack, onCreated }: NewAquariumScreenProps)
     setWaterType(next);
     const firstStyle = state.tankStyles.find((s) => s.waterType === next);
     setSubtype(firstStyle?.value || (next === 'saltwater' ? 'nano-reef' : 'plantado'));
-  };
-
-  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    e.target.value = '';
-    if (!file) return;
-    setIsProcessingPhoto(true);
-    setPhotoError('');
-    try {
-      const { sourceUrl, previewUrl } = await processTankImageFile(file);
-      setPhotoEditorSource(sourceUrl);
-      setPhotoPreview(previewUrl);
-    } catch (err) {
-      setPhotoError(
-        err instanceof Error
-          ? err.message
-          : 'Não foi possível carregar a foto selecionada.'
-      );
-    } finally {
-      setIsProcessingPhoto(false);
-    }
-  };
-
-  const handleRemovePhoto = () => {
-    setPhotoPreview(undefined);
-    setPhotoEditorSource(undefined);
-    setPhotoError('');
   };
 
   const handleResetParams = () => {
@@ -176,7 +145,7 @@ export function NewAquariumScreen({ onBack, onCreated }: NewAquariumScreenProps)
       volumeLiters: volNum,
       setupDate,
       setupDateShort: formatSetupDateShort(setupDate),
-      imageUrl: photoPreview || fallbackPhoto,
+      imageUrl: photo.photoPreview || fallbackPhoto,
       subtitle: `${isSalt ? 'Água salgada' : 'Água doce'} • ${volNum} L`,
       nextRoutineHint: 'Próxima rotina: Configurar manutenção',
       statusLabel: 'Estável',
@@ -242,13 +211,13 @@ export function NewAquariumScreen({ onBack, onCreated }: NewAquariumScreenProps)
             <span className="text-[14px] font-medium text-light-on-surface">Foto de capa</span>
             <button
               type="button"
-              onClick={() => fileRef.current?.click()}
+              onClick={photo.openFilePicker}
               className="w-full aspect-video rounded-[20px] border border-dashed border-light-outline-variant bg-light-surface-container-lowest flex flex-col items-center justify-center gap-2 cursor-pointer transition-colors hover:border-light-primary hover:bg-light-surface-container-low overflow-hidden relative"
             >
-              {photoPreview ? (
+              {photo.photoPreview ? (
                 <img
-                  key={photoPreview}
-                  src={photoPreview}
+                  key={photo.photoPreview}
+                  src={photo.photoPreview}
                   alt="Prévia da foto do aquário"
                   className="w-full h-full object-cover"
                 />
@@ -265,25 +234,25 @@ export function NewAquariumScreen({ onBack, onCreated }: NewAquariumScreenProps)
                   </span>
                 </div>
               )}
-              {isProcessingPhoto && (
+              {photo.isProcessingPhoto && (
                 <div className="absolute inset-0 bg-light-on-surface/50 flex items-center justify-center text-[13px] font-medium text-white">
                   Processando imagem...
                 </div>
               )}
             </button>
             <input
-              ref={fileRef}
+              ref={photo.fileRef}
               type="file"
               accept="image/*"
-              onChange={handleFileChange}
+              onChange={photo.handleFileChange}
               className="hidden"
             />
-            {photoPreview && (
+            {photo.photoPreview && (
               <div className="flex flex-wrap items-center gap-2 pt-0.5">
                 <button
                   type="button"
-                  disabled={isProcessingPhoto}
-                  onClick={() => fileRef.current?.click()}
+                  disabled={photo.isProcessingPhoto}
+                  onClick={photo.openFilePicker}
                   className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-[12px] bg-light-secondary-container text-light-on-secondary-container text-[12px] font-medium hover:bg-light-surface-variant transition-colors whitespace-nowrap disabled:opacity-50 cursor-pointer"
                 >
                   <Camera className="w-3.5 h-3.5" />
@@ -291,8 +260,8 @@ export function NewAquariumScreen({ onBack, onCreated }: NewAquariumScreenProps)
                 </button>
                 <button
                   type="button"
-                  disabled={isProcessingPhoto}
-                  onClick={() => setPhotoEditorOpen(true)}
+                  disabled={photo.isProcessingPhoto}
+                  onClick={photo.openPhotoEditor}
                   className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-[12px] border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-[12px] font-medium hover:bg-light-surface-container-low transition-colors whitespace-nowrap disabled:opacity-50 cursor-pointer"
                 >
                   <Crop className="w-3.5 h-3.5" />
@@ -300,8 +269,8 @@ export function NewAquariumScreen({ onBack, onCreated }: NewAquariumScreenProps)
                 </button>
                 <button
                   type="button"
-                  disabled={isProcessingPhoto}
-                  onClick={handleRemovePhoto}
+                  disabled={photo.isProcessingPhoto}
+                  onClick={photo.handleClearPhoto}
                   className="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-[12px] text-light-tertiary text-[12px] font-medium hover:bg-light-error-container/30 transition-colors whitespace-nowrap disabled:opacity-50 cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -309,8 +278,8 @@ export function NewAquariumScreen({ onBack, onCreated }: NewAquariumScreenProps)
                 </button>
               </div>
             )}
-            {photoError && (
-              <p className="text-[12px] font-medium text-light-error">{photoError}</p>
+            {photo.photoError && (
+              <p className="text-[12px] font-medium text-light-error">{photo.photoError}</p>
             )}
           </section>
 
@@ -340,11 +309,9 @@ export function NewAquariumScreen({ onBack, onCreated }: NewAquariumScreenProps)
                   if (error) setError('');
                 }}
                 placeholder="Ex: Plantado Sala 120L"
-                className={`w-full rounded-[14px] border px-4 py-3 text-[15px] text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-1 ${
+                className={`w-full rounded-[14px] border bg-light-surface-container-lowest px-4 py-3 text-[15px] text-light-on-surface placeholder:text-light-on-surface-variant ${getFieldBorderClass(
                   nameInvalid
-                    ? 'border-light-error bg-light-error-container/20 ring-1 ring-light-error focus:border-light-error focus:ring-light-error'
-                    : 'bg-light-surface-container-lowest border-light-outline-variant focus:border-light-primary focus:ring-light-primary'
-                }`}
+                )}`}
               />
               {nameInvalid && (
                 <p className="text-[12px] font-medium text-light-error">
@@ -425,11 +392,9 @@ export function NewAquariumScreen({ onBack, onCreated }: NewAquariumScreenProps)
                     setVolume(e.target.value);
                     if (error) setError('');
                   }}
-                  className={`w-full min-w-0 rounded-[14px] border px-4 py-3 font-mono text-[15px] font-semibold text-light-on-surface tabular-nums focus:ring-1 ${
+                  className={`w-full min-w-0 rounded-[14px] border bg-light-surface-container-lowest px-4 py-3 font-mono text-[15px] font-semibold text-light-on-surface tabular-nums ${getFieldBorderClass(
                     volumeInvalid
-                      ? 'border-light-error bg-light-error-container/20 ring-1 ring-light-error focus:border-light-error focus:ring-light-error'
-                      : 'bg-light-surface-container-lowest border-light-outline-variant focus:border-light-primary focus:ring-light-primary'
-                  }`}
+                  )}`}
                 />
                 {volumeInvalid && (
                   <p className="text-[12px] font-medium text-light-error">
@@ -456,11 +421,9 @@ export function NewAquariumScreen({ onBack, onCreated }: NewAquariumScreenProps)
                     setSetupDate(e.target.value);
                     if (error) setError('');
                   }}
-                  className={`w-full min-w-0 rounded-[14px] border px-3 py-3 text-[13px] text-light-on-surface tabular-nums focus:ring-1 ${
+                  className={`w-full min-w-0 rounded-[14px] border bg-light-surface-container-lowest px-3 py-3 text-[13px] text-light-on-surface tabular-nums ${getFieldBorderClass(
                     dateInvalid
-                      ? 'border-light-error bg-light-error-container/20 ring-1 ring-light-error focus:border-light-error focus:ring-light-error'
-                      : 'bg-light-surface-container-lowest border-light-outline-variant focus:border-light-primary focus:ring-light-primary'
-                  }`}
+                  )}`}
                 />
                 {dateInvalid && (
                   <p className="text-[12px] font-medium text-light-error">
@@ -562,7 +525,7 @@ export function NewAquariumScreen({ onBack, onCreated }: NewAquariumScreenProps)
             <button
               type="submit"
               form="new-aquarium-form"
-              disabled={isProcessingPhoto}
+              disabled={photo.isProcessingPhoto}
               className="w-full inline-flex items-center justify-center px-5 py-3 rounded-[14px] bg-light-primary text-light-on-primary text-[14px] font-medium hover:bg-light-primary-container transition-colors disabled:opacity-50 cursor-pointer"
             >
               Adicionar aquário
@@ -572,13 +535,10 @@ export function NewAquariumScreen({ onBack, onCreated }: NewAquariumScreenProps)
       </div>
 
       <PhotoEditorModal
-        open={photoEditorOpen}
-        imageSrc={photoEditorSource || photoPreview}
-        onClose={() => setPhotoEditorOpen(false)}
-        onApply={(croppedDataUrl) => {
-          setPhotoPreview(croppedDataUrl);
-          setPhotoError('');
-        }}
+        open={photo.photoEditorOpen}
+        imageSrc={photo.photoEditorSource || photo.photoPreview}
+        onClose={photo.closePhotoEditor}
+        onApply={photo.handlePhotoSaved}
       />
     </div>
   );

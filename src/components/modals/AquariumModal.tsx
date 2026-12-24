@@ -4,7 +4,8 @@ import { useAquaLog } from '../../context/AquaLogContext';
 import { Aquarium, TankSpec, WaterType } from '../../types/aqualog';
 import { TANK_IMAGES } from '../../data/seedData';
 import { computeAquariumStatus, formatSetupDateShort } from '../../utils/format';
-import { processTankImageFile } from '../../utils/image';
+import { getFieldBorderClass } from '../../utils/formStyles';
+import { useTankPhotoEditor } from '../../hooks/useTankPhotoEditor';
 import { BottomSheetModal } from '../BottomSheetModal';
 import { TankImage } from '../TankImage';
 import { PhotoEditorModal } from './PhotoEditorModal';
@@ -23,20 +24,14 @@ export function AquariumModal({
   onDeleted,
 }: AquariumModalProps) {
   const { state, updateAquarium, deleteAquarium } = useAquaLog();
-  const fileRef = useRef<HTMLInputElement | null>(null);
+  const photo = useTankPhotoEditor(aquarium.imageUrl);
+  const { resetPhoto } = photo;
 
   const [name, setName] = useState(aquarium.name);
   const [waterType, setWaterType] = useState<WaterType>(aquarium.waterType);
   const [subtype, setSubtype] = useState(aquarium.subtype);
   const [volume, setVolume] = useState(String(aquarium.volumeLiters));
   const [setupDate, setSetupDate] = useState(aquarium.setupDate);
-  const [photoPreview, setPhotoPreview] = useState<string | undefined>(aquarium.imageUrl);
-  const [photoEditorSource, setPhotoEditorSource] = useState<string | undefined>(
-    aquarium.imageUrl
-  );
-  const [photoEditorOpen, setPhotoEditorOpen] = useState(false);
-  const [isProcessingPhoto, setIsProcessingPhoto] = useState(false);
-  const [photoError, setPhotoError] = useState('');
   const [specs, setSpecs] = useState<TankSpec[]>(aquarium.keySpecs);
   const [alertOutOfRange, setAlertOutOfRange] = useState(aquarium.alertOutOfRange);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -59,17 +54,13 @@ export function AquariumModal({
     setSubtype(aquarium.subtype);
     setVolume(String(aquarium.volumeLiters));
     setSetupDate(aquarium.setupDate);
-    setPhotoPreview(aquarium.imageUrl);
-    setPhotoEditorSource(aquarium.imageUrl);
-    setPhotoEditorOpen(false);
-    setIsProcessingPhoto(false);
-    setPhotoError('');
+    resetPhoto(aquarium.imageUrl);
     setSpecs(aquarium.keySpecs);
     setAlertOutOfRange(aquarium.alertOutOfRange);
     setConfirmDelete(false);
     setSubmitted(false);
     setError('');
-  }, [open, aquarium]);
+  }, [open, aquarium, resetPhoto]);
 
   const computedStatus = useMemo(
     () =>
@@ -96,27 +87,6 @@ export function AquariumModal({
     }
   };
 
-  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    e.target.value = '';
-    if (!file) return;
-    setIsProcessingPhoto(true);
-    setPhotoError('');
-    try {
-      const { sourceUrl, previewUrl } = await processTankImageFile(file);
-      setPhotoEditorSource(sourceUrl);
-      setPhotoPreview(previewUrl);
-    } catch (err) {
-      setPhotoError(
-        err instanceof Error
-          ? err.message
-          : 'Não foi possível carregar a foto selecionada.'
-      );
-    } finally {
-      setIsProcessingPhoto(false);
-    }
-  };
-
   const fallbackPhotoForCurrent =
     waterType === 'saltwater'
       ? TANK_IMAGES.reef
@@ -125,15 +95,13 @@ export function AquariumModal({
       : TANK_IMAGES.planted;
 
   const isCustomPhoto =
-    Boolean(photoPreview) &&
-    photoPreview !== TANK_IMAGES.planted &&
-    photoPreview !== TANK_IMAGES.reef &&
-    photoPreview !== TANK_IMAGES.blackwater;
+    Boolean(photo.photoPreview) &&
+    photo.photoPreview !== TANK_IMAGES.planted &&
+    photo.photoPreview !== TANK_IMAGES.reef &&
+    photo.photoPreview !== TANK_IMAGES.blackwater;
 
   const handleResetPhoto = () => {
-    setPhotoPreview(fallbackPhotoForCurrent);
-    setPhotoEditorSource(fallbackPhotoForCurrent);
-    setPhotoError('');
+    photo.resetPhoto(fallbackPhotoForCurrent);
   };
 
   const handleSpecValueChange = (idx: number, nextValue: string) => {
@@ -187,7 +155,7 @@ export function AquariumModal({
       volumeLiters: volNum,
       setupDate,
       setupDateShort: nextSetupShort,
-      imageUrl: photoPreview || fallbackPhoto,
+      imageUrl: photo.photoPreview || fallbackPhoto,
       subtitle: `${isSalt ? 'Água salgada' : 'Água doce'} • ${volNum} L`,
       statusTone: computedStatus.tone,
       statusLabel: computedStatus.label,
@@ -210,7 +178,7 @@ export function AquariumModal({
         title="Editar aquário"
         subtitle={`${aquarium.name} • ${aquarium.volumeLiters} L`}
         onClose={() => {
-          if (!photoEditorOpen) onClose();
+          if (!photo.photoEditorOpen) onClose();
         }}
       >
         <form onSubmit={handleSubmit} className="flex flex-col gap-3.5" noValidate>
@@ -219,17 +187,17 @@ export function AquariumModal({
             <div className="flex items-center gap-3">
               <button
                 type="button"
-                onClick={() => fileRef.current?.click()}
+                onClick={photo.openFilePicker}
                 aria-label="Selecionar nova foto do aquário"
                 className="w-28 aspect-video rounded-[12px] overflow-hidden bg-light-surface-container shrink-0 border border-light-outline-variant hover:border-light-primary transition-colors cursor-pointer relative"
               >
                 <TankImage
-                  src={photoPreview}
+                  src={photo.photoPreview}
                   alt={name || aquarium.name}
                   name={name || aquarium.name}
                   waterType={waterType}
                 />
-                {isProcessingPhoto && (
+                {photo.isProcessingPhoto && (
                   <div className="absolute inset-0 bg-light-on-surface/50 flex items-center justify-center text-[11px] font-medium text-white">
                     Carregando...
                   </div>
@@ -237,27 +205,27 @@ export function AquariumModal({
               </button>
               <div className="flex flex-col gap-1.5 min-w-0 flex-1">
                 <input
-                  ref={fileRef}
+                  ref={photo.fileRef}
                   type="file"
                   accept="image/*"
-                  onChange={handleFileChange}
+                  onChange={photo.handleFileChange}
                   className="hidden"
                 />
                 <div className="flex flex-wrap items-center gap-1.5">
                   <button
                     type="button"
-                    disabled={isProcessingPhoto}
-                    onClick={() => fileRef.current?.click()}
+                    disabled={photo.isProcessingPhoto}
+                    onClick={photo.openFilePicker}
                     className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-[12px] bg-light-secondary-container text-light-on-secondary-container text-[12px] font-medium hover:bg-light-surface-variant transition-colors whitespace-nowrap disabled:opacity-50 cursor-pointer"
                   >
                     <Camera className="w-4 h-4" />
-                    <span>{isProcessingPhoto ? 'Processando...' : 'Trocar foto'}</span>
+                    <span>{photo.isProcessingPhoto ? 'Processando...' : 'Trocar foto'}</span>
                   </button>
-                  {photoPreview && (
+                  {photo.photoPreview && (
                     <button
                       type="button"
-                      disabled={isProcessingPhoto}
-                      onClick={() => setPhotoEditorOpen(true)}
+                      disabled={photo.isProcessingPhoto}
+                      onClick={photo.openPhotoEditor}
                       className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-[12px] border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-[12px] font-medium hover:bg-light-surface-container-low transition-colors whitespace-nowrap disabled:opacity-50 cursor-pointer"
                     >
                       <Crop className="w-3.5 h-3.5" />
@@ -267,7 +235,7 @@ export function AquariumModal({
                   {isCustomPhoto && (
                     <button
                       type="button"
-                      disabled={isProcessingPhoto}
+                      disabled={photo.isProcessingPhoto}
                       onClick={handleResetPhoto}
                       className="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-[12px] text-light-on-surface-variant text-[12px] font-medium hover:bg-light-surface-container transition-colors whitespace-nowrap disabled:opacity-50 cursor-pointer"
                     >
@@ -278,8 +246,8 @@ export function AquariumModal({
                 </div>
               </div>
             </div>
-            {photoError && (
-              <p className="text-[12px] font-medium text-light-error">{photoError}</p>
+            {photo.photoError && (
+              <p className="text-[12px] font-medium text-light-error">{photo.photoError}</p>
             )}
           </div>
 
@@ -325,11 +293,9 @@ export function AquariumModal({
               if (error) setError('');
             }}
             placeholder="Ex: Plantado Amazônico"
-            className={`w-full rounded-[12px] border px-3 py-2 text-[13px] text-light-on-surface focus:ring-1 ${
+            className={`w-full rounded-[12px] border bg-light-surface-container-lowest px-3 py-2 text-[13px] text-light-on-surface ${getFieldBorderClass(
               nameInvalid
-                ? 'border-light-error bg-light-error-container/20 ring-1 ring-light-error focus:border-light-error focus:ring-light-error'
-                : 'border-light-outline-variant bg-light-surface-container-lowest focus:border-light-primary focus:ring-light-primary'
-            }`}
+            )}`}
           />
           {nameInvalid && (
             <p className="text-[12px] font-medium text-light-error">
@@ -385,11 +351,9 @@ export function AquariumModal({
                 setVolume(e.target.value);
                 if (error) setError('');
               }}
-              className={`w-full min-w-0 rounded-[12px] border px-3 py-2 font-mono text-[13px] text-light-on-surface tabular-nums focus:ring-1 ${
+              className={`w-full min-w-0 rounded-[12px] border bg-light-surface-container-lowest px-3 py-2 font-mono text-[13px] text-light-on-surface tabular-nums ${getFieldBorderClass(
                 volumeInvalid
-                  ? 'border-light-error bg-light-error-container/20 ring-1 ring-light-error focus:border-light-error focus:ring-light-error'
-                  : 'border-light-outline-variant bg-light-surface-container-lowest focus:border-light-primary focus:ring-light-primary'
-              }`}
+              )}`}
             />
             {volumeInvalid && (
               <p className="text-[11px] font-medium text-light-error">
@@ -415,11 +379,9 @@ export function AquariumModal({
                 setSetupDate(e.target.value);
                 if (error) setError('');
               }}
-              className={`w-full min-w-0 rounded-[12px] border px-3 py-2 font-mono text-[13px] text-light-on-surface tabular-nums focus:ring-1 ${
+              className={`w-full min-w-0 rounded-[12px] border bg-light-surface-container-lowest px-3 py-2 font-mono text-[13px] text-light-on-surface tabular-nums ${getFieldBorderClass(
                 dateInvalid
-                  ? 'border-light-error bg-light-error-container/20 ring-1 ring-light-error focus:border-light-error focus:ring-light-error'
-                  : 'border-light-outline-variant bg-light-surface-container-lowest focus:border-light-primary focus:ring-light-primary'
-              }`}
+              )}`}
             />
             {dateInvalid && (
               <p className="text-[11px] font-medium text-light-error">
@@ -522,7 +484,7 @@ export function AquariumModal({
           </button>
           <button
             type="submit"
-            disabled={isProcessingPhoto}
+            disabled={photo.isProcessingPhoto}
             className="flex-1 py-2.5 px-4 rounded-[14px] bg-light-primary text-light-on-primary text-[14px] font-medium hover:bg-light-primary-container transition-colors disabled:opacity-50 cursor-pointer"
           >
             Salvar
@@ -532,13 +494,10 @@ export function AquariumModal({
     </BottomSheetModal>
 
     <PhotoEditorModal
-      open={photoEditorOpen}
-      imageSrc={photoEditorSource || photoPreview}
-      onClose={() => setPhotoEditorOpen(false)}
-      onApply={(croppedDataUrl) => {
-        setPhotoPreview(croppedDataUrl);
-        setPhotoError('');
-      }}
+      open={photo.photoEditorOpen}
+      imageSrc={photo.photoEditorSource || photo.photoPreview}
+      onClose={photo.closePhotoEditor}
+      onApply={photo.handlePhotoSaved}
     />
     </>
   );

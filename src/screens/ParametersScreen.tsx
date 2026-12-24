@@ -14,7 +14,6 @@ export function ParametersScreen({ initialTankId }: ParametersScreenProps) {
   const { state } = useAquaLog();
   const defaultTank =
     state.aquariums.find((t) => t.id === initialTankId)?.id ||
-    state.aquariums.find((t) => t.id === 'reef-90')?.id ||
     state.aquariums[0]?.id ||
     '';
 

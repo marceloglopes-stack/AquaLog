@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useAquaLog } from '../../context/AquaLogContext';
 import { Aquarium, InhabitantKind, InhabitantRecord } from '../../types/aqualog';
 import { BottomSheetModal } from '../BottomSheetModal';
+import { getFieldBorderClass } from '../../utils/formStyles';
 
 interface InhabitantModalProps {
   open: boolean;
@@ -179,11 +180,9 @@ export function InhabitantModal({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder={isMarine ? 'Ex: Duncanopsammia' : 'Ex: Rodóstomo'}
-              className={`w-full min-w-0 rounded-[12px] border px-3 py-2 text-[13px] text-light-on-surface focus:ring-1 ${
+              className={`w-full min-w-0 rounded-[12px] border bg-light-surface-container-lowest px-3 py-2 text-[13px] text-light-on-surface ${getFieldBorderClass(
                 nameInvalid
-                  ? 'border-light-error bg-light-error-container/20 ring-1 ring-light-error focus:border-light-error focus:ring-light-error'
-                  : 'border-light-outline-variant bg-light-surface-container-lowest focus:border-light-primary focus:ring-light-primary'
-              }`}
+              )}`}
             />
             {nameInvalid && (
               <p className="text-[11px] font-medium text-light-error">
