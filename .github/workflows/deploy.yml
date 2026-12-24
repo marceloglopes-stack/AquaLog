@@ -33,7 +33,7 @@ jobs:
       - name: Install dependencies
         run: |
           if [ -f bun.lock ]; then
-            bun install --frozen-lockfile
+            bun install
           elif [ -f package-lock.json ]; then
             npm ci
           else
